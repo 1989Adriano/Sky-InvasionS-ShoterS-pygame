@@ -2,6 +2,9 @@
 # -*- coding: utf-8 -*-
 import pygame
 from DiagramaClasseJogo.menu import Menu
+from DiagramaClasseJogo.const import WIN_WIDTH, WIN_HEIGHT
+
+
 
 
 class Game:
@@ -9,10 +12,14 @@ class Game:
         # Start System
         pygame.init()
         # Size Scream/Window
-        self.window = pygame.display.set_mode(size=(1200, 700))
+        self.window = pygame.display.set_mode(size=(WIN_WIDTH, WIN_HEIGHT))
 
 
     def run(self, ):
+        # Starting Menu Sound
+        pygame.mixer_music.load("asset\menu.wav")
+        pygame.mixer.music.play(-1)
+        
         # Looping Menu Window
         while True:
             menu = Menu(self.window)
