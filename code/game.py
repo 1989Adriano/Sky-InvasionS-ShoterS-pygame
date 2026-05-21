@@ -14,8 +14,7 @@ class Game:
         self.window = pygame.display.set_mode(size=(WIN_WIDTH, WIN_HEIGHT))
 
 
-    def run(self, ):     
-
+    def run(self, ):
         # Looping Menu Window
         while True:
             menu = Menu(self.window)
@@ -27,14 +26,10 @@ class Game:
                 level_return = level.run()
             
             elif menu_return == MENU_OPTION[3]:
-                pass
-            
+                pass            
            
             elif menu_return == MENU_OPTION[4]:
                 pygame.quit()
                 quit()
             else:
                 pass
-
-
-           

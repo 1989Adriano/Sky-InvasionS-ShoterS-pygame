@@ -7,24 +7,16 @@ from pygame import Surface, Rect
 from pygame.font import Font
 
 
-
-
 class Menu:
     def __init__(self, window):
         self.window = window
-        img_original = pygame.image.load("asset/menu.jpg").convert_alpha()        
-        
-        # 2. Pega a largura da janela atual e usa o WIN_HEIGHT para a altura
-        size_window = self.window.get_width()
-        
-        # 3. Redimensiona usando a sua constante WIN_HEIGHT
-        self.surf = pygame.transform.scale(img_original, (size_window, WIN_HEIGHT))
-        
+        img_original = pygame.image.load("asset/menu.jpg").convert_alpha()   
+        size_window = self.window.get_width()        
+        self.surf = pygame.transform.scale(img_original, (size_window, WIN_HEIGHT))        
         self.rect = self.surf.get_rect(left=0, top=0)
 
 
-    def run(self, ):
-       
+    def run(self):       
         # Select start player initial
         menu_option = 0
         # Starting Menu Sound
@@ -45,7 +37,6 @@ class Menu:
                     self.menu_text(text_size=50, text=MENU_OPTION[i], text_color=(COLOR_YELLOW), text_center_pos=(600, 450 + (i * 50)))
                 else:
                     self.menu_text(text_size=50, text=MENU_OPTION[i], text_color=(COLOR_WHITE), text_center_pos=(600, 450 + (i * 50)))
-
             pygame.display.flip()       
 
             # Check for all events
@@ -74,6 +65,5 @@ class Menu:
         text_font: Font = pygame.font.SysFont("Lucida Sans Unicode", text_size)
         text_surf: Surface = text_font.render(text, True, text_color).convert_alpha()
         text_rect: Rect = text_surf.get_rect(center=text_center_pos)
-        self.window.blit(source=text_surf, dest=text_rect)
-                                        
+        self.window.blit(source=text_surf, dest=text_rect)                                        
   
