@@ -12,7 +12,7 @@ from pygame.font import Font
 class Menu:
     def __init__(self, window):
         self.window = window
-        img_original = pygame.image.load("asset/menu.jpg")
+        img_original = pygame.image.load("asset/menu.jpg").convert_alpha()        
         
         # 2. Pega a largura da janela atual e usa o WIN_HEIGHT para a altura
         size_window = self.window.get_width()
@@ -28,7 +28,7 @@ class Menu:
         # Select start player initial
         menu_option = 0
         # Starting Menu Sound
-        pygame.mixer_music.load("asset\menu.wav")
+        pygame.mixer.music.load("asset\menu.wav")
         pygame.mixer.music.play(-1)
     
         while True:
