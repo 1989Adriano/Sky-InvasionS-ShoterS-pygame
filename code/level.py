@@ -10,6 +10,7 @@ from pygame import Surface, Rect
 from code.entity import Entity
 from code.entityFactory import EntityFactory
 from code.const import COLOR_TEXT_MENU, COLOR_WHITE, EVENTY_ENEMY_SPAWN, MENU_OPTION, SPAWN_TIME_ENEMY, WIN_HEIGHT
+from code.entity_mediator import EntityMediator
 
 
 
@@ -49,9 +50,11 @@ class Level:
 
             self.level_text(text_size=20, text=f'{self.name} - Timeout: {self.timeout / 1000 :.1f}s', text_color=(COLOR_WHITE), text_pos=(10, 5))
             self.level_text(text_size=20, text=f'fps: {clock.get_fps() :.0f}', text_color=(COLOR_WHITE), text_pos=(10, WIN_HEIGHT - 20))
-            self.level_text(text_size=20, text= f'entidades: {len(self.entity_list)}', text_color=(COLOR_WHITE), text_pos=(10, WIN_HEIGHT - 50))           
-
+            self.level_text(text_size=20, text= f'entidades: {len(self.entity_list)}', text_color=(COLOR_WHITE), text_pos=(10, WIN_HEIGHT - 50))
             pygame.display.flip()
+            EntityMediator.verify_collision(entity_list=self.entity_list)
+            EntityMediator.verify_health(entity_list=self.entity_list)
+                     
         
     
     def level_text(self, text_size: int, text: str, text_color: tuple, text_pos: tuple):
