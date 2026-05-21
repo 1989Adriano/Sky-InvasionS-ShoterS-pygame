@@ -1,24 +1,30 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-import sys
 import pygame
+import random
+import sys
+
 
 from pygame.font import Font
 from pygame import Surface, Rect
 from code.entity import Entity
 from code.entityFactory import EntityFactory
-from code.const import COLOR_TEXT_MENU, COLOR_WHITE, WIN_WIDTH, WIN_HEIGHT
+from code.const import COLOR_TEXT_MENU, COLOR_WHITE, EVENTY_ENEMY_SPAWN, MENU_OPTION, SPAWN_TIME_ENEMY, WIN_HEIGHT
 
 
 
 class Level:
-    def __init__(self, window, name, game_mode):      
+    def __init__(self, window, name, game_mode):  
+        self.timeout = 40000 # 40sec    
         self.window = window
         self.name = name
         self.game_mode = game_mode        
         self.entity_list: list[Entity] = []
         self.entity_list.extend(EntityFactory.get_entity('stage1_pt'))
-        self.timeout = 40000
+        self.entity_list.append(EntityFactory.get_entity('Player1'))
+        if game_mode in [MENU_OPTION[1], MENU_OPTION[2]]:
+            self.entity_list.append(EntityFactory.get_entity('Player2'))       
+        pygame.time.set_timer(EVENTY_ENEMY_SPAWN, SPAWN_TIME_ENEMY)
         
     def run(self, ):
         pygame.mixer_music.load(f'./asset/{self.name}.mp3')
@@ -36,6 +42,10 @@ class Level:
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit()
+                
+                if event.type == EVENTY_ENEMY_SPAWN:
+                    choice_enemy = random.choice(['Enemy1', 'Enemy2'])               
+                    self.entity_list.append(EntityFactory.get_entity(choice_enemy))                   
 
             self.level_text(text_size=20, text=f'{self.name} - Timeout: {self.timeout / 1000 :.1f}s', text_color=(COLOR_WHITE), text_pos=(10, 5))
             self.level_text(text_size=20, text=f'fps: {clock.get_fps() :.0f}', text_color=(COLOR_WHITE), text_pos=(10, WIN_HEIGHT - 20))
