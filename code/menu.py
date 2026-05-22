@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 import pygame.image
 import pygame.transform
-from code.const import WIN_HEIGHT, COLOR_TEXT_MENU, MENU_OPTION, COLOR_WHITE, COLOR_YELLOW
+from code.const import WIN_HEIGHT, C_BLACK, MENU_OPTION, C_WHITE, C_YELLOW
 from pygame import Surface, Rect
 from pygame.font import Font
 
@@ -20,7 +20,7 @@ class Menu:
         # Select start player initial
         menu_option = 0
         # Starting Menu Sound
-        pygame.mixer.music.load("asset\menu.wav")
+        pygame.mixer.music.load("asset/menu.wav")
         pygame.mixer.music.play(-1)
     
         while True:
@@ -28,15 +28,15 @@ class Menu:
             self.window.blit(source=self.surf, dest=self.rect)
 
             # Config to Titulo
-            self.menu_text(text_size=180, text="MountaiN", text_color=(COLOR_TEXT_MENU), text_center_pos=(600, 100))
-            self.menu_text(text_size=100, text="ShooterS", text_color=(COLOR_TEXT_MENU), text_center_pos=(600, 190))
+            self.menu_text(text_size=180, text="MountaiN", text_color=(C_BLACK), text_center_pos=(600, 100))
+            self.menu_text(text_size=100, text="ShoterS", text_color=(C_BLACK), text_center_pos=(600, 190))
 
             # Config to Menu
             for i in range(len(MENU_OPTION)):   
                 if i == menu_option:         
-                    self.menu_text(text_size=50, text=MENU_OPTION[i], text_color=(COLOR_YELLOW), text_center_pos=(600, 450 + (i * 50)))
+                    self.menu_text(text_size=50, text=MENU_OPTION[i], text_color=(C_YELLOW), text_center_pos=(600, 450 + (i * 50)))
                 else:
-                    self.menu_text(text_size=50, text=MENU_OPTION[i], text_color=(COLOR_WHITE), text_center_pos=(600, 450 + (i * 50)))
+                    self.menu_text(text_size=50, text=MENU_OPTION[i], text_color=(C_WHITE), text_center_pos=(600, 450 + (i * 50)))
             pygame.display.flip()       
 
             # Check for all events

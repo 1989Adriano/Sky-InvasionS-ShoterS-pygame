@@ -6,7 +6,7 @@ import sys
 
 from code.entity import Entity
 from code.entityFactory import EntityFactory
-from code.const import COLOR_TEXT_MENU, COLOR_WHITE, EVENTY_ENEMY_SPAWN, MENU_OPTION, SPAWN_TIME_ENEMY, WIN_HEIGHT
+from code.const import C_BLACK, C_WHITE, EVENTY_ENEMY_SPAWN, MENU_OPTION, SPAWN_TIME_ENEMY, WIN_HEIGHT, C_CYAN, C_RED, STAGE_TIME
 from code.entity_mediator import EntityMediator
 from code.player import Player
 from code.enemy import Enemy
@@ -16,7 +16,7 @@ from pygame import Surface, Rect
 
 class Level:
     def __init__(self, window, name, game_mode):
-        self.timeout = 40000 # 40sec 
+        self.timeout = STAGE_TIME 
         self.window = window
         self.name = name
         self.game_mode = game_mode
@@ -30,28 +30,34 @@ class Level:
         pygame.time.set_timer(EVENTY_ENEMY_SPAWN, SPAWN_TIME_ENEMY)
 
 
-    def run(self, ):
+    def run(self):
         pygame.mixer_music.load(f'./asset/{self.name}.mp3')
         pygame.mixer.music.play(-1)
         clock = pygame.time.Clock()
 
         while True:
-            clock.tick(40) # fps of the game
-            self.window.fill(COLOR_TEXT_MENU)
+            dt = clock.tick(60) # fps of the game 
+            self.timeout -= dt
+            self.window.fill(C_BLACK)
 
-            new_shoots = []
+            new_shots = []
 
             for ent in self.entity_list:
                 self.window.blit(source=ent.surf, dest=ent.rect)
                 ent.move()
 
-                if isinstance(ent, (Player, Enemy)) and hasattr(ent, 'shoot'):
-                    shoot = ent.shoot()
-                    if shoot is not None:
-                        new_shoots.append(shoot)                   
+                if isinstance(ent, (Player, Enemy)) and hasattr(ent, 'shot'):
+                    shot = ent.shot()
+                    if shot is not None:
+                        new_shots.append(shot)
+                if ent.name == 'Player1':
+                    self.level_text(text_size=20, text=f'Player1 - Health: {ent.health} | - Score: {ent.score}', text_color=(C_CYAN), text_pos=(10, 20))
+                if ent.name == 'Player2':
+                    self.level_text(text_size=20, text=f'Player2 - Health: {ent.health} | - Score: {ent.score}', text_color=(C_RED), text_pos=(10, 35))
+                        
 
-            if new_shoots:
-                self.entity_list.extend(new_shoots)
+            if new_shots:
+                self.entity_list.extend(new_shots)
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -60,11 +66,14 @@ class Level:
                 
                 if event.type == EVENTY_ENEMY_SPAWN:
                     choice_enemy = random.choice(['Enemy1', 'Enemy2'])               
-                    self.entity_list.append(EntityFactory.get_entity(choice_enemy))                   
+                    self.entity_list.append(EntityFactory.get_entity(choice_enemy))
 
-            self.level_text(text_size=20, text=f'{self.name} - Timeout: {self.timeout / 1000 :.1f}s', text_color=(COLOR_WHITE), text_pos=(10, 5))
-            self.level_text(text_size=20, text=f'fps: {clock.get_fps() :.0f}', text_color=(COLOR_WHITE), text_pos=(10, WIN_HEIGHT - 20))
-            self.level_text(text_size=20, text= f'entidades: {len(self.entity_list)}', text_color=(COLOR_WHITE), text_pos=(10, WIN_HEIGHT - 50))
+          
+                
+            # Printed text
+            self.level_text(text_size=20, text=f'{self.name} - Timeout: {self.timeout / 1000 :.1f}s', text_color=(C_WHITE), text_pos=(10, 5))
+            self.level_text(text_size=20, text=f'Fps: {clock.get_fps() :.0f}', text_color=(C_WHITE), text_pos=(10, WIN_HEIGHT - 20))
+            self.level_text(text_size=20, text= f'Entidades: {len(self.entity_list)}', text_color=(C_WHITE), text_pos=(10, WIN_HEIGHT - 40))
             pygame.display.flip()
             EntityMediator.verify_collision(entity_list=self.entity_list)
             EntityMediator.verify_health(entity_list=self.entity_list)

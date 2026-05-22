@@ -8,7 +8,9 @@ class Background(Entity):
     def __init__(self, name: str, position: tuple):
         super().__init__(name, position)
         
-
+        self.rect.left = position[0]
+        self.rect.top = position[1]
+        
     def move(self, ):
         self.rect.centerx -= ENTITY_SPEED[self.name] # Stage Speed
         if self.rect.right < 0:
