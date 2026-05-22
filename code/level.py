@@ -6,7 +6,7 @@ import sys
 
 from code.entity import Entity
 from code.entityFactory import EntityFactory
-from code.const import C_BLACK, C_WHITE, EVENTY_ENEMY_SPAWN, MENU_OPTION, SPAWN_TIME_ENEMY, WIN_HEIGHT, C_CYAN, C_RED, STAGE_TIME
+from code.const import C_BLACK, C_WHITE, EVENTY_ENEMY_SPAWN, MENU_OPTION, SPAWN_TIME_ENEMY, WIN_HEIGHT, C_CYAN, C_RED, STAGE_TIME, EVENTY_TIMEOUT, TIMEOUT_STEP
 from code.entity_mediator import EntityMediator
 from code.player import Player
 from code.enemy import Enemy
@@ -15,22 +15,27 @@ from pygame import Surface, Rect
 
 
 class Level:
-    def __init__(self, window, name, game_mode):
-        self.timeout = STAGE_TIME 
+    def __init__(self, window: Surface, name: str, game_mode: str, player_score: list[int]):
+        self.timeout = STAGE_TIME
         self.window = window
         self.name = name
         self.game_mode = game_mode
         self.entity_list: list[Entity] = []
-        self.entity_list.extend(EntityFactory.get_entity('stage1_pt'))
-        self.entity_list.append(EntityFactory.get_entity('Player1'))
+        self.entity_list.extend(EntityFactory.get_entity(self.name + '_pt'))
+        player = EntityFactory.get_entity('Player1')
+        player.score = player_score[0]
+        self.entity_list.append(player)
 
         if game_mode in [MENU_OPTION[1], MENU_OPTION[2]]:
-            self.entity_list.append(EntityFactory.get_entity('Player2'))
+            player = EntityFactory.get_entity('Player2')
+            player.score = player_score[1]
+            self.entity_list.append(player)
 
         pygame.time.set_timer(EVENTY_ENEMY_SPAWN, SPAWN_TIME_ENEMY)
+        pygame.time.set_timer(EVENTY_TIMEOUT, TIMEOUT_STEP)
 
 
-    def run(self):
+    def run(self, player_score: list[int]):
         pygame.mixer_music.load(f'./asset/{self.name}.mp3')
         pygame.mixer.music.play(-1)
         clock = pygame.time.Clock()
@@ -68,9 +73,31 @@ class Level:
                     choice_enemy = random.choice(['Enemy1', 'Enemy2'])               
                     self.entity_list.append(EntityFactory.get_entity(choice_enemy))
 
-          
-                
-            # Printed text
+                if event.type == EVENTY_TIMEOUT:
+                    self.timeout -= TIMEOUT_STEP
+                    if self.timeout <= 0:
+                        for ent in self.entity_list:
+                            if isinstance(ent, Player) and ent.name == 'Player1':
+                                player_score[0] = ent.score
+                            elif isinstance(ent, Player) and ent.name == 'Player2':
+                                player_score[1] = ent.score
+                        
+                        return True
+                            
+
+                # Verifing if Player exist in Game
+                found_player = False
+                for ent in self.entity_list:
+                    if isinstance(ent, Player) and ent.name == 'Player1':
+                        found_player = True
+
+                if not found_player:
+                    return False
+                    
+
+            
+
+            # Printed text Layout
             self.level_text(text_size=20, text=f'{self.name} - Timeout: {self.timeout / 1000 :.1f}s', text_color=(C_WHITE), text_pos=(10, 5))
             self.level_text(text_size=20, text=f'Fps: {clock.get_fps() :.0f}', text_color=(C_WHITE), text_pos=(10, WIN_HEIGHT - 20))
             self.level_text(text_size=20, text= f'Entidades: {len(self.entity_list)}', text_color=(C_WHITE), text_pos=(10, WIN_HEIGHT - 40))

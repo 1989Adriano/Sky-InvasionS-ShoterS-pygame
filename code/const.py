@@ -12,14 +12,29 @@ C_RED = (255, 0, 0)
 
 # ------= E
 EVENTY_ENEMY_SPAWN = pygame.USEREVENT + 1
+EVENTY_TIMEOUT = pygame.USEREVENT + 2
 
 ENTITY_DAMAGE = {
+    # Stages
     'stage1_pt0': 0,
     'stage1_pt1': 0,
     'stage1_pt2': 0,
     'stage1_pt3': 0,
     'stage1_pt4': 0,
     'stage1_pt5': 0,
+    'stage2_pt0': 0,
+    'stage2_pt1': 0,
+    'stage2_pt2': 0,
+    'stage2_pt3': 0,
+    'stage2_pt4': 0,
+    'stage2_pt5': 0,
+    'stage3_pt0': 0,
+    'stage3_pt1': 0,
+    'stage3_pt2': 0,
+    'stage3_pt3': 0,
+    'stage3_pt4': 0,
+    'stage3_pt5': 0,
+
     'Player1': 1,           # Damage in colision
     'Player1Shot': 25,
     'Player2': 1,           # Damage in colision
@@ -37,6 +52,19 @@ ENTITY_SCORE ={
     'stage1_pt3': 0,
     'stage1_pt4': 0,
     'stage1_pt5': 0,
+    'stage2_pt0': 0,
+    'stage2_pt1': 0,
+    'stage2_pt2': 0,
+    'stage2_pt3': 0,
+    'stage2_pt4': 0,
+    'stage2_pt5': 0,
+    'stage3_pt0': 0,
+    'stage3_pt1': 0,
+    'stage3_pt2': 0,
+    'stage3_pt3': 0,
+    'stage3_pt4': 0,
+    'stage3_pt5': 0,
+
     'Player1': 0,
     'Player1Shot': 0,
     'Player2': 0,
@@ -56,6 +84,20 @@ ENTITY_SPEED = {
     'stage1_pt3': 3,
     'stage1_pt4': 4,
     'stage1_pt5': 5,
+
+    'stage2_pt0': 0,
+    'stage2_pt1': 1,
+    'stage2_pt2': 2,
+    'stage2_pt3': 3,
+    'stage2_pt4': 4,
+    'stage2_pt5': 5,
+
+    'stage3_pt0': 0,
+    'stage3_pt1': 1,
+    'stage3_pt2': 2,
+    'stage3_pt3': 3,
+    'stage3_pt4': 4,
+    'stage3_pt5': 5,
 
     'Player1': 8,       
     'Player2': 8,
@@ -79,6 +121,18 @@ ENTITY_HEALTH = {
     'stage1_pt3': 1,
     'stage1_pt4': 1,
     'stage1_pt5': 1,
+    'stage2_pt1': 1,
+    'stage2_pt2': 1,
+    'stage2_pt3': 1,
+    'stage2_pt0': 1,
+    'stage2_pt4': 1,
+    'stage2_pt5': 1,
+    'stage3_pt0': 1,
+    'stage3_pt1': 1,
+    'stage3_pt2': 1,
+    'stage3_pt3': 1,
+    'stage3_pt4': 1,
+    'stage3_pt5': 1,
     'Player1': 100,
     'Player1Shot': 1,
     'Player2': 100,
@@ -97,10 +151,25 @@ ENTITY_SHOT_DELAY = {
     'stage1_pt3': 999,
     'stage1_pt4': 999,
     'stage1_pt5': 999,
+
+
+    'stage2_pt0': 999,
+    'stage2_pt1': 999,
+    'stage2_pt2': 999,
+    'stage2_pt3': 999,
+    'stage2_pt4': 999,
+    'stage2_pt5': 999,
+    'stage3_pt0': 999,
+    'stage3_pt1': 999,
+    'stage3_pt2': 999,
+    'stage3_pt3': 999,
+    'stage3_pt4': 999,
+    'stage3_pt5': 999,
+
     'Player1': 20,
     'Player2': 20,
-    'Enemy1': 400,     # + is more slow
-    'Enemy2': 500,    
+    'Enemy1': 100,     # Reduzido para ~1.6 segundos
+    'Enemy2': 150,     # Reduzido para ~2.5 segundos
 }
 
 # -----= M
@@ -122,6 +191,9 @@ PLAYER_KEY_SHOT = {'Player1': pygame.K_SPACE, 'Player2': pygame.K_RCTRL}
 # -----= S
 SPAWN_TIME_ENEMY = 4000 # 4 seconds
 STAGE_TIME = 60000 # 60 seconds
+
+# T
+TIMEOUT_STEP = 100 # 100ms
 
 # -----= W
 WIN_WIDTH = 1200

@@ -14,12 +14,30 @@ class EntityFactory:
     @staticmethod
     def get_entity(entity_name: str, position=(0, 0)):
             match entity_name:
-                case 'stage1_pt':
+                # Stage 1 IMG number
+                case 'Level1_pt':
                     list_bg = []
                     for i in range(6):
                         list_bg.append(Background(name=f'stage1_pt{i}', position=(0, 0)))
                         list_bg.append(Background(name=f'stage1_pt{i}', position=(WIN_WIDTH, 0)))
                     return list_bg
+                
+                # Stage 1 IMG number
+                case 'Level2_pt':
+                    list_bg = []
+                    for i in range(6):
+                        list_bg.append(Background(name=f'stage2_pt{i}', position=(0, 0)))
+                        list_bg.append(Background(name=f'stage2_pt{i}', position=(WIN_WIDTH, 0)))
+                    return list_bg
+                
+                # Stage 3 IMG number
+                case 'Level3_pt':
+                    list_bg = []
+                    for i in range(6):
+                        list_bg.append(Background(name=f'stage3_pt{i}', position=(0, 0)))
+                        list_bg.append(Background(name=f'stage3_pt{i}', position=(WIN_WIDTH, 0)))
+                    return list_bg
+                
                 case 'Player1':
                     return Player(name='Player1',position=(10, WIN_HEIGHT / 2 -30))
                 case 'Player2':
