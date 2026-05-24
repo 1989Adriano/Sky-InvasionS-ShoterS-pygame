@@ -17,17 +17,19 @@ class Player(Entity):
         pressed_keys = pygame.key.get_pressed()        
 
         if pressed_keys[PLAYER_KEY_UP[self.name]] and self.rect.top > 0: # Move up
-            self.rect.centery -= ENTITY_SPEED[self.name]
+            self.position_y -= ENTITY_SPEED[self.name]
 
         if pressed_keys[PLAYER_KEY_DOWN[self.name]] and self.rect.bottom < WIN_HEIGHT: # Move down
-            self.rect.centery += ENTITY_SPEED[self.name]
+            self.position_y += ENTITY_SPEED[self.name]
 
         if pressed_keys[PLAYER_KEY_LEFT[self.name]] and self.rect.left > 0: # Move left
-            self.rect.centerx -= ENTITY_SPEED[self.name]
+            self.position_x -= ENTITY_SPEED[self.name]
 
         if pressed_keys[PLAYER_KEY_RIGHT[self.name]] and self.rect.right < WIN_WIDTH: # Move right
-            self.rect.centerx += ENTITY_SPEED[self.name]
-        pass
+            self.position_x += ENTITY_SPEED[self.name]
+
+        self.rect.centerx = int(self.position_x)
+        self.rect.centery = int(self.position_y)
 
     def shot(self):
         self.shot_delay -= 1 

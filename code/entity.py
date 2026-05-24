@@ -10,6 +10,8 @@ class Entity(ABC):
         self.name = name
         self.surf = pygame.image.load('./asset/' + name + '.png').convert_alpha()
         self.rect = self.surf.get_rect(left=position[0], top=position[1])
+        self.position_x = float(self.rect.centerx)
+        self.position_y = float(self.rect.centery)
         self.speed = 0
         self.health = ENTITY_HEALTH.get(self.name, 0)
         self.damage = ENTITY_DAMAGE.get(self.name, 0)

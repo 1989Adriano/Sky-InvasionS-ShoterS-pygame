@@ -7,6 +7,7 @@ class EnemyShot(Entity):
         super().__init__(name, position)
 
     def move(self, ):
-        self.rect.centerx -= ENTITY_SPEED[self.name]
+        self.position_x -= ENTITY_SPEED[self.name]
+        self.rect.centerx = int(self.position_x)
         if self.rect.left > WIN_WIDTH:
             self.health = 0

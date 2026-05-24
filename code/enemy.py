@@ -12,7 +12,8 @@ class Enemy(Entity):
         self.shot_delay = random.randint(1, ENTITY_SHOT_DELAY.get(name, 100))
 
     def move(self):
-        self.rect.centerx -= ENTITY_SPEED[self.name]
+        self.position_x -= ENTITY_SPEED[self.name]
+        self.rect.centerx = int(self.position_x)
     
     def shot(self):
         self.shot_delay -= 1

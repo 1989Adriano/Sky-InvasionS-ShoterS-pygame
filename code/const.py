@@ -89,47 +89,47 @@ ENTITY_SCORE ={
 }
 
 ENTITY_SPEED = {
-    'stage1_pt0': 0,
-    'stage1_pt1': 1,
-    'stage1_pt2': 2,
-    'stage1_pt3': 3,
-    'stage1_pt4': 4,
-    'stage1_pt5': 5,
+    'stage1_pt0': 0.0,
+    'stage1_pt1': 0.5,
+    'stage1_pt2': 0.7,
+    'stage1_pt3': 0.0,
+    'stage1_pt4': 0.5,
+    'stage1_pt5': 1.0,
 
-    'stage2_pt0': 0,
-    'stage2_pt1': 1,
-    'stage2_pt2': 2,
-    'stage2_pt3': 3,
-    'stage2_pt4': 4,
-    'stage2_pt5': 5,
+    'stage2_pt0': 0.0,
+    'stage2_pt1': 0.5,
+    'stage2_pt2': 0.7,
+    'stage2_pt3': 0.0,
+    'stage2_pt4': 0.5,
+    'stage2_pt5': 1.0,
 
-    'stage3_pt0': 0,
-    'stage3_pt1': 1,
-    'stage3_pt2': 2,
-    'stage3_pt3': 3,
-    'stage3_pt4': 4,
-    'stage3_pt5': 5,
+    'stage3_pt0': 0.0,
+    'stage3_pt1': 0.5,
+    'stage3_pt2': 1.0,
+    'stage3_pt3': 0.0,
+    'stage3_pt4': 0.5,
+    'stage3_pt5': 1.0,
 
-    'stage4_pt0': 0,
-    'stage4_pt1': 1,
-    'stage4_pt2': 2,
-    'stage4_pt3': 3,
-    'stage4_pt4': 4,
-    'stage4_pt5': 5,
+    'stage4_pt0': 0.0,
+    'stage4_pt1': 0.5,
+    'stage4_pt2': 1.0,
+    'stage4_pt3': 0.0,
+    'stage4_pt4': 0.5,
+    'stage4_pt5': 1.0,
 
-    'Player1': 8,       
-    'Player2': 8,
-    'Player1Shot': 15,  # Speed shooter player 1
-    'Player2Shot': 15,  # Speed shooter player 2
+    'Player1': 8.0,       
+    'Player2': 8.0,
+    'Player1Shot': 15.0,  # Speed shooter player 1
+    'Player2Shot': 15.0,  # Speed shooter player 2
     
-    'Enemy1': 1,
-    'Enemy2': 1,
-    'Enemy1Shot': 6,   # Speed shooter enemy 1
-    'Enemy2Shot': 6,   # Speed shooter enemy 2
+    'Enemy1': 1.0,
+    'Enemy2': 1.0,
+    'Enemy1Shot': 6.0,   # Speed shooter enemy 1
+    'Enemy2Shot': 6.0,   # Speed shooter enemy 2
 
-    'Enemy3': 1,
-    'Enemy4': 1,
-    'Enemy5': 1,
+    'Enemy3': 1.0,
+    'Enemy4': 1.0,
+    'Enemy5': 1.0,
 }
 
 ENTITY_HEALTH = {
@@ -226,7 +226,7 @@ WIN_HEIGHT = 700
 
 # -----= S
 SPAWN_TIME_ENEMY = 4000 # 4 seconds
-STAGE_TIME = 60000 # 60 seconds
+STAGE_TIME = 10000 # 60 seconds
 
 # Position text Rank
 SCORE_POS = {
