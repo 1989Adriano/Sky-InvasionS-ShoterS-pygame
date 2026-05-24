@@ -37,6 +37,14 @@ class EntityFactory:
                         list_bg.append(Background(name=f'stage3_pt{i}', position=(0, 0)))
                         list_bg.append(Background(name=f'stage3_pt{i}', position=(WIN_WIDTH, 0)))
                     return list_bg
+
+                # Stage 4 IMG number
+                case 'Level4_pt':
+                    list_bg = []
+                    for i in range(6):
+                        list_bg.append(Background(name=f'stage4_pt{i}', position=(0, 0)))
+                        list_bg.append(Background(name=f'stage4_pt{i}', position=(WIN_WIDTH, 0)))
+                    return list_bg
                 
                 case 'Player1':
                     return Player(name='Player1',position=(10, WIN_HEIGHT / 2 -30))

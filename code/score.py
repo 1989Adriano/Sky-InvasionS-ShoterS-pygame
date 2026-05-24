@@ -17,11 +17,12 @@ class Score:
         self.font_msg = pygame.font.SysFont("Lucida Sans Unicode", 20)
 
 
-    def save(self, game_mode: str, player_score: list[int]):
+    def save(self, game_mode: str, player_score: list[int], is_victory: bool):
         pygame.mixer.music.load("asset/score.mp3")
         pygame.mixer.music.play(-1)
         db_proxy = DBProxy('DBScore.db')
         name = ''
+        status_text = 'YOU WIN!!' if is_victory else 'YOU LOSE'
         
         # Define the final score and the text learning is based on game mode
         if game_mode == MENU_OPTION[0]:
@@ -40,7 +41,7 @@ class Score:
 
         while True:
             self.window.blit(source=self.surf, dest=self.rect)
-            self.draw_text(self.font_50, 'You Win!!', C_YELLOW, SCORE_POS['Title'], )
+            self.draw_text(self.font_50, status_text, C_YELLOW, SCORE_POS['Title'])
             self.draw_text(self.font_50, text, C_YELLOW, SCORE_POS['EnterName'])
             self.draw_text(self.font_50, name, C_YELLOW, SCORE_POS['Name'])
             self.draw_text(self.font_msg, 'Type 3 chars and press ENTER to save', C_WHITE, SCORE_POS['Back'])

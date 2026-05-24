@@ -31,7 +31,12 @@ class Level:
             player.score = player_score[1]
             self.entity_list.append(player)
 
-        pygame.time.set_timer(EVENTY_ENEMY_SPAWN, SPAWN_TIME_ENEMY)
+        # Progression rule: The spawn interval decreases by 1 second each level.
+        # Extracts the number from the name (e.g., "Level2" -> 2) and applies the reduction.
+        level_number = int(self.name.replace('Level', ''))
+        current_spawn_time = max(1000, SPAWN_TIME_ENEMY - (level_number - 1) * 1000)
+        pygame.time.set_timer(EVENTY_ENEMY_SPAWN, current_spawn_time)
+        
         pygame.time.set_timer(EVENTY_TIMEOUT, TIMEOUT_STEP)
         self.font = pygame.font.SysFont(name="Lucida Sans Unicode", size=20)
 

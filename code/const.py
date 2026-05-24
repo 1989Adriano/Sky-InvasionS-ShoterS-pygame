@@ -33,6 +33,12 @@ ENTITY_DAMAGE = {
     'stage3_pt3': 0,
     'stage3_pt4': 0,
     'stage3_pt5': 0,
+    'stage4_pt0': 0,
+    'stage4_pt1': 0,
+    'stage4_pt2': 0,
+    'stage4_pt3': 0,
+    'stage4_pt4': 0,
+    'stage4_pt5': 0,
 
     'Player1': 1,           # Damage in colision
     'Player1Shot': 25,
@@ -63,6 +69,12 @@ ENTITY_SCORE ={
     'stage3_pt3': 0,
     'stage3_pt4': 0,
     'stage3_pt5': 0,
+    'stage4_pt0': 0,
+    'stage4_pt1': 0,
+    'stage4_pt2': 0,
+    'stage4_pt3': 0,
+    'stage4_pt4': 0,
+    'stage4_pt5': 0,
 
     'Player1': 0,
     'Player1Shot': 0,
@@ -98,6 +110,13 @@ ENTITY_SPEED = {
     'stage3_pt4': 4,
     'stage3_pt5': 5,
 
+    'stage4_pt0': 0,
+    'stage4_pt1': 1,
+    'stage4_pt2': 2,
+    'stage4_pt3': 3,
+    'stage4_pt4': 4,
+    'stage4_pt5': 5,
+
     'Player1': 8,       
     'Player2': 8,
     'Player1Shot': 15,  # Speed shooter player 1
@@ -132,6 +151,12 @@ ENTITY_HEALTH = {
     'stage3_pt3': 1,
     'stage3_pt4': 1,
     'stage3_pt5': 1,
+    'stage4_pt0': 1,
+    'stage4_pt1': 1,
+    'stage4_pt2': 1,
+    'stage4_pt3': 1,
+    'stage4_pt4': 1,
+    'stage4_pt5': 1,
 
     'Player1': 100,
     'Player1Shot': 1,
@@ -163,6 +188,12 @@ ENTITY_SHOT_DELAY = {
     'stage3_pt3': 999,
     'stage3_pt4': 999,
     'stage3_pt5': 999,
+    'stage4_pt0': 999,
+    'stage4_pt1': 999,
+    'stage4_pt2': 999,
+    'stage4_pt3': 999,
+    'stage4_pt4': 999,
+    'stage4_pt5': 999,
 
     'Player1': 20,
     'Player2': 20,
