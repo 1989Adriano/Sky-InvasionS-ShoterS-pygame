@@ -34,9 +34,9 @@ class Menu:
             # Config to Menu
             for i in range(len(MENU_OPTION)):   
                 if i == menu_option:         
-                    self.menu_text(text_size=50, text=MENU_OPTION[i], text_color=(C_YELLOW), text_center_pos=(600, 450 + (i * 50)))
+                    self.menu_text(text_size=25, text=MENU_OPTION[i], text_color=(C_YELLOW), text_center_pos=(600, 490 + (i * 30)))
                 else:
-                    self.menu_text(text_size=50, text=MENU_OPTION[i], text_color=(C_WHITE), text_center_pos=(600, 450 + (i * 50)))
+                    self.menu_text(text_size=25, text=MENU_OPTION[i], text_color=(C_WHITE), text_center_pos=(600, 490 + (i * 30)))
             pygame.display.flip()       
 
             # Check for all events

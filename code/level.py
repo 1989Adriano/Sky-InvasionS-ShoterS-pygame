@@ -33,10 +33,11 @@ class Level:
 
         pygame.time.set_timer(EVENTY_ENEMY_SPAWN, SPAWN_TIME_ENEMY)
         pygame.time.set_timer(EVENTY_TIMEOUT, TIMEOUT_STEP)
+        self.font = pygame.font.SysFont(name="Lucida Sans Unicode", size=20)
 
 
     def run(self, player_score: list[int]):
-        pygame.mixer_music.load(f'./asset/{self.name}.mp3')
+        pygame.mixer.music.load(f'./asset/{self.name}.mp3')
         pygame.mixer.music.play(-1)
         clock = pygame.time.Clock()
 
@@ -54,10 +55,14 @@ class Level:
                 if isinstance(ent, (Player, Enemy)) and hasattr(ent, 'shot'):
                     shot = ent.shot()
                     if shot is not None:
-                        new_shots.append(shot)
+                        new_shots.append(shot)                
+                
+                # Atualize the global score in real time
                 if ent.name == 'Player1':
+                    player_score[0] = ent.score
                     self.level_text(text_size=20, text=f'Player1 - Health: {ent.health} | - Score: {ent.score}', text_color=(C_CYAN), text_pos=(10, 20))
                 if ent.name == 'Player2':
+                    player_score[1] = ent.score
                     self.level_text(text_size=20, text=f'Player2 - Health: {ent.health} | - Score: {ent.score}', text_color=(C_RED), text_pos=(10, 35))
                         
 
@@ -74,28 +79,18 @@ class Level:
                     self.entity_list.append(EntityFactory.get_entity(choice_enemy))
 
                 if event.type == EVENTY_TIMEOUT:
-                    self.timeout -= TIMEOUT_STEP
                     if self.timeout <= 0:
-                        for ent in self.entity_list:
-                            if isinstance(ent, Player) and ent.name == 'Player1':
-                                player_score[0] = ent.score
-                            elif isinstance(ent, Player) and ent.name == 'Player2':
-                                player_score[1] = ent.score
-                        
-                        return True
-                            
+                        return True                            
+     
+            # Verifying if some Player yet exist in the game(out loop events)
+            found_player = False
+            for ent in self.entity_list:
+                if isinstance(ent, Player):
+                    found_player = True
+                    break
 
-                # Verifing if Player exist in Game
-                found_player = False
-                for ent in self.entity_list:
-                    if isinstance(ent, Player) and ent.name == 'Player1':
-                        found_player = True
-
-                if not found_player:
-                    return False
-                    
-
-            
+            if not found_player:
+                return False            
 
             # Printed text Layout
             self.level_text(text_size=20, text=f'{self.name} - Timeout: {self.timeout / 1000 :.1f}s', text_color=(C_WHITE), text_pos=(10, 5))
@@ -107,7 +102,6 @@ class Level:
             
     
     def level_text(self, text_size: int, text: str, text_color: tuple, text_pos: tuple):
-        text_font: Font = pygame.font.SysFont(name="Lucida Sans Unicode", size=text_size)
-        text_surf: Surface = text_font.render(text, True, text_color).convert_alpha()
+        text_surf: Surface = self.font.render(text, True, text_color).convert_alpha()
         text_rect: Rect = text_surf.get_rect(left=text_pos[0], top=text_pos[1])
         self.window.blit(source=text_surf, dest=text_rect)

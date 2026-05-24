@@ -8,7 +8,7 @@ import random
 class Enemy(Entity):
     def __init__(self, name: str, position: tuple):
         super().__init__(name, position)
-        # Inicializa com um valor aleatório para que os inimigos não atirem todos ao mesmo tempo ao spawnar
+        # Initialize with a random value to prevent enemies from firing simultaneously when spawning.
         self.shot_delay = random.randint(1, ENTITY_SHOT_DELAY.get(name, 100))
 
     def move(self):

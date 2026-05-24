@@ -47,8 +47,7 @@ class EntityFactory:
                 case 'Enemy2':
                     return Enemy(name='Enemy2', position=(WIN_WIDTH + 10, random.randint(40, WIN_HEIGHT - 40)))      
                 case 'Player1Shot' | 'Player2Shot':
-                    # Força o uso do nome 'Player1Shot' para carregar a imagem Player1Shot.png para ambos os jogadores
-                    return PlayerShot(name='Player1Shot', position=position)    
+                    return PlayerShot(name=entity_name, position=position)    
                 case 'Enemy1Shot' | 'Enemy2Shot':
                     return EnemyShot(name=entity_name, position=position)
                 case _:

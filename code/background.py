@@ -17,6 +17,6 @@ class Background(Entity):
             # Get the error (how many pixels has passed after 0)
             erro_pixels = self.rect.right 
             
-            # Reposiciona colando na outra imagem e aplicando -1 para sobrepor de leve (elimina o vão)
+            # Reposition and paste onto the other image, applying -1 to overlap slightly and eliminate the gap
             self.rect.left = WIN_WIDTH + erro_pixels - 1
         

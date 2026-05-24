@@ -9,7 +9,6 @@ C_ORANGE = (255, 165, 0)
 C_CYAN = (0, 255, 255) # 0,128,128
 C_RED = (255, 0, 0)
 
-
 # ------= E
 EVENTY_ENEMY_SPAWN = pygame.USEREVENT + 1
 EVENTY_TIMEOUT = pygame.USEREVENT + 2
@@ -133,6 +132,7 @@ ENTITY_HEALTH = {
     'stage3_pt3': 1,
     'stage3_pt4': 1,
     'stage3_pt5': 1,
+
     'Player1': 100,
     'Player1Shot': 1,
     'Player2': 100,
@@ -151,8 +151,6 @@ ENTITY_SHOT_DELAY = {
     'stage1_pt3': 999,
     'stage1_pt4': 999,
     'stage1_pt5': 999,
-
-
     'stage2_pt0': 999,
     'stage2_pt1': 999,
     'stage2_pt2': 999,
@@ -168,8 +166,8 @@ ENTITY_SHOT_DELAY = {
 
     'Player1': 20,
     'Player2': 20,
-    'Enemy1': 100,     # Reduzido para ~1.6 segundos
-    'Enemy2': 150,     # Reduzido para ~2.5 segundos
+    'Enemy1': 100,     # Reduced to ~1.6 segundos
+    'Enemy2': 150,     # Reduced to ~2.5 segundos
 }
 
 # -----= M
@@ -177,9 +175,12 @@ MENU_OPTION = (
     'NEW GAME 1P', 
     'NEW GAME 2P - COOPERATIVE', 
     'NEW GAME 2P - COMPETITIVE', 
-    'SCORE', 
+    'SCORE',
+    'SETTINGS',
     'EXIT'
 )
+
+SOUND_VOLUME = 0.5
 
 # -----= P
 PLAYER_KEY_UP = {'Player1': pygame.K_w, 'Player2': pygame.K_UP}
@@ -188,13 +189,32 @@ PLAYER_KEY_LEFT = {'Player1': pygame.K_a, 'Player2': pygame.K_LEFT}
 PLAYER_KEY_RIGHT = {'Player1': pygame.K_d, 'Player2': pygame.K_RIGHT}
 PLAYER_KEY_SHOT = {'Player1': pygame.K_SPACE, 'Player2': pygame.K_RCTRL}
 
+# -----= W
+WIN_WIDTH = 1200
+WIN_HEIGHT = 700
+
 # -----= S
 SPAWN_TIME_ENEMY = 4000 # 4 seconds
 STAGE_TIME = 60000 # 60 seconds
 
-# T
-TIMEOUT_STEP = 100 # 100ms
+# Position text Rank
+SCORE_POS = {
+    'Title': (WIN_WIDTH / 2,  150),
+    'EnterName': (WIN_WIDTH / 2,  180),
+    'Label': (WIN_WIDTH / 2,  210),
+    'Name': (WIN_WIDTH / 2,  240),
+    0: (WIN_WIDTH / 2,  260),
+    1: (WIN_WIDTH / 2,  290),
+    2: (WIN_WIDTH / 2,  320),
+    3: (WIN_WIDTH / 2,  350),
+    4: (WIN_WIDTH / 2,  380),
+    5: (WIN_WIDTH / 2,  410),
+    6: (WIN_WIDTH / 2,  440),
+    7: (WIN_WIDTH / 2,  470),
+    8: (WIN_WIDTH / 2,  500),
+    9: (WIN_WIDTH / 2,  540),
+    'Back': (WIN_WIDTH / 2, WIN_HEIGHT - 40),
+}
 
-# -----= W
-WIN_WIDTH = 1200
-WIN_HEIGHT = 700
+# ----= T
+TIMEOUT_STEP = 100 # 100ms
