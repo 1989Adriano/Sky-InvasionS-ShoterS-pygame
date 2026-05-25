@@ -6,7 +6,7 @@ import sys
 
 from code.entity import Entity
 from code.entityFactory import EntityFactory
-from code.const import C_BLACK, C_WHITE, EVENTY_ENEMY_SPAWN, MENU_OPTION, SPAWN_TIME_ENEMY, WIN_HEIGHT, C_CYAN, C_RED, STAGE_TIME, EVENTY_TIMEOUT, TIMEOUT_STEP
+from code.const import C_BLACK, C_WHITE, C_YELLOW, EVENTY_ENEMY_SPAWN, MENU_OPTION, SPAWN_TIME_ENEMY, WIN_HEIGHT, WIN_WIDTH, C_CYAN, C_RED, STAGE_TIME, EVENTY_TIMEOUT, TIMEOUT_STEP, GAME_KEY_PAUSE
 from code.entity_mediator import EntityMediator
 from code.player import Player
 from code.enemy import Enemy
@@ -78,6 +78,11 @@ class Level:
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit()
+
+                if event.type == pygame.KEYDOWN:
+                    if event.key == GAME_KEY_PAUSE or event.key == pygame.K_ESCAPE:
+                        self.pause()
+                        clock.tick()  # Reinicia o clock para evitar saltos no tempo (timeout)
                 
                 if event.type == EVENTY_ENEMY_SPAWN:
                     level_number = int(self.name.replace('Level', ''))
@@ -114,6 +119,24 @@ class Level:
             EntityMediator.verify_collision(entity_list=self.entity_list)
             EntityMediator.verify_health(entity_list=self.entity_list)
             
+    def pause(self):
+        pygame.mixer.music.pause()
+        pause_font = pygame.font.SysFont(name="Lucida Sans Unicode", size=80)
+        text_surf = pause_font.render('PAUSED', True, C_YELLOW).convert_alpha()
+        text_rect = text_surf.get_rect(center=(WIN_WIDTH // 2, WIN_HEIGHT // 2))
+        self.window.blit(text_surf, text_rect)
+        pygame.display.flip()
+
+        while True:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    sys.exit()
+                if event.type == pygame.KEYDOWN:
+                    if event.key == GAME_KEY_PAUSE or event.key == pygame.K_ESCAPE:
+                        pygame.mixer.music.unpause()
+                        return
+            pygame.time.delay(100)
     
     def level_text(self, text_size: int, text: str, text_color: tuple, text_pos: tuple):
         text_surf: Surface = self.font.render(text, True, text_color).convert_alpha()

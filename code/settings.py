@@ -1,7 +1,7 @@
 import code.const as const
 import pygame
 
-from code.const import C_YELLOW, C_BLACK, WIN_HEIGHT, WIN_WIDTH, PLAYER_KEY_UP, PLAYER_KEY_DOWN, PLAYER_KEY_LEFT, PLAYER_KEY_RIGHT, PLAYER_KEY_SHOT
+from code.const import C_YELLOW, C_BLACK, C_WHITE, WIN_HEIGHT, WIN_WIDTH, PLAYER_KEY_UP, PLAYER_KEY_DOWN, PLAYER_KEY_LEFT, PLAYER_KEY_RIGHT, PLAYER_KEY_SHOT
 
 
 class Settings:
@@ -17,7 +17,7 @@ class Settings:
         options = [
             "P1 UP", "P1 DOWN", "P1 LEFT", "P1 RIGHT", "P1 SHOT",
             "P2 UP", "P2 DOWN", "P2 LEFT", "P2 RIGHT", "P2 SHOT",
-            "VOLUME", "BACK"
+            "PAUSE", "VOLUME", "BACK"
         ]
         selected_index = 0
         waiting_for_key = False
@@ -26,12 +26,18 @@ class Settings:
             self.window.blit(self.surf, self.rect)
             self.draw_text("SETTINGS", self.font_title, C_BLACK, (WIN_WIDTH // 2, 80))
 
+            # Cabeçalhos das Colunas
+            self.draw_text("PLAYER 1", self.font_options, C_BLACK, (WIN_WIDTH // 4, 180))
+            self.draw_text("PLAYER 2", self.font_options, C_BLACK, (3 * WIN_WIDTH // 4, 180))
+
             for i, opt in enumerate(options):
                 color = C_YELLOW if i == selected_index else C_BLACK
                 text = opt
                 
                 if opt == "VOLUME":
                     text += f": {int(const.SOUND_VOLUME * 100)}%"
+                elif opt == "PAUSE":
+                    text += f": {pygame.key.name(const.GAME_KEY_PAUSE).upper()}"
                 elif opt == "BACK":
                     pass
                 else:
@@ -47,7 +53,22 @@ class Settings:
                     text = "PRESS ANY KEY..."
                     color = (255, 0, 0)
 
-                self.draw_text(text, self.font_options, color, (WIN_WIDTH // 2, 180 + i * 40))
+                # Lógica de posicionamento em colunas
+                if i < 5:  # Player 1 (Esquerda)
+                    pos = (WIN_WIDTH // 4, 240 + i * 45)
+                elif i < 10:  # Player 2 (Direita)
+                    pos = (3 * WIN_WIDTH // 4, 240 + (i - 5) * 45)
+                elif opt == "PAUSE":
+                    pos = (WIN_WIDTH // 2, 480)
+                elif opt == "VOLUME":  # Centralizado abaixo
+                    pos = (WIN_WIDTH // 2, 540)
+                else:  # BACK centralizado no final
+                    pos = (WIN_WIDTH // 2, 600)
+
+                self.draw_text(text, self.font_options, color, pos)
+
+            # Instrução de uso centralizada abaixo do botão BACK
+            self.draw_text("PRESS ENTER TO SELECT AND ENTER TO CONFIRM", self.font_options, C_WHITE, (WIN_WIDTH // 2, 660))
 
             pygame.display.flip()
 
@@ -60,7 +81,10 @@ class Settings:
                     if event.type == pygame.KEYDOWN:
                         new_key = event.key
                         opt = options[selected_index]
-                        p = "Player1" if "P1" in opt else "Player2"
+                        if opt == "PAUSE":
+                            const.GAME_KEY_PAUSE = new_key
+                        else:
+                            p = "Player1" if "P1" in opt else "Player2"
                         if "UP" in opt: PLAYER_KEY_UP[p] = new_key
                         elif "DOWN" in opt: PLAYER_KEY_DOWN[p] = new_key
                         elif "LEFT" in opt: PLAYER_KEY_LEFT[p] = new_key
