@@ -40,7 +40,10 @@ class Game:
                             level = Level(self.window, 'Level4', menu_return, player_score)
                             level_return = level.run(player_score)
                             if level_return:
-                                all_levels_completed = True
+                                level = Level(self.window, 'Level5', menu_return, player_score)
+                                level_return = level.run(player_score)
+                                if level_return:
+                                    all_levels_completed = True
 
                 # Call the save in the journey finished(winning or losing)
                 score.save(menu_return, player_score, all_levels_completed)

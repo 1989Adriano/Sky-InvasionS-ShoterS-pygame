@@ -80,7 +80,16 @@ class Level:
                     sys.exit()
                 
                 if event.type == EVENTY_ENEMY_SPAWN:
-                    choice_enemy = random.choice(['Enemy1', 'Enemy2'])               
+                    level_number = int(self.name.replace('Level', ''))
+                    spawn_list = ['Enemy1', 'Enemy2']
+                    if level_number >= 3:
+                        spawn_list.append('Enemy3')
+                    if level_number >= 4:
+                        spawn_list.append('Enemy4')
+                    if level_number >= 5:
+                        spawn_list.append('Enemy5')
+                    
+                    choice_enemy = random.choice(spawn_list)
                     self.entity_list.append(EntityFactory.get_entity(choice_enemy))
 
                 if event.type == EVENTY_TIMEOUT:

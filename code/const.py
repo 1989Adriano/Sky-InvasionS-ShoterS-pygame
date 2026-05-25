@@ -39,6 +39,12 @@ ENTITY_DAMAGE = {
     'stage4_pt3': 0,
     'stage4_pt4': 0,
     'stage4_pt5': 0,
+    'stage5_pt0': 0,
+    'stage5_pt1': 0,
+    'stage5_pt2': 0,
+    'stage5_pt3': 0,
+    'stage5_pt4': 0,
+    'stage5_pt5': 0,
 
     'Player1': 1,           # Damage in colision
     'Player1Shot': 25,
@@ -48,6 +54,12 @@ ENTITY_DAMAGE = {
     'Enemy1Shot': 20,
     'Enemy2': 1,
     'Enemy2Shot': 15,
+    'Enemy3': 1,
+    'Enemy3Shot': 15,
+    'Enemy4': 2,
+    'Enemy4Shot': 25,
+    'Enemy5': 3,
+    'Enemy5Shot': 30,
 }
 
 ENTITY_SCORE ={
@@ -75,6 +87,12 @@ ENTITY_SCORE ={
     'stage4_pt3': 0,
     'stage4_pt4': 0,
     'stage4_pt5': 0,
+    'stage5_pt0': 0,
+    'stage5_pt1': 0,
+    'stage5_pt2': 0,
+    'stage5_pt3': 0,
+    'stage5_pt4': 0,
+    'stage5_pt5': 0,
 
     'Player1': 0,
     'Player1Shot': 0,
@@ -86,6 +104,10 @@ ENTITY_SCORE ={
     'Enemy1Shot': 0,
     'Enemy2': 20,
     'Enemy2Shot': 0,
+    'Enemy3': 30,
+    'Enemy4': 50,
+    'Enemy5': 100,
+    'Enemy5Shot': 0,
 }
 
 ENTITY_SPEED = {
@@ -117,6 +139,13 @@ ENTITY_SPEED = {
     'stage4_pt4': 0.5,
     'stage4_pt5': 1.0,
 
+    'stage5_pt0': 0.0,
+    'stage5_pt1': 0.5,
+    'stage5_pt2': 1.0,
+    'stage5_pt3': 0.0,
+    'stage5_pt4': 0.5,
+    'stage5_pt5': 1.0,
+
     'Player1': 8.0,       
     'Player2': 8.0,
     'Player1Shot': 15.0,  # Speed shooter player 1
@@ -127,9 +156,12 @@ ENTITY_SPEED = {
     'Enemy1Shot': 6.0,   # Speed shooter enemy 1
     'Enemy2Shot': 6.0,   # Speed shooter enemy 2
 
-    'Enemy3': 1.0,
+    'Enemy3': 1.5,
+    'Enemy3Shot': 10.0,
     'Enemy4': 1.0,
-    'Enemy5': 1.0,
+    'Enemy4Shot': 4.0,
+    'Enemy5': 2.5,
+    'Enemy5Shot': 12.0,
 }
 
 ENTITY_HEALTH = {
@@ -157,6 +189,12 @@ ENTITY_HEALTH = {
     'stage4_pt3': 1,
     'stage4_pt4': 1,
     'stage4_pt5': 1,
+    'stage5_pt0': 1,
+    'stage5_pt1': 1,
+    'stage5_pt2': 1,
+    'stage5_pt3': 1,
+    'stage5_pt4': 1,
+    'stage5_pt5': 1,
 
     'Player1': 100,
     'Player1Shot': 1,
@@ -167,6 +205,12 @@ ENTITY_HEALTH = {
     'Enemy1Shot': 1,    
     'Enemy2': 50,       # Health enemy
     'Enemy2Shot': 1,   # Damage shoot
+    'Enemy3': 60,
+    'Enemy3Shot': 1,
+    'Enemy4': 150,
+    'Enemy4Shot': 1,
+    'Enemy5': 200,
+    'Enemy5Shot': 1,
 }
 
 ENTITY_SHOT_DELAY = {
@@ -194,11 +238,20 @@ ENTITY_SHOT_DELAY = {
     'stage4_pt3': 999,
     'stage4_pt4': 999,
     'stage4_pt5': 999,
+    'stage5_pt0': 999,
+    'stage5_pt1': 999,
+    'stage5_pt2': 999,
+    'stage5_pt3': 999,
+    'stage5_pt4': 999,
+    'stage5_pt5': 999,
 
     'Player1': 20,
     'Player2': 20,
     'Enemy1': 100,     # Reduced to ~1.6 segundos
     'Enemy2': 150,     # Reduced to ~2.5 segundos
+    'Enemy3': 100,
+    'Enemy4': 250,
+    'Enemy5': 80,
 }
 
 # -----= M
@@ -210,8 +263,6 @@ MENU_OPTION = (
     'SETTINGS',
     'EXIT'
 )
-
-SOUND_VOLUME = 0.5
 
 # -----= P
 PLAYER_KEY_UP = {'Player1': pygame.K_w, 'Player2': pygame.K_UP}
@@ -226,7 +277,7 @@ WIN_HEIGHT = 700
 
 # -----= S
 SPAWN_TIME_ENEMY = 4000 # 4 seconds
-STAGE_TIME = 10000 # 60 seconds
+STAGE_TIME = 20000 # 60 seconds
 
 # Position text Rank
 SCORE_POS = {
@@ -246,6 +297,9 @@ SCORE_POS = {
     9: (WIN_WIDTH / 2,  540),
     'Back': (WIN_WIDTH / 2, WIN_HEIGHT - 40),
 }
+
+# Sound Initial from Game start with 20%
+SOUND_VOLUME = 0.2
 
 # ----= T
 TIMEOUT_STEP = 100 # 100ms
