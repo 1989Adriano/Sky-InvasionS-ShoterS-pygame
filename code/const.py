@@ -111,45 +111,46 @@ ENTITY_SCORE ={
 }
 
 ENTITY_SPEED = {
-    'stage1_pt0': 0.0,
-    'stage1_pt1': 0.5,
-    'stage1_pt2': 0.7,
-    'stage1_pt3': 0.0,
-    'stage1_pt4': 0.5,
-    'stage1_pt5': 1.0,
+    'stage1_pt0': 0.0,  # backgorund
+    'stage1_pt1': 0.0,  # layout score
+    'stage1_pt2': 0.2,  # cloud
+    'stage1_pt3': 0.3,  # mountain
+    'stage1_pt4': 0.3,
+    'stage1_pt5': 0.5,
+    
 
-    'stage2_pt0': 0.0,
-    'stage2_pt1': 0.5,
-    'stage2_pt2': 0.7,
-    'stage2_pt3': 0.0,
-    'stage2_pt4': 0.5,
-    'stage2_pt5': 1.0,
+    'stage2_pt0': 0.0,  # backgorund
+    'stage2_pt1': 0.0,  # layout score
+    'stage2_pt2': 0.2,  # cloud
+    'stage2_pt3': 0.3,  # mountain
+    'stage2_pt4': 0.3,  
+    'stage2_pt5': 0.5,
 
-    'stage3_pt0': 0.0,
-    'stage3_pt1': 0.5,
-    'stage3_pt2': 1.0,
-    'stage3_pt3': 0.0,
-    'stage3_pt4': 0.5,
-    'stage3_pt5': 1.0,
+    'stage3_pt0': 0.0, # backgorund
+    'stage3_pt1': 0.0, # layout score
+    'stage3_pt2': 0.2, # cloud
+    'stage3_pt3': 0.3, # mountain
+    'stage3_pt4': 0.3,
+    'stage3_pt5': 0.5,
 
-    'stage4_pt0': 0.0,
-    'stage4_pt1': 0.5,
-    'stage4_pt2': 1.0,
-    'stage4_pt3': 0.0,
-    'stage4_pt4': 0.5,
-    'stage4_pt5': 1.0,
+    'stage4_pt0': 0.0, # backgorund
+    'stage4_pt1': 0.0, # layout score
+    'stage4_pt2': 0.5, # sun
+    'stage4_pt3': 0.3,
+    'stage4_pt4': 0.3, # mountain
+    'stage4_pt5': 0.5,
 
-    'stage5_pt0': 0.0,
-    'stage5_pt1': 0.5,
-    'stage5_pt2': 1.0,
-    'stage5_pt3': 0.0,
-    'stage5_pt4': 0.5,
-    'stage5_pt5': 1.0,
+    'stage5_pt0': 0.0, # backgorund
+    'stage5_pt1': 0.0, # layout score
+    'stage5_pt2': 0.5, # cloud
+    'stage5_pt3': 0.3, # mountain
+    'stage5_pt4': 0.5, # river
+    'stage5_pt5': 0.3, # trees
 
-    'Player1': 8.0,       
-    'Player2': 8.0,
-    'Player1Shot': 15.0,  # Speed shooter player 1
-    'Player2Shot': 15.0,  # Speed shooter player 2
+    'Player1': 8.0,       # p1 ship speed
+    'Player2': 8.0,       # p2 ship speed
+    'Player1Shot': 20.0,  # p1 shot speed
+    'Player2Shot': 20.0,  # p2 shot speed
     
     'Enemy1': 1.0,
     'Enemy2': 1.0,
@@ -203,8 +204,8 @@ ENTITY_HEALTH = {
 
     'Enemy1': 40,
     'Enemy1Shot': 1,    
-    'Enemy2': 50,       # Health enemy
-    'Enemy2Shot': 1,   # Damage shoot
+    'Enemy2': 50,       # Enemy health
+    'Enemy2Shot': 1,   # Shot damage
     'Enemy3': 60,
     'Enemy3Shot': 1,
     'Enemy4': 150,
@@ -247,8 +248,8 @@ ENTITY_SHOT_DELAY = {
 
     'Player1': 20,
     'Player2': 20,
-    'Enemy1': 100,     # Reduced to ~1.6 segundos
-    'Enemy2': 150,     # Reduced to ~2.5 segundos
+    'Enemy1': 100,     # Reduced to ~1.6 seconds
+    'Enemy2': 150,     # Reduced to ~2.5 seconds
     'Enemy3': 100,
     'Enemy4': 250,
     'Enemy5': 80,
@@ -271,14 +272,15 @@ PLAYER_KEY_LEFT = {'Player1': pygame.K_a, 'Player2': pygame.K_LEFT}
 PLAYER_KEY_RIGHT = {'Player1': pygame.K_d, 'Player2': pygame.K_RIGHT}
 PLAYER_KEY_SHOT = {'Player1': pygame.K_SPACE, 'Player2': pygame.K_RCTRL}
 GAME_KEY_PAUSE = pygame.K_p
+GAME_KEY_MENU = pygame.K_m
 
 # -----= W
 WIN_WIDTH = 1200
 WIN_HEIGHT = 700
 
 # -----= S
-SPAWN_TIME_ENEMY = 4000 # 4 seconds
-STAGE_TIME = 20000 # 60 seconds
+SPAWN_TIME_ENEMY = 5000 # 5 seconds
+STAGE_TIME = 60000 # 60 seconds
 
 # Position text Rank
 SCORE_POS = {

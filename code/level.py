@@ -6,7 +6,7 @@ import sys
 
 from code.entity import Entity
 from code.entityFactory import EntityFactory
-from code.const import C_BLACK, C_WHITE, C_YELLOW, EVENTY_ENEMY_SPAWN, MENU_OPTION, SPAWN_TIME_ENEMY, WIN_HEIGHT, WIN_WIDTH, C_CYAN, C_RED, STAGE_TIME, EVENTY_TIMEOUT, TIMEOUT_STEP, GAME_KEY_PAUSE
+from code.const import C_BLACK, C_WHITE, C_YELLOW, EVENTY_ENEMY_SPAWN, MENU_OPTION, SPAWN_TIME_ENEMY, WIN_HEIGHT, WIN_WIDTH, C_CYAN, C_RED, STAGE_TIME, EVENTY_TIMEOUT, TIMEOUT_STEP, GAME_KEY_PAUSE, GAME_KEY_MENU
 from code.entity_mediator import EntityMediator
 from code.player import Player
 from code.enemy import Enemy
@@ -42,6 +42,20 @@ class Level:
 
 
     def run(self, player_score: list[int]):
+        # Draws the initial level scenario (background and players) before displaying text
+        self.window.fill(C_BLACK)
+        for ent in self.entity_list:
+            self.window.blit(source=ent.surf, dest=ent.rect)
+
+        # Formats level text (e.g., from 'Level1' to 'LEVEL 1')
+        stage_text = self.name.upper().replace('LEVEL', 'LEVEL ')
+        stage_font = pygame.font.SysFont(name="Lucida Sans Unicode", size=80) # Larger font for stage title
+        text_surf: Surface = stage_font.render(stage_text, True, C_WHITE).convert_alpha()
+        text_rect: Rect = text_surf.get_rect(center=(WIN_WIDTH // 2, WIN_HEIGHT // 2))
+        self.window.blit(source=text_surf, dest=text_rect)
+        pygame.display.flip() # Updates the screen to show text
+        pygame.time.delay(2000) # Keeps text on screen for 2 seconds
+
         pygame.mixer.music.load(f'./asset/{self.name}.mp3')
         pygame.mixer.music.play(-1)
         clock = pygame.time.Clock()
@@ -51,6 +65,8 @@ class Level:
             self.timeout -= dt
             self.window.fill(C_BLACK)
 
+            p1_health, p1_score = 0, player_score[0]
+            p2_health, p2_score = 0, player_score[1]
             new_shots = []
 
             for ent in self.entity_list:
@@ -62,13 +78,12 @@ class Level:
                     if shot is not None:
                         new_shots.append(shot)                
                 
-                # Atualize the global score in real time
                 if ent.name == 'Player1':
+                    p1_health, p1_score = ent.health, ent.score
                     player_score[0] = ent.score
-                    self.level_text(text_size=20, text=f'Player1 - Health: {ent.health} | - Score: {ent.score}', text_color=(C_CYAN), text_pos=(10, 20))
                 if ent.name == 'Player2':
+                    p2_health, p2_score = ent.health, ent.score
                     player_score[1] = ent.score
-                    self.level_text(text_size=20, text=f'Player2 - Health: {ent.health} | - Score: {ent.score}', text_color=(C_RED), text_pos=(10, 35))
                         
 
             if new_shots:
@@ -81,7 +96,8 @@ class Level:
 
                 if event.type == pygame.KEYDOWN:
                     if event.key == GAME_KEY_PAUSE or event.key == pygame.K_ESCAPE:
-                        self.pause()
+                        if self.pause():
+                            return False
                         clock.tick()  # Reinicia o clock para evitar saltos no tempo (timeout)
                 
                 if event.type == EVENTY_ENEMY_SPAWN:
@@ -111,8 +127,18 @@ class Level:
             if not found_player:
                 return False            
 
-            # Printed text Layout
-            self.level_text(text_size=20, text=f'{self.name} - Timeout: {self.timeout / 1000 :.1f}s', text_color=(C_WHITE), text_pos=(10, 5))
+            # HUD Layout: P1, Time, P2
+            y_pos = 22     #
+            x_offset = 250
+
+            # Player 1 Health and Score (centered left of the main center)
+            self.level_text(20, f'P1 Health: {p1_health} | Score: {p1_score}', C_CYAN, (WIN_WIDTH // 2 - x_offset, y_pos), center=True)
+            # Stage Time (main center)
+            self.level_text(20, f'{self.name} - Time: {self.timeout / 1000 :.1f}s', C_WHITE, (WIN_WIDTH // 2, y_pos), center=True)
+            # Player 2 Health and Score (centered right of the main center)
+            if self.game_mode != MENU_OPTION[0]: # If not 1-Player mode
+                self.level_text(20, f'P2 Health: {p2_health} | Score: {p2_score}', C_RED, (WIN_WIDTH // 2 + x_offset, y_pos), center=True)
+
             self.level_text(text_size=20, text=f'Fps: {clock.get_fps() :.0f}', text_color=(C_WHITE), text_pos=(10, WIN_HEIGHT - 20))
             self.level_text(text_size=20, text= f'Entidades: {len(self.entity_list)}', text_color=(C_WHITE), text_pos=(10, WIN_HEIGHT - 40))
             pygame.display.flip()
@@ -125,6 +151,12 @@ class Level:
         text_surf = pause_font.render('PAUSED', True, C_YELLOW).convert_alpha()
         text_rect = text_surf.get_rect(center=(WIN_WIDTH // 2, WIN_HEIGHT // 2))
         self.window.blit(text_surf, text_rect)
+
+        back_font = pygame.font.SysFont(name="Lucida Sans Unicode", size=30)
+        back_surf = back_font.render(f'PRESS {pygame.key.name(GAME_KEY_MENU).upper()} TO RETURN TO MENU', True, C_WHITE).convert_alpha()
+        back_rect = back_surf.get_rect(center=(WIN_WIDTH // 2, WIN_HEIGHT // 2 + 80))
+        self.window.blit(back_surf, back_rect)
+
         pygame.display.flip()
 
         while True:
@@ -133,12 +165,19 @@ class Level:
                     pygame.quit()
                     sys.exit()
                 if event.type == pygame.KEYDOWN:
+                    if event.key == GAME_KEY_MENU:
+                        return True
                     if event.key == GAME_KEY_PAUSE or event.key == pygame.K_ESCAPE:
                         pygame.mixer.music.unpause()
-                        return
+                        return False
             pygame.time.delay(100)
     
-    def level_text(self, text_size: int, text: str, text_color: tuple, text_pos: tuple):
+    def level_text(self, text_size: int, text: str, text_color: tuple, text_pos: tuple, center=False, right=False):
         text_surf: Surface = self.font.render(text, True, text_color).convert_alpha()
-        text_rect: Rect = text_surf.get_rect(left=text_pos[0], top=text_pos[1])
+        if center:
+            text_rect: Rect = text_surf.get_rect(centerx=text_pos[0], top=text_pos[1])
+        elif right:
+            text_rect: Rect = text_surf.get_rect(right=text_pos[0], top=text_pos[1])
+        else:
+            text_rect: Rect = text_surf.get_rect(left=text_pos[0], top=text_pos[1])
         self.window.blit(source=text_surf, dest=text_rect)

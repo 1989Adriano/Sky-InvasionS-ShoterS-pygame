@@ -28,7 +28,7 @@ class Enemy3(Enemy):
         super().__init__(name, position)
 
     def move(self):
-        # Inimigo 3: Avança até 75% da tela e para para atirar (Sniper)
+        # Enemy 3: Advances up to 75% of the screen and stops to shoot (Sniper)
         if self.rect.centerx > WIN_WIDTH * 0.75:
             self.position_x -= ENTITY_SPEED[self.name]
             self.rect.centerx = int(self.position_x)
@@ -36,10 +36,10 @@ class Enemy3(Enemy):
 class Enemy4(Enemy):
     def __init__(self, name: str, position: tuple):
         super().__init__(name, position)
-        self.direction_y = 1 # 1 para baixo, -1 para cima
+        self.direction_y = 1 # 1 for down, -1 for up
 
     def move(self):
-        # Inimigo 4: Movimento senoidal (Zigue-zague vertical enquanto avança)
+        # Enemy 4: Sinusoidal movement (Vertical zigzag while advancing)
         self.position_x -= ENTITY_SPEED[self.name]
         self.position_y += ENTITY_SPEED[self.name] * self.direction_y
         self.rect.centerx = int(self.position_x)
@@ -56,7 +56,7 @@ class Enemy5(Enemy):
         self.direction_y = random.choice([-1, 1])
 
     def move(self):
-        # Inimigo 5: Movimenta-se rápido e muda de direção vertical frequentemente
+        # Enemy 5: Moves fast and changes vertical direction frequently
         self.position_x -= ENTITY_SPEED[self.name]
         self.position_y += (ENTITY_SPEED[self.name] * 2) * self.direction_y
         

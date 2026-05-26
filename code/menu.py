@@ -27,11 +27,11 @@ class Menu:
             # Keep Drawing IMG
             self.window.blit(source=self.surf, dest=self.rect)
 
-            # Config to Titulo
+            # Title config
             self.menu_text(text_size=180, text="MountaiN", text_color=(C_BLACK), text_center_pos=(600, 100))
             self.menu_text(text_size=100, text="ShoterS", text_color=(C_BLACK), text_center_pos=(600, 190))
 
-            # Config to Menu
+            # Menu config
             for i in range(len(MENU_OPTION)):   
                 if i == menu_option:         
                     self.menu_text(text_size=25, text=MENU_OPTION[i], text_color=(C_YELLOW), text_center_pos=(600, 490 + (i * 30)))
