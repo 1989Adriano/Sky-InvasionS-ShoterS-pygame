@@ -351,30 +351,30 @@ GAME_KEY_PAUSE = pygame.K_p
 GAME_KEY_MENU = pygame.K_m
 
 # -----= W
-WIN_WIDTH = 1200
+WIN_WIDTH = 1400
 WIN_HEIGHT = 700
 
 # -----= S
 SPAWN_TIME_ENEMY = 5000 # 5 seconds
 STAGE_TIME = 60000 # 60 seconds
 
-# Position text Rank
+# Position text Rank Score
 SCORE_POS = {
-    'Title': (WIN_WIDTH / 2,  150),
-    'EnterName': (WIN_WIDTH / 2,  180),
-    'Label': (WIN_WIDTH / 2,  210),
-    'Name': (WIN_WIDTH / 2,  240),
-    0: (WIN_WIDTH / 2,  260),
+    'Title': (WIN_WIDTH / 2,  140),
+    'EnterName': (WIN_WIDTH / 2,  160),
+    'Label': (WIN_WIDTH / 2,  200),
+    'Name': (WIN_WIDTH / 2,  160),
+    0: (WIN_WIDTH / 2,  250),
     1: (WIN_WIDTH / 2,  290),
-    2: (WIN_WIDTH / 2,  320),
-    3: (WIN_WIDTH / 2,  350),
-    4: (WIN_WIDTH / 2,  380),
-    5: (WIN_WIDTH / 2,  410),
-    6: (WIN_WIDTH / 2,  440),
-    7: (WIN_WIDTH / 2,  470),
-    8: (WIN_WIDTH / 2,  500),
-    9: (WIN_WIDTH / 2,  540),
-    'Back': (WIN_WIDTH / 2, WIN_HEIGHT - 40),
+    2: (WIN_WIDTH / 2,  330),
+    3: (WIN_WIDTH / 2,  370),
+    4: (WIN_WIDTH / 2,  410),
+    5: (WIN_WIDTH / 2,  450),
+    6: (WIN_WIDTH / 2,  490),
+    7: (WIN_WIDTH / 2,  530),
+    8: (WIN_WIDTH / 2,  570),
+    9: (WIN_WIDTH / 2,  610),
+    'Back': (WIN_WIDTH / 2, WIN_HEIGHT - 25),
 }
 
 # Sound Initial from Game start with 20%

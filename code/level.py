@@ -44,7 +44,8 @@ class Level:
             pygame.time.set_timer(EVENTY_ENEMY_SPAWN, current_spawn_time)
         
         pygame.time.set_timer(EVENTY_TIMEOUT, TIMEOUT_STEP)
-        self.font = pygame.font.SysFont(name="Lucida Sans Unicode", size=20)
+        self.font = pygame.font.SysFont(name="Lucida Sans Unicode", size=15)
+        self.font_hud = pygame.font.SysFont(name="Lucida Sans Unicode", size=28)
 
 
     def run(self, player_score: list[int]):
@@ -53,9 +54,9 @@ class Level:
         for ent in self.entity_list:
             self.window.blit(source=ent.surf, dest=ent.rect)
 
-        # Formats level text (e.g., from 'Level1' to 'LEVEL 1')
-        stage_text = self.name.upper().replace('LEVEL', 'LEVEL ')
-        stage_font = pygame.font.SysFont(name="Lucida Sans Unicode", size=80) # Larger font for stage title
+        # Formats level text (e.g., from 'Level1' to 'STAGE 1')
+        stage_text = self.name.upper().replace('LEVEL', 'STAGE ')
+        stage_font = pygame.font.SysFont(name="Lucida Sans Unicode", size=160) # Doubled font size for stage title
         text_surf: Surface = stage_font.render(stage_text, True, C_WHITE).convert_alpha()
         text_rect: Rect = text_surf.get_rect(center=(WIN_WIDTH // 2, WIN_HEIGHT // 2))
         self.window.blit(source=text_surf, dest=text_rect)
@@ -138,12 +139,12 @@ class Level:
             x_offset = 250
 
             # Player 1 Health and Score (centered left of the main center)
-            self.level_text(20, f'P1 Health: {p1_health} | Score: {p1_score}', C_CYAN, (WIN_WIDTH // 2 - x_offset, y_pos), center=True)
+            self.level_text(32, f'P1 Health: {p1_health} | Score: {p1_score}', C_CYAN, (WIN_WIDTH // 2 - x_offset, y_pos), center=True)
             # Stage Time (main center)
-            self.level_text(20, f'{self.name} - Time: {self.timeout / 1000 :.1f}s', C_WHITE, (WIN_WIDTH // 2, y_pos), center=True)
+            self.level_text(22, f'{self.name} - Time: {self.timeout / 1000 :.1f}s', C_YELLOW, (WIN_WIDTH // 2, y_pos), center=True)
             # Player 2 Health and Score (centered right of the main center)
             if self.game_mode != MENU_OPTION[0]: # If not 1-Player mode
-                self.level_text(20, f'P2 Health: {p2_health} | Score: {p2_score}', C_RED, (WIN_WIDTH // 2 + x_offset, y_pos), center=True)
+                self.level_text(32, f'P2 Health: {p2_health} | Score: {p2_score}', C_RED, (WIN_WIDTH // 2 + x_offset, y_pos), center=True)
 
             self.level_text(text_size=20, text=f'Fps: {clock.get_fps() :.0f}', text_color=(C_WHITE), text_pos=(10, WIN_HEIGHT - 20))
             self.level_text(text_size=20, text= f'Entidades: {len(self.entity_list)}', text_color=(C_WHITE), text_pos=(10, WIN_HEIGHT - 40))
@@ -179,7 +180,8 @@ class Level:
             pygame.time.delay(100)
     
     def level_text(self, text_size: int, text: str, text_color: tuple, text_pos: tuple, center=False, right=False):
-        text_surf: Surface = self.font.render(text, True, text_color).convert_alpha()
+        font_to_use = self.font_hud if text_size > 20 else self.font
+        text_surf: Surface = font_to_use.render(text, True, text_color).convert_alpha()
         if center:
             text_rect: Rect = text_surf.get_rect(centerx=text_pos[0], top=text_pos[1])
         elif right:

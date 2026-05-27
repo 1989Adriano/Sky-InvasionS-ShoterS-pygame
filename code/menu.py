@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 import pygame.image
 import pygame.transform
-from code.const import WIN_HEIGHT, C_BLACK, MENU_OPTION, C_WHITE, C_YELLOW
+from code.const import WIN_WIDTH, WIN_HEIGHT, C_BLACK, MENU_OPTION, C_WHITE, C_YELLOW
 from pygame import Surface, Rect
 from pygame.font import Font
 
@@ -27,15 +27,15 @@ class Menu:
             self.window.blit(source=self.surf, dest=self.rect)
 
             # Title config
-            self.menu_text(text_size=180, text="MountaiN", text_color=(C_BLACK), text_center_pos=(600, 100))
-            self.menu_text(text_size=100, text="ShoterS", text_color=(C_BLACK), text_center_pos=(600, 190))
+            self.menu_text(text_size=180, text="MountaiN", text_color=(C_BLACK), text_center_pos=(WIN_WIDTH // 2, 100))
+            self.menu_text(text_size=100, text="ShoterS", text_color=(C_BLACK), text_center_pos=(WIN_WIDTH // 2, 190))
 
             # Menu config
             for i in range(len(MENU_OPTION)):   
                 if i == menu_option:         
-                    self.menu_text(text_size=25, text=MENU_OPTION[i], text_color=(C_YELLOW), text_center_pos=(600, 490 + (i * 30)))
+                    self.menu_text(text_size=25, text=MENU_OPTION[i], text_color=(C_YELLOW), text_center_pos=(WIN_WIDTH // 2, 490 + (i * 30)))
                 else:
-                    self.menu_text(text_size=25, text=MENU_OPTION[i], text_color=(C_WHITE), text_center_pos=(600, 490 + (i * 30)))
+                    self.menu_text(text_size=25, text=MENU_OPTION[i], text_color=(C_WHITE), text_center_pos=(WIN_WIDTH // 2, 490 + (i * 30)))
             pygame.display.flip()       
 
             # Check for all events

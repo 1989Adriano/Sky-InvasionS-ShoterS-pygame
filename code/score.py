@@ -12,9 +12,9 @@ class Score:
         self.window = window
         self.surf = pygame.image.load("asset/Score.png").convert_alpha()
         self.rect = self.surf.get_rect(left=0, top=0)
-        self.font_50 = pygame.font.SysFont("Lucida Sans Unicode", 50)
-        self.font_status = pygame.font.SysFont("Segoe UI", 100, bold=True)
-        self.font_20 = pygame.font.SysFont("Lucida Sans Unicode", 40)
+        self.font_50 = pygame.font.SysFont("Lucida Sans Unicode", 90) # top 10 score
+        self.font_status = pygame.font.SysFont("Segoe UI", 100, bold=True) # win/lose
+        self.font_20 = pygame.font.SysFont("Consolas", 25)  # label list
         self.font_msg = pygame.font.SysFont("Lucida Sans Unicode", 20)
 
     def save(self, game_mode: str, player_score: list[int], is_victory: bool):
@@ -59,7 +59,6 @@ class Score:
 
         while True:
             self.window.blit(source=self.surf, dest=self.rect)
-            self.draw_text(self.font_50, status_text, C_YELLOW, SCORE_POS['Title'])
             self.draw_text(self.font_50, text, C_YELLOW, SCORE_POS['EnterName'])
             self.draw_text(self.font_50, name, C_YELLOW, SCORE_POS['Name'])
             self.draw_text(self.font_msg, 'Type 3 chars and press ENTER to save', C_WHITE, SCORE_POS['Back'])
@@ -76,7 +75,7 @@ class Score:
                         return
                     elif event.key == pygame.K_BACKSPACE:
                         name = name[:-1]                    
-                    elif len(name) < 3:
+                    elif len(name) < 3 and event.unicode.isalnum():
                         name += event.unicode.upper()            
 
     def show(self):
@@ -89,13 +88,23 @@ class Score:
         while True:            
             self.window.blit(source=self.surf, dest=self.rect)
             self.draw_text(self.font_50, 'TOP 10 SCORE', C_YELLOW, SCORE_POS['Title'])
-            self.draw_text(self.font_msg, 'NOME : SCORE - TIME DATA', C_YELLOW, SCORE_POS['Label'])
+            
+            # Calcula a largura do texto para manter o bloco centralizado, mas justificado à esquerda
+            header_text = "RANK    NOME    SCORE    DATA"
+            text_width = self.font_20.size(header_text)[0]
+            list_x = (WIN_WIDTH - text_width) // 2
+
+            # Cabeçalho justificado à esquerda
+            self.draw_text(self.font_20, header_text, C_YELLOW, (list_x, SCORE_POS['Label'][1]), align='left')
 
             for i in range(len(list_score)):
                 # row: [id, name, score, date]
                 row = list_score[i]
-                text = f'{i+1} - {row[1]} : {row[2]:05d} - {row[3]}'
-                self.draw_text(self.font_20, text, C_YELLOW, SCORE_POS[i])            
+                # Linha de resultado justificada à esquerda
+                score_line = f"{i+1:02d}{' '*6}{row[1]:<3}{' '*5}{row[2]:05d}{' '*4}{row[3]}"
+
+                self.draw_text(self.font_20, score_line, C_YELLOW, (list_x, SCORE_POS[i][1]), align='left')
+
             self.draw_text(self.font_msg, 'Press ESC to return to Menu', C_WHITE, SCORE_POS['Back'])
 
             for event in pygame.event.get():
@@ -107,9 +116,14 @@ class Score:
                         return
             pygame.display.flip()
 
-    def draw_text(self, font: Font, text: str, text_color: tuple, text_center_pos: tuple):
+    def draw_text(self, font: Font, text: str, text_color: tuple, text_pos: tuple, align='center'):
         text_surf: Surface = font.render(text, True, text_color).convert_alpha()
-        text_rect: Rect = text_surf.get_rect(center=text_center_pos)
+        if align == 'center':
+            text_rect: Rect = text_surf.get_rect(center=text_pos)
+        elif align == 'left':
+            text_rect: Rect = text_surf.get_rect(left=text_pos[0], centery=text_pos[1])
+        elif align == 'right':
+            text_rect: Rect = text_surf.get_rect(right=text_pos[0], centery=text_pos[1])
         self.window.blit(source=text_surf, dest=text_rect)
 
     @staticmethod
@@ -117,5 +131,5 @@ class Score:
         current_datetime = datetime.now()
         current_time = current_datetime.strftime("%H:%M")
         currente_date = current_datetime.strftime("%d/%m/%Y")
-        return f'{current_time} - {currente_date}'    
+        return f'{currente_date}'    
     
