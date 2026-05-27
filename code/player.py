@@ -41,7 +41,6 @@ class Player(Entity):
                 return EntityFactory.get_entity(f'{self.name}Shot', position=(self.rect.right, self.rect.centery))
         
         if self.shot_delay < 0:
-            self.shot_delay = 0
-            
+            self.shot_delay = 0            
         return None
     

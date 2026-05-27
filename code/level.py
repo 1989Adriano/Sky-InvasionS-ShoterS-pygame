@@ -105,7 +105,7 @@ class Level:
                     if event.key == GAME_KEY_PAUSE or event.key == pygame.K_ESCAPE:
                         if self.pause():
                             return False
-                        clock.tick()  # Reinicia o clock para evitar saltos no tempo (timeout)
+                        clock.tick()
                 
                 if event.type == EVENTY_ENEMY_SPAWN:
                     level_number = int(self.name.replace('Level', ''))

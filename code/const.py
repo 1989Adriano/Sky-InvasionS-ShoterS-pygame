@@ -76,7 +76,7 @@ ENTITY_DAMAGE = {
     'Enemy8Shot': 40,   # Heavy shot
 }
 
-ENTITY_SCORE ={
+ENTITY_SCORE = {
     'stage1_pt0': 0,
     'stage1_pt1': 0,
     'stage1_pt2': 0,
@@ -361,19 +361,19 @@ STAGE_TIME = 60000 # 60 seconds
 # Position text Rank Score
 SCORE_POS = {
     'Title': (WIN_WIDTH / 2,  140),
-    'EnterName': (WIN_WIDTH / 2,  160),
-    'Label': (WIN_WIDTH / 2,  200),
-    'Name': (WIN_WIDTH / 2,  160),
-    0: (WIN_WIDTH / 2,  250),
-    1: (WIN_WIDTH / 2,  290),
-    2: (WIN_WIDTH / 2,  330),
-    3: (WIN_WIDTH / 2,  370),
-    4: (WIN_WIDTH / 2,  410),
-    5: (WIN_WIDTH / 2,  450),
-    6: (WIN_WIDTH / 2,  490),
-    7: (WIN_WIDTH / 2,  530),
-    8: (WIN_WIDTH / 2,  570),
-    9: (WIN_WIDTH / 2,  610),
+    'EnterName': (WIN_WIDTH / 2,  220),
+    'Label': (WIN_WIDTH / 2,  230),
+    'Name': (WIN_WIDTH / 2,  380),
+    0: (WIN_WIDTH / 2, 280),
+    1: (WIN_WIDTH / 2,  320),
+    2: (WIN_WIDTH / 2,  360),
+    3: (WIN_WIDTH / 2,  400),
+    4: (WIN_WIDTH / 2,  440),
+    5: (WIN_WIDTH / 2,  480),
+    6: (WIN_WIDTH / 2,  520),
+    7: (WIN_WIDTH / 2,  560),
+    8: (WIN_WIDTH / 2,  600),
+    9: (WIN_WIDTH / 2,  640),
     'Back': (WIN_WIDTH / 2, WIN_HEIGHT - 25),
 }
 

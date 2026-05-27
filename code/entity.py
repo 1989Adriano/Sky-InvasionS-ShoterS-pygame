@@ -18,7 +18,6 @@ class Entity(ABC):
         self.score = ENTITY_SCORE.get(self.name, 0)
         self.last_dmg = 'None'
 
-
     @abstractmethod
     def move(self):     
         pass

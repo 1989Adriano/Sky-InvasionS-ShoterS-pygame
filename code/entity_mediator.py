@@ -22,7 +22,7 @@ class EntityMediator:
                 ent.health = 0
 
     @staticmethod
-    def __verify_colision_entity(ent1, ent2):
+    def __verify_collision_entity(ent1, ent2):
         valid_collision = False
 
         if isinstance(ent1, Enemy) and isinstance(ent2, PlayerShot):
@@ -64,7 +64,7 @@ class EntityMediator:
             EntityMediator.__verify_collision_window(entity1)
             for j in range(i + 1, len(entity_list)):
                 entity2 = entity_list[j]
-                EntityMediator.__verify_colision_entity(entity1, entity2)
+                EntityMediator.__verify_collision_entity(entity1, entity2)
 
     @staticmethod
     def verify_health(entity_list: list[Entity]):

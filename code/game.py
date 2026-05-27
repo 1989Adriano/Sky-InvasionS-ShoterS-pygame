@@ -1,22 +1,117 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
+import os
+import sys
 import pygame
-from code.menu import Menu, MENU_OPTION
-from code.const import WIN_WIDTH, WIN_HEIGHT, SOUND_VOLUME
-from code.level import Level
-from code.score import Score
-from code.settings import Settings
+from .menu import Menu, MENU_OPTION
+from .const import WIN_WIDTH, WIN_HEIGHT, SOUND_VOLUME, PLAYER_KEY_UP, PLAYER_KEY_DOWN, PLAYER_KEY_LEFT, PLAYER_KEY_RIGHT, PLAYER_KEY_SHOT, C_WHITE, C_YELLOW
+from .level import Level
+from .score import Score
+from .settings import Settings
 
 
 class Game:
     def __init__(self):
-        # Start System
+        # Initialize Pygame system
         pygame.init()
         pygame.mixer.music.set_volume(SOUND_VOLUME)
-        # Size Scream/Window
+        # Set screen/window size
         self.window = pygame.display.set_mode(size=(WIN_WIDTH, WIN_HEIGHT))
 
-    def run(self, ):
+    def play_intro(self):
+        clock = pygame.time.Clock()
+        font = pygame.font.SysFont("Lucida Sans Unicode", 25)
+        font_title = pygame.font.SysFont("Lucida Sans Unicode", 35)
+        
+        # Prepare separate command lists
+        p1_commands = [
+            "PLAYER 1",
+            f"UP: {pygame.key.name(PLAYER_KEY_UP['Player1']).upper()}",
+            f"DOWN: {pygame.key.name(PLAYER_KEY_DOWN['Player1']).upper()}",
+            f"LEFT: {pygame.key.name(PLAYER_KEY_LEFT['Player1']).upper()}",
+            f"RIGHT: {pygame.key.name(PLAYER_KEY_RIGHT['Player1']).upper()}",
+            f"SHOT: {pygame.key.name(PLAYER_KEY_SHOT['Player1']).upper()}"
+        ]
+        p2_commands = [
+            "PLAYER 2",
+            f"UP: {pygame.key.name(PLAYER_KEY_UP['Player2']).upper()}",
+            f"DOWN: {pygame.key.name(PLAYER_KEY_DOWN['Player2']).upper()}",
+            f"LEFT: {pygame.key.name(PLAYER_KEY_LEFT['Player2']).upper()}",
+            f"RIGHT: {pygame.key.name(PLAYER_KEY_RIGHT['Player2']).upper()}",
+            f"SHOT: {pygame.key.name(PLAYER_KEY_SHOT['Player2']).upper()}"
+        ]
+
+        cv2_available = False
+        video = None
+        try:
+            import cv2           
+            base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            video_path = os.path.join(base_path, "asset", "abertura.mp4")
+            video = cv2.VideoCapture(video_path)
+            
+            if video.isOpened():
+                cv2_available = True
+            else:
+                print(f"\n[WARNING] Video not found or codec not supported: {video_path}")
+        except ImportError:
+            print("\n[WARNING] OpenCV (cv2) not found. Using static command screen.")
+            print("Hint: For Python 3.13, try: python -m pip install opencv-python")
+
+        # Clear residual events and wait for the user to release the ENTER key from the menu
+        pygame.event.clear()
+        waiting_release = True
+
+        while True:
+            frame_to_draw = None
+            if cv2_available and video:
+                ret, frame = video.read()
+                if ret:                    
+                    frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                    height, width, _ = frame.shape
+                    video_surf = pygame.image.frombuffer(frame.tobytes(), (width, height), "RGB")
+                    frame_to_draw = pygame.transform.scale(video_surf, (WIN_WIDTH, WIN_HEIGHT))
+                else:
+                    # End of video: reset to the beginning to create an infinite loop
+                    video.set(cv2.CAP_PROP_POS_FRAMES, 0)
+                    continue
+
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    if video: video.release()
+                    pygame.quit()
+                    sys.exit()
+                if event.type == pygame.KEYUP:
+                    waiting_release = False # User released the menu key
+                if event.type == pygame.KEYDOWN and not waiting_release: 
+                    if video: video.release()
+                    return
+
+            if frame_to_draw:
+                self.window.blit(frame_to_draw, (0, 0))
+            else:
+                # If no video, fill with a background color for the command screen
+                self.window.fill((30, 30, 50)) # Azul escuro profundo
+            
+            # Draw Player 1 List (Further left)
+            for i, line in enumerate(p1_commands):
+                color = C_YELLOW if i == 0 else C_WHITE
+                txt = font.render(line, True, color)
+                self.window.blit(txt, (WIN_WIDTH // 8 - txt.get_width() // 2, WIN_HEIGHT - 220 + (i * 30)))
+
+            # Draw Player 2 List (Further right)
+            for i, line in enumerate(p2_commands):
+                color = C_YELLOW if i == 0 else C_WHITE
+                txt = font.render(line, True, color)
+                self.window.blit(txt, (7 * WIN_WIDTH // 8 - txt.get_width() // 2, WIN_HEIGHT - 220 + (i * 30)))
+
+            # Continue Message (Footer)
+            footer_txt = font.render("PRESS ANY KEY TO CONTINUE", True, C_WHITE)
+            self.window.blit(footer_txt, (WIN_WIDTH // 2 - footer_txt.get_width() // 2, WIN_HEIGHT - 40))
+
+            pygame.display.flip()
+            clock.tick(30)        
+
+    def run(self):
         # Looping Menu Window
         while True:
             score = Score(self.window)
@@ -25,10 +120,11 @@ class Game:
 
             # Choice Menu Itens
             if menu_return in [MENU_OPTION[0], MENU_OPTION[1], MENU_OPTION[2]]:
+                self.play_intro()
                 player_score = [0, 0] # [Player1, Player2]
                 all_levels_completed = False
                 
-                # List of all levels to play
+                # List of all levels to play in sequence
                 levels_to_play = ['Level1', 'Level2', 'Level3', 'Level4', 'Level5', 'Level6', 'Level7']
                 
                 for level_name in levels_to_play:
@@ -36,7 +132,7 @@ class Game:
                     level_return = level.run(player_score)
                     if not level_return: # If player loses or returns to menu
                         all_levels_completed = False
-                        break # Exit the level progression loop
+                        break # Exit the level progression loop if player loses or goes to menu
                 else: # This 'else' block executes if the loop completes without a 'break'
                     all_levels_completed = True
 

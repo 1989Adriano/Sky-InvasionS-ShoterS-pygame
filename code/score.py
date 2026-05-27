@@ -12,9 +12,10 @@ class Score:
         self.window = window
         self.surf = pygame.image.load("asset/Score.png").convert_alpha()
         self.rect = self.surf.get_rect(left=0, top=0)
-        self.font_50 = pygame.font.SysFont("Lucida Sans Unicode", 90) # top 10 score
-        self.font_status = pygame.font.SysFont("Segoe UI", 100, bold=True) # win/lose
-        self.font_20 = pygame.font.SysFont("Consolas", 25)  # label list
+        self.font_50 = pygame.font.SysFont("Lucida Sans Unicode", 90)  # Top 10 score
+        self.font_status = pygame.font.SysFont("Segoe UI", 100, bold=True)  # Win/lose
+        self.font_header_list = pygame.font.SysFont("Consolas", 45, bold=True)  # Larger header
+        self.font_20 = pygame.font.SysFont("Consolas", 25)  # Label list
         self.font_msg = pygame.font.SysFont("Lucida Sans Unicode", 20)
 
     def save(self, game_mode: str, player_score: list[int], is_victory: bool):
@@ -70,7 +71,7 @@ class Score:
                     quit()
                 elif event.type == pygame.KEYDOWN:             
                     if event.key == pygame.K_RETURN and len(name) == 3:
-                        db_proxy.save({'name': name, 'score': score, 'date': self.get_formmated_date()})
+                        db_proxy.save({'name': name, 'score': score, 'date': self.get_formatted_date()})
                         db_proxy.close()
                         return
                     elif event.key == pygame.K_BACKSPACE:
@@ -89,19 +90,19 @@ class Score:
             self.window.blit(source=self.surf, dest=self.rect)
             self.draw_text(self.font_50, 'TOP 10 SCORE', C_YELLOW, SCORE_POS['Title'])
             
-            # Calcula a largura do texto para manter o bloco centralizado, mas justificado à esquerda
+            # Calculate width using the header font to maintain correct centering
             header_text = "RANK    NOME    SCORE    DATA"
-            text_width = self.font_20.size(header_text)[0]
+            text_width = self.font_header_list.size(header_text)[0]
             list_x = (WIN_WIDTH - text_width) // 2
 
-            # Cabeçalho justificado à esquerda
-            self.draw_text(self.font_20, header_text, C_YELLOW, (list_x, SCORE_POS['Label'][1]), align='left')
+            # Left-justified header with the new larger font
+            self.draw_text(self.font_header_list, header_text, C_YELLOW, (list_x, SCORE_POS['Label'][1]), align='left')
 
             for i in range(len(list_score)):
                 # row: [id, name, score, date]
                 row = list_score[i]
-                # Linha de resultado justificada à esquerda
-                score_line = f"{i+1:02d}{' '*6}{row[1]:<3}{' '*5}{row[2]:05d}{' '*4}{row[3]}"
+                # Left-justified result line
+                score_line = f"{i+1:02d}{' '*12}{row[1]:<3}{' '*12}{row[2]:05d}{' '*10}{row[3]}"
 
                 self.draw_text(self.font_20, score_line, C_YELLOW, (list_x, SCORE_POS[i][1]), align='left')
 
@@ -127,9 +128,9 @@ class Score:
         self.window.blit(source=text_surf, dest=text_rect)
 
     @staticmethod
-    def get_formmated_date():
+    def get_formatted_date():
         current_datetime = datetime.now()
-        current_time = current_datetime.strftime("%H:%M")
-        currente_date = current_datetime.strftime("%d/%m/%Y")
-        return f'{currente_date}'    
+        current_date = current_datetime.strftime("%d/%m/%Y")
+        return f'{current_date}'
+
     

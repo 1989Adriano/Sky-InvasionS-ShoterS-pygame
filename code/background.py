@@ -1,7 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 from code.entity import Entity
-from code.const import WIN_WIDTH, ENTITY_SPEED 
+from code.const import ENTITY_SPEED 
 
 
 class Background(Entity):

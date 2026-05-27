@@ -6,8 +6,8 @@ from code.background import Background
 from code.const import WIN_WIDTH, WIN_HEIGHT
 from code.enemy import Enemy, Enemy3, Enemy4, Enemy5, Enemy8
 from code.player import Player
-from code.player_shot import PlayerShot
-from code.enemy_shot import EnemyShot
+from .player_shot import PlayerShot
+from .enemy_shot import EnemyShot
 
 
 class EntityFactory:

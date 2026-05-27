@@ -1,5 +1,5 @@
-import code.const as const
 import pygame
+import code.const as const
 
 from code.const import C_YELLOW, C_BLACK, C_WHITE, WIN_HEIGHT, WIN_WIDTH, PLAYER_KEY_UP, PLAYER_KEY_DOWN, PLAYER_KEY_LEFT, PLAYER_KEY_RIGHT, PLAYER_KEY_SHOT
 
@@ -101,14 +101,24 @@ class Settings:
 
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_DOWN:
-                        selected_index = (selected_index + 1) % len(options)
+                        if selected_index in [4, 9, 12]:  # End of P1, P2, and Buttons columns
+                            selected_index = 13  # Jump directly to BACK
+                        elif selected_index == 13:
+                            selected_index = 0  # Return to top (P1 UP)
+                        else:
+                            selected_index += 1
                     elif event.key == pygame.K_UP:
-                        selected_index = (selected_index - 1) % len(options)
+                        if selected_index in [0, 5, 10]:  # Top of P1, P2, and Buttons columns
+                            selected_index = 13  # Jump to BACK (circularity)
+                        elif selected_index == 13:
+                            selected_index = 12  # Return to the end of the last column (Volume)
+                        else:
+                            selected_index -= 1
                     elif event.key == pygame.K_LEFT:
                         if options[selected_index] == "BUTTON VOLUME":
                             const.SOUND_VOLUME = max(0.0, const.SOUND_VOLUME - 0.1)
                             pygame.mixer.music.set_volume(const.SOUND_VOLUME)
-                        elif selected_index < 13:  # Navegação entre colunas (P1 -> Buttons -> P2 -> P1)
+                        elif selected_index < 13:  # Column navigation (P1 -> Buttons -> P2 -> P1)
                             if selected_index < 5: selected_index = min(selected_index + 10, 12)
                             elif selected_index < 10: selected_index -= 5
                             else: selected_index -= 5
@@ -116,7 +126,7 @@ class Settings:
                         if options[selected_index] == "BUTTON VOLUME":
                             const.SOUND_VOLUME = min(1.0, const.SOUND_VOLUME + 0.1)
                             pygame.mixer.music.set_volume(const.SOUND_VOLUME)
-                        elif selected_index < 13:  # Navegação entre colunas (P1 -> P2 -> Buttons -> P1)
+                        elif selected_index < 13:  # Column navigation (P1 -> P2 -> Buttons -> P1)
                             if selected_index < 5: selected_index += 5
                             elif selected_index < 10: selected_index = min(selected_index + 5, 12)
                             else: selected_index -= 10
