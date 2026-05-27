@@ -3,7 +3,7 @@ import sys
 import pygame
 from pygame.font import Font
 from pygame import Surface, Rect
-from code.const import C_YELLOW, SCORE_POS, MENU_OPTION, C_WHITE
+from code.const import C_YELLOW, SCORE_POS, MENU_OPTION, C_WHITE, WIN_WIDTH, WIN_HEIGHT
 from code.db_proxy import DBProxy
 
 
@@ -13,9 +13,9 @@ class Score:
         self.surf = pygame.image.load("asset/Score.png").convert_alpha()
         self.rect = self.surf.get_rect(left=0, top=0)
         self.font_50 = pygame.font.SysFont("Lucida Sans Unicode", 50)
+        self.font_status = pygame.font.SysFont("Segoe UI", 100, bold=True)
         self.font_20 = pygame.font.SysFont("Lucida Sans Unicode", 40)
         self.font_msg = pygame.font.SysFont("Lucida Sans Unicode", 20)
-
 
     def save(self, game_mode: str, player_score: list[int], is_victory: bool):
         pygame.mixer.music.load("asset/score.mp3")
@@ -23,6 +23,24 @@ class Score:
         db_proxy = DBProxy('DBScore.db')
         name = ''
         status_text = 'YOU WIN!!' if is_victory else 'YOU LOSE'
+
+        # Show centered status message first
+        while True:
+            self.window.blit(source=self.surf, dest=self.rect)
+            self.draw_text(self.font_status, status_text, C_YELLOW, (WIN_WIDTH // 2, WIN_HEIGHT // 2))
+            self.draw_text(self.font_msg, 'Press ENTER to continue', C_WHITE, SCORE_POS['Back'])
+            pygame.display.flip()
+
+            go_next = False
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    quit()
+                elif event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_RETURN:
+                        go_next = True
+            if go_next:
+                break
         
         # Define the final score and the text learning is based on game mode
         if game_mode == MENU_OPTION[0]:
@@ -59,8 +77,7 @@ class Score:
                     elif event.key == pygame.K_BACKSPACE:
                         name = name[:-1]                    
                     elif len(name) < 3:
-                        name += event.unicode.upper()
-            
+                        name += event.unicode.upper()            
 
     def show(self):
         pygame.mixer.music.load("asset/score.mp3") 
@@ -90,12 +107,10 @@ class Score:
                         return
             pygame.display.flip()
 
-
     def draw_text(self, font: Font, text: str, text_color: tuple, text_center_pos: tuple):
         text_surf: Surface = font.render(text, True, text_color).convert_alpha()
         text_rect: Rect = text_surf.get_rect(center=text_center_pos)
         self.window.blit(source=text_surf, dest=text_rect)
-
 
     @staticmethod
     def get_formmated_date():

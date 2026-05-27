@@ -67,3 +67,30 @@ class Enemy5(Enemy):
             self.direction_y = -1
         elif self.rect.top <= 0:
             self.direction_y = 1
+
+class Enemy8(Enemy):
+    def __init__(self, name: str, position: tuple):
+        super().__init__(name, position)
+        self.direction_y = 1
+
+    def move(self):
+        # Boss stays on the right side moving up and down
+        if self.rect.centerx > WIN_WIDTH * 0.8:
+            self.position_x -= ENTITY_SPEED[self.name]
+        
+        self.position_y += ENTITY_SPEED[self.name] * 2 * self.direction_y
+        self.rect.centerx = int(self.position_x)
+        self.rect.centery = int(self.position_y)
+
+        if self.rect.bottom >= WIN_HEIGHT - 50: self.direction_y = -1
+        elif self.rect.top <= 50: self.direction_y = 1
+
+    def shot(self):
+        self.shot_delay -= 1
+        if self.shot_delay <= 0:
+            self.shot_delay = ENTITY_SHOT_DELAY.get(self.name, 100)
+            # Boss fires two types of shots randomly
+            shot_name = random.choice(['Enemy7Shot', 'Enemy8Shot'])
+            from code.entityFactory import EntityFactory
+            return EntityFactory.get_entity(shot_name, position=(self.rect.left, self.rect.centery))
+        return None

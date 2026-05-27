@@ -3,7 +3,6 @@ from code.const import ENTITY_SPEED, WIN_WIDTH
 
 
 class PlayerShot(Entity):
-
     def __init__(self, name: str, position: tuple):
         super().__init__(name, position)
 

@@ -12,9 +12,8 @@ class Menu:
         self.window = window
         img_original = pygame.image.load("asset/menu.jpg").convert_alpha()   
         size_window = self.window.get_width()        
-        self.surf = pygame.transform.scale(img_original, (size_window, WIN_HEIGHT))        
+        self.surf = pygame.transform.scale(img_original, (size_window, WIN_HEIGHT))   
         self.rect = self.surf.get_rect(left=0, top=0)
-
 
     def run(self):       
         # Select start player initial

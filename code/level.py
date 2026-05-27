@@ -31,11 +31,17 @@ class Level:
             player.score = player_score[1]
             self.entity_list.append(player)
 
-        # Progression rule: The spawn interval decreases by 1 second each level.
-        # Extracts the number from the name (e.g., "Level2" -> 2) and applies the reduction.
+        # Smoother progression rule:
         level_number = int(self.name.replace('Level', ''))
-        current_spawn_time = max(1000, SPAWN_TIME_ENEMY - (level_number - 1) * 1000)
-        pygame.time.set_timer(EVENTY_ENEMY_SPAWN, current_spawn_time)
+
+        if level_number == 7:
+            # Level 7 is Boss only, stop regular spawns and add Boss
+            pygame.time.set_timer(EVENTY_ENEMY_SPAWN, 0)
+            self.entity_list.append(EntityFactory.get_entity('Enemy8'))
+        else:
+            # Decreases by 600ms per level with a 2-second floor to keep it playable
+            current_spawn_time = max(2000, SPAWN_TIME_ENEMY - (level_number - 1) * 600)
+            pygame.time.set_timer(EVENTY_ENEMY_SPAWN, current_spawn_time)
         
         pygame.time.set_timer(EVENTY_TIMEOUT, TIMEOUT_STEP)
         self.font = pygame.font.SysFont(name="Lucida Sans Unicode", size=20)

@@ -9,8 +9,7 @@ from code.entity import Entity
 class Player(Entity):
     def __init__(self, name:  str, position: tuple):
         super().__init__(name, position)
-        self.shot_delay = ENTITY_SHOT_DELAY[self.name]
-    
+        self.shot_delay = ENTITY_SHOT_DELAY[self.name]    
 
     def move(self):
         # Player movement controls using keyboard input(const.py)

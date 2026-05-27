@@ -11,3 +11,4 @@ class EnemyShot(Entity):
         self.rect.centerx = int(self.position_x)
         if self.rect.left > WIN_WIDTH:
             self.health = 0
+            
