@@ -90,8 +90,7 @@ class Level:
                     player_score[0] = ent.score
                 if ent.name == 'Player2':
                     p2_health, p2_score = ent.health, ent.score
-                    player_score[1] = ent.score
-                        
+                    player_score[1] = ent.score                        
 
             if new_shots:
                 self.entity_list.extend(new_shots)
@@ -122,7 +121,9 @@ class Level:
 
                 if event.type == EVENTY_TIMEOUT:
                     if self.timeout <= 0:
-                        return True                            
+                        if self.name == 'Level7':
+                            return False # if time final boss, player lose.
+                        return True # stages dont not boss go at final time.
      
             # Verifying if some Player yet exist in the game(out loop events)
             found_player = False
@@ -151,6 +152,16 @@ class Level:
             pygame.display.flip()
             EntityMediator.verify_collision(entity_list=self.entity_list)
             EntityMediator.verify_health(entity_list=self.entity_list)
+            
+            # Verifica if the Boss dead
+            if self.name == 'Level7':
+                boss_exists = False
+                for ent in self.entity_list:
+                    if ent.name == 'Enemy8':
+                        boss_exists = True
+                        break
+                if not boss_exists:
+                    return True
             
     def pause(self):
         pygame.mixer.music.pause()

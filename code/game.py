@@ -82,7 +82,7 @@ class Game:
                     sys.exit()
                 if event.type == pygame.KEYUP:
                     waiting_release = False # User released the menu key
-                if event.type == pygame.KEYDOWN and not waiting_release: 
+                if event.type == pygame.KEYDOWN and not waiting_release and event.key == pygame.K_RETURN: 
                     if video: video.release()
                     return
 
@@ -111,6 +111,48 @@ class Game:
             pygame.display.flip()
             clock.tick(30)        
 
+    def play_outro(self):
+        cv2_available = False
+        video = None
+        try:
+            import cv2           
+            base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            video_path = os.path.join(base_path, "asset", "fim.mp4")
+            video = cv2.VideoCapture(video_path)
+            
+            if video.isOpened():
+                cv2_available = True
+            else:
+                print(f"\n[WARNING] Vídeo final não encontrado: {video_path}")
+        except ImportError:
+            print("\n[WARNING] OpenCV não encontrado. Pulando vídeo final.")
+
+        if cv2_available and video:
+            pygame.mixer.music.stop() 
+            pygame.time.delay(500)
+            pygame.event.clear()
+            clock = pygame.time.Clock()
+            while True:
+                ret, frame = video.read()
+                if not ret:
+                    break
+                frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                h, w, _ = frame.shape
+                video_surf = pygame.image.frombuffer(frame.tobytes(), (w, h), "RGB")
+                frame_to_draw = pygame.transform.scale(video_surf, (WIN_WIDTH, WIN_HEIGHT))
+                for event in pygame.event.get():
+                    if event.type == pygame.QUIT:
+                        video.release()
+                        pygame.quit()
+                        sys.exit()
+                    if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
+                        video.release()
+                        return
+                self.window.blit(frame_to_draw, (0, 0))
+                pygame.display.flip()
+                clock.tick(30)
+            video.release()
+
     def run(self):
         # Looping Menu Window
         while True:
@@ -135,6 +177,7 @@ class Game:
                         break # Exit the level progression loop if player loses or goes to menu
                 else: # This 'else' block executes if the loop completes without a 'break'
                     all_levels_completed = True
+                    self.play_outro()
 
                 # Call the save in the journey finished(winning or losing)
                 score.save(menu_return, player_score, all_levels_completed)
