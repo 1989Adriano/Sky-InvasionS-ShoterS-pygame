@@ -27,7 +27,7 @@ class Menu:
             self.window.blit(source=self.surf, dest=self.rect)
 
             # Title config
-            self.menu_text(text_size=180, text="MountaiN", text_color=(C_BLACK), text_center_pos=(WIN_WIDTH // 2, 100))
+            self.menu_text(text_size=180, text="Sky InvasionS", text_color=(C_BLACK), text_center_pos=(WIN_WIDTH // 2, 100))
             self.menu_text(text_size=100, text="ShoterS", text_color=(C_BLACK), text_center_pos=(WIN_WIDTH // 2, 190))
 
             # Menu config

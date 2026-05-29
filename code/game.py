@@ -11,12 +11,12 @@ from .settings import Settings
 
 
 class Game:
-    def __init__(self):
+    def __init__(self, display_flags=0):
         # Initialize Pygame system
         pygame.init()
         pygame.mixer.music.set_volume(SOUND_VOLUME)
-        # Set screen/window size
-        self.window = pygame.display.set_mode(size=(WIN_WIDTH, WIN_HEIGHT))
+        # Set screen/window size, game without window CMD
+        self.window = pygame.display.set_mode(size=(WIN_WIDTH, WIN_HEIGHT), flags=display_flags)
 
     def play_intro(self):
         clock = pygame.time.Clock()

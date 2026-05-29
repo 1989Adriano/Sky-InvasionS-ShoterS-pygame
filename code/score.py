@@ -21,7 +21,6 @@ class Score:
     def save(self, game_mode: str, player_score: list[int], is_victory: bool):
         pygame.mixer.music.load("asset/score.mp3")
         pygame.mixer.music.play(-1)
-        db_proxy = DBProxy('DBScore.db')
         name = ''
         status_text = 'YOU WIN!!' if is_victory else 'YOU LOSE'
 
@@ -71,8 +70,8 @@ class Score:
                     quit()
                 elif event.type == pygame.KEYDOWN:             
                     if event.key == pygame.K_RETURN and len(name) == 3:
-                        db_proxy.save({'name': name, 'score': score, 'date': self.get_formatted_date()})
-                        db_proxy.close()
+                        with DBProxy('DBScore.db') as db_proxy:
+                            db_proxy.save({'name': name, 'score': score, 'date': self.get_formatted_date()})
                         return
                     elif event.key == pygame.K_BACKSPACE:
                         name = name[:-1]                    
@@ -82,9 +81,8 @@ class Score:
     def show(self):
         pygame.mixer.music.load("asset/score.mp3") 
         pygame.mixer.music.play(-1)        
-        db_proxy = DBProxy('DBScore.db')
-        list_score = db_proxy.retrieve_top10()
-        db_proxy.close()
+        with DBProxy('DBScore.db') as db_proxy:
+            list_score = db_proxy.retrieve_top10()
 
         while True:            
             self.window.blit(source=self.surf, dest=self.rect)

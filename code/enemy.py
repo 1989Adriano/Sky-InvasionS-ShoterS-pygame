@@ -8,12 +8,16 @@ import random
 class Enemy(Entity):
     def __init__(self, name: str, position: tuple):
         super().__init__(name, position)
+        # Initialize float positions for smooth movement
+        self.position_x = float(position[0])
+        self.position_y = float(position[1])
         # Initialize with a random value to prevent enemies from firing simultaneously when spawning.
         self.shot_delay = random.randint(1, ENTITY_SHOT_DELAY.get(name, 100))
 
     def move(self):
         self.position_x -= ENTITY_SPEED[self.name]
         self.rect.centerx = int(self.position_x)
+        self.rect.centery = int(self.position_y)
     
     def shot(self):
         self.shot_delay -= 1
@@ -32,6 +36,8 @@ class Enemy3(Enemy):
         if self.rect.centerx > WIN_WIDTH * 0.75:
             self.position_x -= ENTITY_SPEED[self.name]
             self.rect.centerx = int(self.position_x)
+        # Ensure vertical position is always synced even when horizontal movement stops
+        self.rect.centery = int(self.position_y)
 
 class Enemy4(Enemy):
     def __init__(self, name: str, position: tuple):

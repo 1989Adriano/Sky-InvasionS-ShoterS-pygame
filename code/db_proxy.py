@@ -16,6 +16,12 @@ class DBProxy:
             """
             )    
 
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self.close()
+
     def save(self, score_dict: dict):
         self.connection.execute('INSERT INTO dados (name, score, date) VALUES (?, ?, ?)', (score_dict['name'], score_dict['score'], score_dict['date']))
         self.connection.commit()
