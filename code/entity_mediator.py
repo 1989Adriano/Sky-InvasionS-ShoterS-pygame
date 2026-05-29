@@ -25,14 +25,12 @@ class EntityMediator:
     @staticmethod
     def __verify_collision_entity(ent1, ent2):
         valid_collision = False
+        types = {type(ent1), type(ent2)}
 
-        if isinstance(ent1, Enemy) and isinstance(ent2, PlayerShot):
-            valid_collision = True
-        if isinstance(ent1, PlayerShot) and isinstance(ent2, Enemy):
-            valid_collision = True
-        if isinstance(ent1, Player) and isinstance(ent2, EnemyShot):
-            valid_collision = True
-        if isinstance(ent1, EnemyShot) and isinstance(ent2, Player):
+        # Collision between: Enemy vs PlayerShot | Player vs EnemyShot | Player vs Enemy (Crash)
+        if (Enemy in types and PlayerShot in types) or \
+           (Player in types and EnemyShot in types) or \
+           (Player in types and Enemy in types):
             valid_collision = True
 
         # Interaction validation
@@ -72,8 +70,7 @@ class EntityMediator:
             if isinstance(ent, Background):
                 continue
 
-            if hasattr(ent, 'health'):
-                if ent.health <= 0:
-                    if isinstance(ent, Enemy):
-                        EntityMediator.__give_score(ent, entity_list)
-                    entity_list.remove(ent)
+            if ent.health <= 0:
+                if isinstance(ent, Enemy):
+                    EntityMediator.__give_score(ent, entity_list)
+                entity_list.remove(ent)

@@ -23,16 +23,16 @@ ENTITY_DAMAGE = {
     'stg7_p0': 0, 'stg7_p1': 0, 'stg7_p2': 0, 'stg7_p3': 0, 'stg7_p4': 0, 'stg7_p5': 0,
 
     # Damage on collision 
-    'Player1': 5,
-    'Player2': 5,
+    'Player1': 1,
+    'Player2': 1,
     'Player1Shot': 25,
     'Player2Shot': 25,
     # Damage shot
-    'Enemy1': 5,    
-    'Enemy2': 5,    
-    'Enemy3': 10,    
-    'Enemy4': 15,    
-    'Enemy5': 15,
+    'Enemy1': 1,    
+    'Enemy2': 1,    
+    'Enemy3': 5,    
+    'Enemy4': 10,    
+    'Enemy5': 10,
     'Enemy6': 20,
     'Enemy8': 50,        # High collision damage
     'Enemy5Shot': 30,

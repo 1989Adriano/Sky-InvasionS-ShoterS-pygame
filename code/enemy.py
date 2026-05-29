@@ -8,9 +8,6 @@ import random
 class Enemy(Entity):
     def __init__(self, name: str, position: tuple):
         super().__init__(name, position)
-        # Initialize float positions for smooth movement
-        self.position_x = float(position[0])
-        self.position_y = float(position[1])
         # Initialize with a random value to prevent enemies from firing simultaneously when spawning.
         self.shot_delay = random.randint(1, ENTITY_SHOT_DELAY.get(name, 100))
         self.direction_y = random.choice([-1, 1])

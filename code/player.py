@@ -39,8 +39,5 @@ class Player(Entity):
                 self.shot_delay = ENTITY_SHOT_DELAY[self.name]                
                 from code.entityFactory import EntityFactory                
                 return EntityFactory.get_entity(f'{self.name}Shot', position=(self.rect.right, self.rect.centery))
-        
-        if self.shot_delay < 0:
-            self.shot_delay = 0            
         return None
     

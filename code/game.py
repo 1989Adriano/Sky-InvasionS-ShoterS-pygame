@@ -17,6 +17,9 @@ class Game:
         pygame.mixer.music.set_volume(SOUND_VOLUME)
         # Set screen/window size, game without window CMD
         self.window = pygame.display.set_mode(size=(WIN_WIDTH, WIN_HEIGHT), flags=display_flags)
+        self.asset_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "asset")
+        self.score = Score(self.window)
+        self.menu = Menu(self.window)
 
     def play_intro(self):
         clock = pygame.time.Clock()
@@ -44,8 +47,7 @@ class Game:
         video = None
         try:
             import cv2
-            base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-            video_path = os.path.join(base_path, "asset", "abertura.mp4")
+            video_path = os.path.join(self.asset_path, "abertura.mp4")
             video = cv2.VideoCapture(video_path)
             if video.isOpened(): cv2_available = True
         except ImportError:
@@ -111,8 +113,7 @@ class Game:
         video = None
         try:
             import cv2
-            base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-            video_path = os.path.join(base_path, "asset", "acp_logo.mp4")
+            video_path = os.path.join(self.asset_path, "acp_logo.mp4")
             video = cv2.VideoCapture(video_path)
             if video.isOpened(): cv2_available = True
         except ImportError:
@@ -121,7 +122,7 @@ class Game:
         if cv2_available and video:
             try:
                 # Loading the specific audio file provided for the startup/logo
-                audio_path = os.path.join(base_path, "asset", "voz_logo.mp3")
+                audio_path = os.path.join(self.asset_path, "voz_logo.mp3")
                 pygame.mixer.music.load(audio_path)
                 pygame.mixer.music.set_volume(1.0)  # Boost volume to 100% for the startup logo
                 pygame.mixer.music.play(0)
@@ -164,8 +165,7 @@ class Game:
         video = None
         try:
             import cv2           
-            base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-            video_path = os.path.join(base_path, "asset", "fim.mp4")
+            video_path = os.path.join(self.asset_path, "fim.mp4")
             video = cv2.VideoCapture(video_path)
             if video.isOpened(): cv2_available = True
         except ImportError:
@@ -206,9 +206,7 @@ class Game:
         self.play_startup_video()
 
         while True:
-            score = Score(self.window)
-            menu = Menu(self.window)
-            menu_return = menu.run()
+            menu_return = self.menu.run()
 
             # Choice Menu Itens
             if menu_return in [MENU_OPTION[0], MENU_OPTION[1], MENU_OPTION[2]]:
@@ -229,10 +227,10 @@ class Game:
                     self.play_other()
 
                 # Call the save in the journey finished(winning or losing)
-                score.save(menu_return, player_score, all_levels_completed)
+                self.score.save(menu_return, player_score, all_levels_completed)
 
             elif menu_return == MENU_OPTION[3]:
-                score.show()           
+                self.score.show()           
 
             elif menu_return == MENU_OPTION[4]:
                 settings = Settings(self.window)
