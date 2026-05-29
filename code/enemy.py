@@ -36,13 +36,13 @@ class Enemy(Entity):
 
         # Handle vertical bounce with clamping to prevent jittering at boundaries
         if self.name in ['Enemy4', 'Enemy5']:
-            if self.rect.bottom >= WIN_HEIGHT:
+            if self.rect.bottom >= WIN_HEIGHT - 10:
                 self.direction_y = -1
-                self.position_y = WIN_HEIGHT - self.rect.height / 2
+                self.position_y = (WIN_HEIGHT - 10) - self.rect.height / 2
                 self.rect.centery = int(self.position_y)
-            elif self.rect.top <= 80:
+            elif self.rect.top <= 60:
                 self.direction_y = 1
-                self.position_y = 80 + self.rect.height / 2
+                self.position_y = 60 + self.rect.height / 2
                 self.rect.centery = int(self.position_y)
     
     def shot(self):
@@ -69,13 +69,13 @@ class Enemy8(Enemy):
         self.rect.centery = int(self.position_y)
 
         # Boss boundary check with clamping
-        if self.rect.bottom >= WIN_HEIGHT - 50:
+        if self.rect.bottom >= WIN_HEIGHT - 60:
             self.direction_y = -1
-            self.position_y = WIN_HEIGHT - 50 - self.rect.height / 2
+            self.position_y = (WIN_HEIGHT - 60) - self.rect.height / 2
             self.rect.centery = int(self.position_y)
-        elif self.rect.top <= 80:
+        elif self.rect.top <= 60:
             self.direction_y = 1
-            self.position_y = 80 + self.rect.height / 2
+            self.position_y = 60 + self.rect.height / 2
             self.rect.centery = int(self.position_y)
 
     def shot(self):

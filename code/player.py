@@ -15,10 +15,10 @@ class Player(Entity):
         # Player movement controls using keyboard input(const.py)
         pressed_keys = pygame.key.get_pressed()        
 
-        if pressed_keys[PLAYER_KEY_UP[self.name]] and self.rect.top > 80: # Move up
+        if pressed_keys[PLAYER_KEY_UP[self.name]] and self.rect.top > 60: # Move up
             self.position_y -= ENTITY_SPEED[self.name]
 
-        if pressed_keys[PLAYER_KEY_DOWN[self.name]] and self.rect.bottom < WIN_HEIGHT: # Move down
+        if pressed_keys[PLAYER_KEY_DOWN[self.name]] and self.rect.bottom < WIN_HEIGHT - 10: # Move down
             self.position_y += ENTITY_SPEED[self.name]
 
         if pressed_keys[PLAYER_KEY_LEFT[self.name]] and self.rect.left > 0: # Move left

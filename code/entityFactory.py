@@ -18,63 +18,63 @@ class EntityFactory:
                 case 'Level1_pt':
                     list_bg = []
                     for i in range(6):
-                        bg = Background(name=f'stage1_pt{i}', position=(0, 0))
+                        bg = Background(name=f'stg1_p{i}', position=(0, 0))
                         list_bg.append(bg)
-                        list_bg.append(Background(name=f'stage1_pt{i}', position=(bg.rect.width, 0)))
+                        list_bg.append(Background(name=f'stg1_p{i}', position=(bg.rect.width, 0)))
                     return list_bg
                 
                 # Stage 2 IMG number
                 case 'Level2_pt':
                     list_bg = []
                     for i in range(6):
-                        bg = Background(name=f'stage2_pt{i}', position=(0, 0))
+                        bg = Background(name=f'stg2_p{i}', position=(0, 0))
                         list_bg.append(bg)
-                        list_bg.append(Background(name=f'stage2_pt{i}', position=(bg.rect.width, 0)))
+                        list_bg.append(Background(name=f'stg2_p{i}', position=(bg.rect.width, 0)))
                     return list_bg
                 
                 # Stage 3 IMG number
                 case 'Level3_pt':
                     list_bg = []
                     for i in range(6):
-                        bg = Background(name=f'stage3_pt{i}', position=(0, 0))
+                        bg = Background(name=f'stg3_p{i}', position=(0, 0))
                         list_bg.append(bg)
-                        list_bg.append(Background(name=f'stage3_pt{i}', position=(bg.rect.width, 0)))
+                        list_bg.append(Background(name=f'stg3_p{i}', position=(bg.rect.width, 0)))
                     return list_bg
 
                 # Stage 4 IMG number
                 case 'Level4_pt':
                     list_bg = []
                     for i in range(6):
-                        bg = Background(name=f'stage4_pt{i}', position=(0, 0))
+                        bg = Background(name=f'stg4_p{i}', position=(0, 0))
                         list_bg.append(bg)
-                        list_bg.append(Background(name=f'stage4_pt{i}', position=(bg.rect.width, 0)))
+                        list_bg.append(Background(name=f'stg4_p{i}', position=(bg.rect.width, 0)))
                     return list_bg
                 
                 # Stage 5 IMG number
                 case 'Level5_pt':
                     list_bg = []
                     for i in range(6):
-                        bg = Background(name=f'stage5_pt{i}', position=(0, 0))
+                        bg = Background(name=f'stg5_p{i}', position=(0, 0))
                         list_bg.append(bg)
-                        list_bg.append(Background(name=f'stage5_pt{i}', position=(bg.rect.width, 0)))
+                        list_bg.append(Background(name=f'stg5_p{i}', position=(bg.rect.width, 0)))
                     return list_bg
 
                 # Stage 6 IMG number
                 case 'Level6_pt':
                     list_bg = []
                     for i in range(6):
-                        bg = Background(name=f'stage6_pt{i}', position=(0, 0))
+                        bg = Background(name=f'stg6_p{i}', position=(0, 0))
                         list_bg.append(bg)
-                        list_bg.append(Background(name=f'stage6_pt{i}', position=(bg.rect.width, 0)))
+                        list_bg.append(Background(name=f'stg6_p{i}', position=(bg.rect.width, 0)))
                     return list_bg
 
                 # Stage 7 IMG number
                 case 'Level7_pt':
                     list_bg = []
                     for i in range(6):
-                        bg = Background(name=f'stage7_pt{i}', position=(0, 0))
+                        bg = Background(name=f'stg7_p{i}', position=(0, 0))
                         list_bg.append(bg)
-                        list_bg.append(Background(name=f'stage7_pt{i}', position=(bg.rect.width, 0)))
+                        list_bg.append(Background(name=f'stg7_p{i}', position=(bg.rect.width, 0)))
                     return list_bg
 
                 case 'Player1':
