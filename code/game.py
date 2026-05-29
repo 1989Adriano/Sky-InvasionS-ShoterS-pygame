@@ -21,7 +21,6 @@ class Game:
     def play_intro(self):
         clock = pygame.time.Clock()
         font = pygame.font.SysFont("Lucida Sans Unicode", 25)
-        font_title = pygame.font.SysFont("Lucida Sans Unicode", 35)
         
         # Prepare separate command lists
         p1_commands = [
@@ -44,18 +43,13 @@ class Game:
         cv2_available = False
         video = None
         try:
-            import cv2           
+            import cv2
             base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
             video_path = os.path.join(base_path, "asset", "abertura.mp4")
             video = cv2.VideoCapture(video_path)
-            
-            if video.isOpened():
-                cv2_available = True
-            else:
-                print(f"\n[WARNING] Video not found or codec not supported: {video_path}")
+            if video.isOpened(): cv2_available = True
         except ImportError:
-            print("\n[WARNING] OpenCV (cv2) not found. Using static command screen.")
-            print("Hint: For Python 3.13, try: python -m pip install opencv-python")
+            pass
 
         # Clear residual events and wait for the user to release the ENTER key from the menu
         pygame.event.clear()
@@ -84,13 +78,14 @@ class Game:
                     waiting_release = False # User released the menu key
                 if event.type == pygame.KEYDOWN and not waiting_release and event.key == pygame.K_RETURN: 
                     if video: video.release()
+                    pygame.mixer.music.stop()
                     return
 
             if frame_to_draw:
                 self.window.blit(frame_to_draw, (0, 0))
             else:
                 # If no video, fill with a background color for the command screen
-                self.window.fill((30, 30, 50)) # Azul escuro profundo
+                self.window.fill((30, 30, 50)) # Deep dark blue
             
             # Draw Player 1 List (Further left)
             for i, line in enumerate(p1_commands):
@@ -105,13 +100,66 @@ class Game:
                 self.window.blit(txt, (7 * WIN_WIDTH // 8 - txt.get_width() // 2, WIN_HEIGHT - 220 + (i * 30)))
 
             # Continue Message (Footer)
-            footer_txt = font.render("PRESS ANY KEY TO CONTINUE", True, C_WHITE)
+            footer_txt = font.render("PRESS ENTER TO CONTINUE", True, C_WHITE)
             self.window.blit(footer_txt, (WIN_WIDTH // 2 - footer_txt.get_width() // 2, WIN_HEIGHT - 40))
 
             pygame.display.flip()
             clock.tick(30)        
 
-    def play_outro(self):
+    def play_startup_video(self):
+        cv2_available = False
+        video = None
+        try:
+            import cv2
+            base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            video_path = os.path.join(base_path, "asset", "acp_logo.mp4")
+            video = cv2.VideoCapture(video_path)
+            if video.isOpened(): cv2_available = True
+        except ImportError:
+            pass
+
+        if cv2_available and video:
+            try:
+                # Loading the specific audio file provided for the startup/logo
+                audio_path = os.path.join(base_path, "asset", "voz_logo.mp3")
+                pygame.mixer.music.load(audio_path)
+                pygame.mixer.music.set_volume(1.0)  # Boost volume to 100% for the startup logo
+                pygame.mixer.music.play(0)
+            except pygame.error:
+                pygame.mixer.music.stop() 
+            pygame.time.delay(500) # Small delay before video starts
+            pygame.event.clear()
+            clock = pygame.time.Clock()
+            
+            while True:
+                ret, frame = video.read()
+                if not ret: # End of video
+                    break
+                
+                frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                h, w, _ = frame.shape
+                video_surf = pygame.image.frombuffer(frame.tobytes(), (w, h), "RGB")
+                frame_to_draw = pygame.transform.scale(video_surf, (WIN_WIDTH, WIN_HEIGHT))
+                
+                for event in pygame.event.get():
+                    if event.type == pygame.QUIT:
+                        video.release()
+                        pygame.quit()
+                        sys.exit()
+                    if event.type == pygame.KEYDOWN and (event.key == pygame.K_RETURN or event.key == pygame.K_ESCAPE):
+                        video.release()
+                        pygame.mixer.music.stop()
+                        pygame.mixer.music.set_volume(SOUND_VOLUME)  # Restore default volume
+                        return # Skip video
+                
+                self.window.blit(frame_to_draw, (0, 0))
+                pygame.display.flip()
+                clock.tick(30)
+            video.release() # Release after loop finishes naturally
+            pygame.mixer.music.stop()
+            pygame.mixer.music.set_volume(SOUND_VOLUME)  # Restore default volume
+
+    def play_other(self):
         cv2_available = False
         video = None
         try:
@@ -119,16 +167,13 @@ class Game:
             base_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
             video_path = os.path.join(base_path, "asset", "fim.mp4")
             video = cv2.VideoCapture(video_path)
-            
-            if video.isOpened():
-                cv2_available = True
-            else:
-                print(f"\n[WARNING] Vídeo final não encontrado: {video_path}")
+            if video.isOpened(): cv2_available = True
         except ImportError:
-            print("\n[WARNING] OpenCV não encontrado. Pulando vídeo final.")
+            pass
 
         if cv2_available and video:
-            pygame.mixer.music.stop() 
+            # Stop any previous music before the final video
+            pygame.mixer.music.stop()
             pygame.time.delay(500)
             pygame.event.clear()
             clock = pygame.time.Clock()
@@ -147,14 +192,19 @@ class Game:
                         sys.exit()
                     if event.type == pygame.KEYDOWN and event.key == pygame.K_RETURN:
                         video.release()
+                        pygame.mixer.music.stop()
                         return
                 self.window.blit(frame_to_draw, (0, 0))
                 pygame.display.flip()
                 clock.tick(30)
             video.release()
+            pygame.mixer.music.stop()
 
     def run(self):
         # Looping Menu Window
+        # Play startup video once when the game starts
+        self.play_startup_video()
+
         while True:
             score = Score(self.window)
             menu = Menu(self.window)
@@ -171,13 +221,12 @@ class Game:
                 
                 for level_name in levels_to_play:
                     level = Level(self.window, level_name, menu_return, player_score)
-                    level_return = level.run(player_score)
-                    if not level_return: # If player loses or returns to menu
+                    if not level.run(player_score): # If player loses or returns to menu
                         all_levels_completed = False
                         break # Exit the level progression loop if player loses or goes to menu
                 else: # This 'else' block executes if the loop completes without a 'break'
                     all_levels_completed = True
-                    self.play_outro()
+                    self.play_other()
 
                 # Call the save in the journey finished(winning or losing)
                 score.save(menu_return, player_score, all_levels_completed)

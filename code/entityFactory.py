@@ -4,7 +4,7 @@ import random
 
 from code.background import Background
 from code.const import WIN_WIDTH, WIN_HEIGHT
-from code.enemy import Enemy, Enemy3, Enemy4, Enemy5, Enemy8
+from code.enemy import Enemy, Enemy8
 from code.player import Player
 from .player_shot import PlayerShot
 from .enemy_shot import EnemyShot
@@ -81,19 +81,13 @@ class EntityFactory:
                     return Player(name='Player1',position=(10, WIN_HEIGHT / 2 -30))
                 case 'Player2':
                     return Player(name='Player2',position=(10, WIN_HEIGHT / 2 +30))
-                case 'Enemy1' | 'Enemy2':
+                case 'Enemy1' | 'Enemy2' | 'Enemy3' | 'Enemy4' | 'Enemy5' | 'Enemy6':
                     return Enemy(name=entity_name, position=(WIN_WIDTH + 10, random.randint(100, WIN_HEIGHT - 100)))
-                case 'Enemy3':
-                    return Enemy3(name='Enemy3', position=(WIN_WIDTH + 10, random.randint(100, WIN_HEIGHT - 100)))
-                case 'Enemy4':
-                    return Enemy4(name='Enemy4', position=(WIN_WIDTH + 10, random.randint(100, WIN_HEIGHT - 100)))
-                case 'Enemy5':
-                    return Enemy5(name='Enemy5', position=(WIN_WIDTH + 10, random.randint(100, WIN_HEIGHT - 100)))
                 case 'Enemy8':
                     return Enemy8(name='Enemy8', position=(WIN_WIDTH + 100, WIN_HEIGHT / 2))
                 case 'Player1Shot' | 'Player2Shot':
                     return PlayerShot(name=entity_name, position=position)    
-                case 'Enemy1Shot' | 'Enemy2Shot' | 'Enemy3Shot' | 'Enemy4Shot' | 'Enemy5Shot' | 'Enemy7Shot' | 'Enemy8Shot':
+                case 'Enemy1Shot' | 'Enemy2Shot' | 'Enemy3Shot' | 'Enemy4Shot' | 'Enemy5Shot' | 'Enemy6Shot' | 'Enemy7Shot' | 'Enemy8Shot':
                     return EnemyShot(name=entity_name, position=position)
                 case _:
                     return None

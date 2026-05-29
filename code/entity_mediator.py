@@ -1,4 +1,5 @@
 from code.const import WIN_WIDTH
+from code.background import Background
 from code.enemy import Enemy
 from code.enemy_shot import EnemyShot
 from code.entity import Entity
@@ -34,7 +35,7 @@ class EntityMediator:
         if isinstance(ent1, EnemyShot) and isinstance(ent2, Player):
             valid_collision = True
 
-        # Validation_interaction == True
+        # Interaction validation
         if  valid_collision:
             if (ent1.rect.right >= ent2.rect.left and \
                     ent1.rect.left <= ent2.rect.right and \
@@ -55,7 +56,6 @@ class EntityMediator:
             for ent in entity_list:
                 if ent.name == 'Player2':
                     ent.score += enemy.score
-
        
     @staticmethod
     def verify_collision(entity_list: list):
@@ -69,6 +69,9 @@ class EntityMediator:
     @staticmethod
     def verify_health(entity_list: list[Entity]):
         for ent in entity_list[::-1]:
+            if isinstance(ent, Background):
+                continue
+
             if hasattr(ent, 'health'):
                 if ent.health <= 0:
                     if isinstance(ent, Enemy):

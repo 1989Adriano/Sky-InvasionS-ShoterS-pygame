@@ -11,7 +11,7 @@ class Settings:
         self.surf = pygame.transform.scale(img_original, (WIN_WIDTH, WIN_HEIGHT))
         self.rect = self.surf.get_rect(left=0, top=0)
         self.font_title = pygame.font.SysFont("Lucida Sans Unicode", 100)
-        self.font_options = pygame.font.SysFont("Lucida Sans Unicode", 30)
+        self.font_options = pygame.font.SysFont("Lucida Sans Unicode", 25)
         self.font_header = pygame.font.SysFont("Lucida Sans Unicode", 45)
         self.font_back = pygame.font.SysFont("Lucida Sans Unicode", 55)
 
@@ -72,7 +72,7 @@ class Settings:
                 self.draw_text(text, current_font, color, pos)
 
             # Usage instruction centered below the BACK button
-            self.draw_text("PRESS ENTER TO SELECT AND ENTER TO CONFIRM", self.font_options, C_WHITE, (WIN_WIDTH // 2, 680))
+            self.draw_text("PRESS ENTER TO SELECT AND ENTER TO CONFIRM", self.font_options, C_WHITE, (WIN_WIDTH // 2, WIN_HEIGHT - 30))
 
             pygame.display.flip()
 

@@ -13,11 +13,37 @@ class Enemy(Entity):
         self.position_y = float(position[1])
         # Initialize with a random value to prevent enemies from firing simultaneously when spawning.
         self.shot_delay = random.randint(1, ENTITY_SHOT_DELAY.get(name, 100))
+        self.direction_y = random.choice([-1, 1])
 
     def move(self):
-        self.position_x -= ENTITY_SPEED[self.name]
+        # Behavior: Sniper (Stops at 75% of the screen)
+        if self.name == 'Enemy3':
+            if self.rect.centerx > WIN_WIDTH * 0.75:
+                self.position_x -= ENTITY_SPEED[self.name]
+        
+        # Behavior: Vertical/ZigZag (Enemies 4 and 5)
+        elif self.name in ['Enemy4', 'Enemy5']:
+            self.position_x -= ENTITY_SPEED[self.name]
+            speed_y = ENTITY_SPEED[self.name] * (2 if self.name == 'Enemy5' else 1)
+            self.position_y += speed_y * self.direction_y
+
+        # Behavior: Standard (Linear)
+        else:
+            self.position_x -= ENTITY_SPEED[self.name]
+
         self.rect.centerx = int(self.position_x)
         self.rect.centery = int(self.position_y)
+
+        # Handle vertical bounce with clamping to prevent jittering at boundaries
+        if self.name in ['Enemy4', 'Enemy5']:
+            if self.rect.bottom >= WIN_HEIGHT:
+                self.direction_y = -1
+                self.position_y = WIN_HEIGHT - self.rect.height / 2
+                self.rect.centery = int(self.position_y)
+            elif self.rect.top <= 80:
+                self.direction_y = 1
+                self.position_y = 80 + self.rect.height / 2
+                self.rect.centery = int(self.position_y)
     
     def shot(self):
         self.shot_delay -= 1
@@ -27,53 +53,7 @@ class Enemy(Entity):
             return EntityFactory.get_entity(f'{self.name}Shot', position=(self.rect.left, self.rect.centery))
         return None
 
-class Enemy3(Enemy):
-    def __init__(self, name: str, position: tuple):
-        super().__init__(name, position)
-
-    def move(self):
-        # Enemy 3: Advances up to 75% of the screen and stops to shoot (Sniper)
-        if self.rect.centerx > WIN_WIDTH * 0.75:
-            self.position_x -= ENTITY_SPEED[self.name]
-            self.rect.centerx = int(self.position_x)
-        # Ensure vertical position is always synced even when horizontal movement stops
-        self.rect.centery = int(self.position_y)
-
-class Enemy4(Enemy):
-    def __init__(self, name: str, position: tuple):
-        super().__init__(name, position)
-        self.direction_y = 1 # 1 for down, -1 for up
-
-    def move(self):
-        # Enemy 4: Sinusoidal movement (Vertical zigzag while advancing)
-        self.position_x -= ENTITY_SPEED[self.name]
-        self.position_y += ENTITY_SPEED[self.name] * self.direction_y
-        self.rect.centerx = int(self.position_x)
-        self.rect.centery = int(self.position_y)
-
-        if self.rect.bottom >= WIN_HEIGHT:
-            self.direction_y = -1
-        elif self.rect.top <= 0:
-            self.direction_y = 1
-
-class Enemy5(Enemy):
-    def __init__(self, name: str, position: tuple):
-        super().__init__(name, position)
-        self.direction_y = random.choice([-1, 1])
-
-    def move(self):
-        # Enemy 5: Moves fast and changes vertical direction frequently
-        self.position_x -= ENTITY_SPEED[self.name]
-        self.position_y += (ENTITY_SPEED[self.name] * 2) * self.direction_y
-        
-        self.rect.centerx = int(self.position_x)
-        self.rect.centery = int(self.position_y)
-
-        if self.rect.bottom >= WIN_HEIGHT:
-            self.direction_y = -1
-        elif self.rect.top <= 0:
-            self.direction_y = 1
-
+#
 class Enemy8(Enemy):
     def __init__(self, name: str, position: tuple):
         super().__init__(name, position)
@@ -88,8 +68,15 @@ class Enemy8(Enemy):
         self.rect.centerx = int(self.position_x)
         self.rect.centery = int(self.position_y)
 
-        if self.rect.bottom >= WIN_HEIGHT - 50: self.direction_y = -1
-        elif self.rect.top <= 50: self.direction_y = 1
+        # Boss boundary check with clamping
+        if self.rect.bottom >= WIN_HEIGHT - 50:
+            self.direction_y = -1
+            self.position_y = WIN_HEIGHT - 50 - self.rect.height / 2
+            self.rect.centery = int(self.position_y)
+        elif self.rect.top <= 80:
+            self.direction_y = 1
+            self.position_y = 80 + self.rect.height / 2
+            self.rect.centery = int(self.position_y)
 
     def shot(self):
         self.shot_delay -= 1

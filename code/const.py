@@ -57,9 +57,9 @@ ENTITY_DAMAGE = {
     'stage7_pt4': 0,
     'stage7_pt5': 0,
 
-    'Player1': 1,       # Damage in colision
+    'Player1': 1,       # Damage on collision
     'Player1Shot': 25,
-    'Player2': 1,       # Damage in colision
+    'Player2': 1,       # Damage on collision
     'Player2Shot': 25,
     'Enemy1': 1,
     'Enemy1Shot': 20,
@@ -71,6 +71,8 @@ ENTITY_DAMAGE = {
     'Enemy4Shot': 25,
     'Enemy5': 3,
     'Enemy5Shot': 30,
+    'Enemy6': 4,
+    'Enemy6Shot': 35,
     'Enemy8': 5,        # High collision damage
     'Enemy7Shot': 20,   # Fast shot
     'Enemy8Shot': 40,   # Heavy shot
@@ -126,62 +128,65 @@ ENTITY_SCORE = {
     'Player2Shot': 0,
     
     # Enemies
-    'Enemy1': 10,
     'Enemy1Shot': 0,
-    'Enemy2': 20,
     'Enemy2Shot': 0,
+    'Enemy5Shot': 0,
+    
+    'Enemy1': 10,    
+    'Enemy2': 20,    
     'Enemy3': 30,
     'Enemy4': 50,
     'Enemy5': 100,
+    'Enemy6': 150,
     'Enemy8': 1000,
-    'Enemy5Shot': 0,
+    
 }
 
+# Stages IMG
 ENTITY_SPEED = {
-    'stage1_pt0': 0.0,  # backgorund
+    'stage1_pt0': 0.0,  # background
     'stage1_pt1': 0.0,  # layout score
     'stage1_pt2': 0.2,  # cloud
     'stage1_pt3': 0.3,  # mountain
     'stage1_pt4': 0.3,  
-    'stage1_pt5': 0.5,
-    
+    'stage1_pt5': 0.5,    
 
-    'stage2_pt0': 0.0,  # backgorund
+    'stage2_pt0': 0.0,  # background
     'stage2_pt1': 0.0,  # layout score
     'stage2_pt2': 0.2,  # cloud
     'stage2_pt3': 0.3,  # mountain
     'stage2_pt4': 0.3,  
     'stage2_pt5': 0.5,
 
-    'stage3_pt0': 0.0, # backgorund
+    'stage3_pt0': 0.0, # background
     'stage3_pt1': 0.0, # layout score
     'stage3_pt2': 0.2, # cloud
     'stage3_pt3': 0.3, # mountain
     'stage3_pt4': 0.3,
     'stage3_pt5': 0.5,
 
-    'stage4_pt0': 0.0, # backgorund
+    'stage4_pt0': 0.0, # background
     'stage4_pt1': 0.0, # layout score
     'stage4_pt2': 0.5, # sun
     'stage4_pt3': 0.3,
     'stage4_pt4': 0.3, # mountain
     'stage4_pt5': 0.5,
 
-    'stage5_pt0': 0.0, # backgorund
+    'stage5_pt0': 0.0, # background
     'stage5_pt1': 0.0, # layout score
     'stage5_pt2': 0.5, # cloud
     'stage5_pt3': 0.3, # mountain
     'stage5_pt4': 0.5, # river
     'stage5_pt5': 0.3, # trees
 
-    'stage6_pt0': 0.0, # backgorund city
+    'stage6_pt0': 0.0, # background city
     'stage6_pt1': 0.0, # layout score
     'stage6_pt2': 0.2, # sun
-    'stage6_pt3': 0.3, # backgournd micro ships
+    'stage6_pt3': 0.3, # background micro ships
     'stage6_pt4': 0.3,
     'stage6_pt5': 0.5, 
 
-    'stage7_pt0': 0.0, # backgorund night city
+    'stage7_pt0': 0.0, # background night city
     'stage7_pt1': 0.0, # layout score
     'stage7_pt2': 0.1, # moon
     'stage7_pt3': 0.2, 
@@ -199,6 +204,7 @@ ENTITY_SPEED = {
     'Enemy3': 1.5,
     'Enemy4': 1.0,
     'Enemy5': 2.5,
+    'Enemy6': 3.0,
 
     # Speed shooter
     'Enemy1Shot': 6.0,   
@@ -206,6 +212,7 @@ ENTITY_SPEED = {
     'Enemy3Shot': 10.0,    
     'Enemy4Shot': 4.0,    
     'Enemy5Shot': 12.0,
+    'Enemy6Shot': 14.0,
 
     # BOSS
     'Enemy8': 0.5,     # Slow imposing movement
@@ -214,10 +221,7 @@ ENTITY_SPEED = {
 }
 
 ENTITY_HEALTH = {
-    'stage1_pt0': 0,
-    'stage1_pt1': 0,
-    'stage1_pt2': 0,
-    'stage1_pt3': 0,
+    'stage1_pt0': 0, 'stage1_pt1': 0, 'stage1_pt2': 0, 'stage1_pt3': 0,
     'stage1_pt4': 0,
     'stage1_pt5': 0,
     'stage2_pt1': 0,
@@ -257,22 +261,29 @@ ENTITY_HEALTH = {
     'stage7_pt4': 0,
     'stage7_pt5': 0,
 
+    # Player Health
     'Player1': 100,
-    'Player1Shot': 1,
     'Player2': 100,
+    # Player shot
+    'Player1Shot': 1,    
     'Player2Shot': 1,
 
-    'Enemy1': 40,
-    'Enemy1Shot': 1,    
-    'Enemy2': 50,      # Enemy health
-    'Enemy2Shot': 1,  
-    'Enemy3': 60,
-    'Enemy3Shot': 1,
-    'Enemy4': 150,
-    'Enemy4Shot': 1,
-    'Enemy5': 200,
-    'Enemy5Shot': 1,
+    # Enemy Health
+    'Enemy1': 40,        
+    'Enemy2': 50,      # Enemy health      
+    'Enemy3': 60,    
+    'Enemy4': 150,    
+    'Enemy5': 200,    
+    'Enemy6': 300,    
     'Enemy8': 2000,    # Boss massive health
+
+    # Enemy shot
+    'Enemy1Shot': 1,
+    'Enemy2Shot': 1,
+    'Enemy3Shot': 1,
+    'Enemy4Shot': 1,
+    'Enemy5Shot': 1,
+    'Enemy6Shot': 1,
     'Enemy7Shot': 1,
     'Enemy8Shot': 1,
 }
@@ -328,6 +339,7 @@ ENTITY_SHOT_DELAY = {
     'Enemy3': 100,
     'Enemy4': 250,
     'Enemy5': 80,
+    'Enemy6': 70,
     'Enemy8': 150,      # Increased interval
 }
 
@@ -377,8 +389,8 @@ SCORE_POS = {
     'Back': (WIN_WIDTH / 2, WIN_HEIGHT - 25),
 }
 
-# Sound Initial from Game start with 20%
-SOUND_VOLUME = 0.2
+# Default game volume (increased from 20% to 50%)
+SOUND_VOLUME = 0.5
 
 # ----= T
 TIMEOUT_STEP = 100 # 100ms

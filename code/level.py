@@ -115,6 +115,8 @@ class Level:
                         spawn_list.append('Enemy4')
                     if level_number >= 5:
                         spawn_list.append('Enemy5')
+                    if level_number >= 6:
+                        spawn_list.append('Enemy6')
                     
                     choice_enemy = random.choice(spawn_list)
                     self.entity_list.append(EntityFactory.get_entity(choice_enemy))
@@ -139,10 +141,11 @@ class Level:
             y_pos = 22     #
             x_offset = 250
 
+            # Displaying 'STAGE' instead of 'Level' in HUD for consistency
             # Player 1 Health and Score (centered left of the main center)
             self.level_text(32, f'P1 Health: {p1_health} | Score: {p1_score}', C_CYAN, (WIN_WIDTH // 2 - x_offset, y_pos), center=True)
             # Stage Time (main center)
-            self.level_text(22, f'{self.name} - Time: {self.timeout / 1000 :.1f}s', C_YELLOW, (WIN_WIDTH // 2, y_pos), center=True)
+            self.level_text(22, f'{self.name.upper().replace("LEVEL", "STAGE ")} - Time: {self.timeout / 1000 :.1f}s', C_YELLOW, (WIN_WIDTH // 2, y_pos), center=True)
             # Player 2 Health and Score (centered right of the main center)
             if self.game_mode != MENU_OPTION[0]: # If not 1-Player mode
                 self.level_text(32, f'P2 Health: {p2_health} | Score: {p2_score}', C_RED, (WIN_WIDTH // 2 + x_offset, y_pos), center=True)
@@ -153,7 +156,7 @@ class Level:
             EntityMediator.verify_collision(entity_list=self.entity_list)
             EntityMediator.verify_health(entity_list=self.entity_list)
             
-            # Verifica if the Boss dead
+            # Checks if the Boss is dead
             if self.name == 'Level7':
                 boss_exists = False
                 for ent in self.entity_list:
