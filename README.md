@@ -6,17 +6,28 @@ e depois mexi no Canva para recortar os bonecos e cenários.
 
 # ---=== Funcionamento:
  Como o jogo funciona?
- Fases: São 7 fases no total. 6 fases normais (com monstros que se movem de jeitos diferentes para ficar difícil) 
- e a última fase que é o Boss Final. Se você vencer, passa um vídeo de encerramento.
- Modos de jogo: Dá para jogar sozinho, em dupla ajudando o amigo (coop) ou contra o amigo para ver quem pontua mais (competitivo).
+ Fases: 
+    São 7 fases no total. 6 fases normais (com monstros que se movem de jeitos diferentes para ficar difícil) 
+    e a última fase que é o Boss Final. Se você vencer, passa um vídeo de encerramento.
+
+ Modos de jogo: 
+    Dá para jogar sozinho, em dupla ajudando o amigo (coop) ou contra o amigo para ver quem pontua mais (competitivo).
+
  Placar: Tem um sistema que salva o Top 10 das maiores pontuações.
 
 # ---=== Como instalar e rodar:
-Você vai precisar do Python 3.10 ou superior.Abra o terminal e instale o Pygame e o OpenCV (que roda os vídeos): bashpip install pygame opencv-python
-Use o código com cuidado.Para rodar o jogo, entre na pasta do projeto e digite: bashpython main.py
+Você vai precisar do Python 3.10 ou superior. 
+Abra o terminal na pasta do projeto e instale as dependências:
+```bash
+pip install -r requirements.txt
+```
+Para rodar o jogo, digite:
+```bash
+python main.py
+```
 Use o código com cuidado.
 
-# ---=== Como o código foi organizado (Por trás dos panos):
+# ---=== Organização do código:
 Para o código não virar uma bagunça, dividi o projeto em várias partes:
 Criação de objetos (EntityFactory): Um arquivo central que cria todas as naves, monstros e tiros quando o jogo precisa deles.
 Colisões (EntityMediator): É o script que calcula se o tiro bateu na nave ou se você bateu no inimigo. Ele calcula o dano, dá os pontos para o jogador certo e apaga o que morreu ou saiu da tela para o jogo não travar.
