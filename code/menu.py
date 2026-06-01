@@ -2,9 +2,11 @@
 # -*- coding: utf-8 -*-
 import pygame.image
 import pygame.transform
+import sys
 from code.const import WIN_WIDTH, WIN_HEIGHT, C_BLACK, MENU_OPTION, C_WHITE, C_YELLOW
 from pygame import Surface, Rect
 from pygame.font import Font
+
 
 
 class Menu:
@@ -40,9 +42,9 @@ class Menu:
 
             # Check for all events
             for event in pygame.event.get():
-                if event.type == pygame.QUIT:
+                if event.type == pygame.QUIT:                
                     pygame.quit() # close window
-                    quit() # end pygame
+                    sys.exit() # end pygame
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_DOWN: # Down Key
                         if menu_option < len(MENU_OPTION) - 1:                           

@@ -31,8 +31,15 @@ class EntityFactory:
                     return Enemy(name=entity_name, position=(WIN_WIDTH + 10, random.randint(100, WIN_HEIGHT - 100)))
                 case 'Enemy8':
                     return Enemy8(name='Enemy8', position=(WIN_WIDTH + 100, WIN_HEIGHT / 2))
-                case 'Player1Shot' | 'Player2Shot':
-                    return PlayerShot(name=entity_name, position=position)    
+                case 'Player1Shot':
+                    return PlayerShot(name=entity_name, position=position)
+                case 'Player2Shot':
+                    try:
+                        return PlayerShot(name='Player2Shot', position=position)
+                    except Exception:                       
+                        shot = PlayerShot(name='Player1Shot', position=position)
+                        shot.name = 'Player2Shot'
+                        return shot
                 case 'Enemy1Shot' | 'Enemy2Shot' | 'Enemy3Shot' | 'Enemy4Shot' | 'Enemy5Shot' | 'Enemy6Shot' | 'Enemy7Shot' | 'Enemy8Shot':
                     return EnemyShot(name=entity_name, position=position)
                 case _:

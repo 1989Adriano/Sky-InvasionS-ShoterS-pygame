@@ -17,7 +17,11 @@ class Game:
         pygame.mixer.music.set_volume(SOUND_VOLUME)
         # Set screen/window size, game without window CMD
         self.window = pygame.display.set_mode(size=(WIN_WIDTH, WIN_HEIGHT), flags=display_flags)
-        self.asset_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "asset")
+        if getattr(sys, 'frozen', False):          
+            base_dir = os.path.dirname(sys.executable)
+        else:         
+            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))            
+        self.asset_path = os.path.join(base_dir, "asset")
         self.score = Score(self.window)
         self.menu = Menu(self.window)
 
@@ -238,6 +242,6 @@ class Game:
 
             elif menu_return == MENU_OPTION[5]:
                 pygame.quit()
-                quit()
+                sys.exit()
             else:
                 pass
