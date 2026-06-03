@@ -3,7 +3,7 @@
 import random
 
 from code.background import Background
-from code.const import WIN_WIDTH, WIN_HEIGHT
+import code.const as const
 from code.enemy import Enemy, Enemy8
 from code.player import Player
 from .player_shot import PlayerShot
@@ -24,13 +24,13 @@ class EntityFactory:
 
             match entity_name:
                 case 'Player1':
-                    return Player(name='Player1',position=(10, WIN_HEIGHT / 2 -30))
+                    return Player(name='Player1',position=(10 * const.WIN_SCALE, const.WIN_HEIGHT / 2 - (30 * const.WIN_SCALE)))
                 case 'Player2':
-                    return Player(name='Player2',position=(10, WIN_HEIGHT / 2 +30))
+                    return Player(name='Player2',position=(10 * const.WIN_SCALE, const.WIN_HEIGHT / 2 + (30 * const.WIN_SCALE)))
                 case 'Enemy1' | 'Enemy2' | 'Enemy3' | 'Enemy4' | 'Enemy5' | 'Enemy6':
-                    return Enemy(name=entity_name, position=(WIN_WIDTH + 10, random.randint(100, WIN_HEIGHT - 100)))
+                    return Enemy(name=entity_name, position=(const.WIN_WIDTH + 10 * const.WIN_SCALE, random.randint(int(100 * const.WIN_SCALE), int(const.WIN_HEIGHT - 100 * const.WIN_SCALE))))
                 case 'Enemy8':
-                    return Enemy8(name='Enemy8', position=(WIN_WIDTH + 100, WIN_HEIGHT / 2))
+                    return Enemy8(name='Enemy8', position=(const.WIN_WIDTH + 100 * const.WIN_SCALE, const.WIN_HEIGHT / 2))
                 case 'Player1Shot':
                     return PlayerShot(name=entity_name, position=position)
                 case 'Player2Shot':

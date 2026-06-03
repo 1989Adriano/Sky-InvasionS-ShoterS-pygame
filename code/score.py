@@ -3,22 +3,27 @@ import sys
 import pygame
 from pygame.font import Font
 from pygame import Surface, Rect
-from code.const import C_YELLOW, SCORE_POS, MENU_OPTION, C_WHITE, WIN_WIDTH, WIN_HEIGHT
+import code.const as const
 from code.db_proxy import DBProxy
-
 
 class Score:
     def __init__(self, window=None):
         self.window = window
-        self.surf = pygame.image.load("asset/Score.png").convert_alpha()
+        self._refresh_ui()
+
+    def _refresh_ui(self):
+        img = pygame.image.load("asset/Score.png").convert_alpha()
+        self.surf = pygame.transform.scale(img, (const.WIN_WIDTH, const.WIN_HEIGHT))
         self.rect = self.surf.get_rect(left=0, top=0)
-        self.font_50 = pygame.font.SysFont("Lucida Sans Unicode", 90)  # Top 10 score
-        self.font_status = pygame.font.SysFont("Segoe UI", 100, bold=True)  # Win/lose
-        self.font_header_list = pygame.font.SysFont("Consolas", 45, bold=True)  # Larger header
-        self.font_20 = pygame.font.SysFont("Consolas", 25)  # Label list
-        self.font_msg = pygame.font.SysFont("Lucida Sans Unicode", 20)
+        self.font_title = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_SCORE_TITLE)
+        self.font_status = pygame.font.SysFont("Segoe UI", const.FONT_SIZE_WIN_LOSE)
+        self.font_header = pygame.font.SysFont("Consolas", const.FONT_SIZE_HEADER)
+        self.font_list = pygame.font.SysFont("Consolas", const.FONT_SIZE_SCORE)
+        self.font_msg = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_SCORE_MSG)
+        self.font_input = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_SCORE_INPUT)
 
     def save(self, game_mode: str, player_score: list[int], is_victory: bool):
+        self._refresh_ui()
         pygame.mixer.music.load("asset/score.mp3")
         pygame.mixer.music.play(-1)
         name = ''
@@ -27,8 +32,8 @@ class Score:
         # Show centered status message first
         while True:
             self.window.blit(source=self.surf, dest=self.rect)
-            self.draw_text(self.font_status, status_text, C_YELLOW, (WIN_WIDTH // 2, WIN_HEIGHT // 2))
-            self.draw_text(self.font_msg, 'Press ENTER to continue', C_WHITE, SCORE_POS['Back'])
+            self.draw_text(self.font_status, status_text, const.C_YELLOW, const.SCORE_POS['WinLose'])
+            self.draw_text(self.font_msg, 'Press ENTER to continue', const.C_WHITE, const.SCORE_POS['Back'])
             pygame.display.flip()
 
             go_next = False
@@ -42,14 +47,13 @@ class Score:
             if go_next:
                 break
         
-        # Define the final score and the text learning is based on game mode
-        if game_mode == MENU_OPTION[0]:
+        if game_mode == const.MENU_OPTION[0]:
             score = player_score[0]
             text = 'Enter Player 1 name (3 Characters):'
-        elif game_mode == MENU_OPTION[1]:
+        elif game_mode == const.MENU_OPTION[1]:
             score = player_score[0] + player_score[1]
             text = 'Enter Team name (3 Characters):'
-        elif game_mode == MENU_OPTION[2]:
+        elif game_mode == const.MENU_OPTION[2]:
             if player_score[0] >= player_score[1]:
                 score = player_score[0]
                 text = 'Enter Player 1 name (3 Characters):'
@@ -59,9 +63,9 @@ class Score:
 
         while True:
             self.window.blit(source=self.surf, dest=self.rect)
-            self.draw_text(self.font_50, text, C_YELLOW, SCORE_POS['EnterName'])
-            self.draw_text(self.font_50, name, C_YELLOW, SCORE_POS['Name'])
-            self.draw_text(self.font_msg, 'Type 3 chars and press ENTER to save', C_WHITE, SCORE_POS['Back'])
+            self.draw_text(self.font_input, text, const.C_YELLOW, const.SCORE_POS['EnterName'])
+            self.draw_text(self.font_title, name, const.C_YELLOW, const.SCORE_POS['Name'])
+            self.draw_text(self.font_msg, 'Type 3 chars and press ENTER to save', const.C_WHITE, const.SCORE_POS['Back'])
             pygame.display.flip()
 
             for event in pygame.event.get():
@@ -79,6 +83,7 @@ class Score:
                         name += event.unicode.upper()            
 
     def show(self):
+        self._refresh_ui()
         pygame.mixer.music.load("asset/score.mp3") 
         pygame.mixer.music.play(-1)        
         with DBProxy('DBScore.db') as db_proxy:
@@ -86,25 +91,33 @@ class Score:
 
         while True:            
             self.window.blit(source=self.surf, dest=self.rect)
-            self.draw_text(self.font_50, 'TOP 10 SCORE', C_YELLOW, SCORE_POS['Title'])
+            self.draw_text(self.font_title, 'TOP 10 SCORE', const.C_YELLOW, const.SCORE_POS['Title'])
             
-            # Calculate width using the header font to maintain correct centering
-            header_text = "RANK    NOME    SCORE    DATA"
-            text_width = self.font_header_list.size(header_text)[0]
-            list_x = (WIN_WIDTH - text_width) // 2
+            # Restores the original header for 1400 and uses a compact one for 700
+            if const.WIN_SCALE == 1.0:
+                header_text = "  RANK        NOME        SCORE      DATA"
+            else:
+                header_text = "RANK    NOME    SCORE    DATA"
+
+            text_width = self.font_header.size(header_text)[0]
+            list_x = (const.WIN_WIDTH - text_width) // 2
 
             # Left-justified header with the new larger font
-            self.draw_text(self.font_header_list, header_text, C_YELLOW, (list_x, SCORE_POS['Label'][1]), align='left')
+            self.draw_text(self.font_header, header_text, const.C_YELLOW, (list_x, const.SCORE_POS['Label'][1]), align='left')
 
             for i in range(len(list_score)):
                 # row: [id, name, score, date]
                 row = list_score[i]
-                # Left-justified result line
-                score_line = f"{i+1:02d}{' '*12}{row[1]:<3}{' '*12}{row[2]:05d}{' '*10}{row[3]}"
+                if const.WIN_SCALE == 1.0:
+                    # Original spacing (12, 12, 10) which was correct at the beginning
+                    score_line = f"{' '*4}{i+1:02d}{' '*19}{row[1]:<3}{' '*18}{row[2]:05d}{' '*15}{row[3]}"
+                else:
+                    # Reduced spacing (4, 4, 4) so the small version doesn't leak off the screen
+                    score_line = f"{i+1:02d}{' '*6}{' '*2}{row[1]:<3}{' '*6}{row[2]:05d}{' '*6}{row[3]}"
 
-                self.draw_text(self.font_20, score_line, C_YELLOW, (list_x, SCORE_POS[i][1]), align='left')
+                self.draw_text(self.font_list, score_line, const.C_YELLOW, (list_x, const.SCORE_POS[i][1]), align='left')
 
-            self.draw_text(self.font_msg, 'Press ESC to return to Menu', C_WHITE, SCORE_POS['Back'])
+            self.draw_text(self.font_msg, 'Press ESC to return to Menu', const.C_WHITE, const.SCORE_POS['Back'])
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:

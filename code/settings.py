@@ -1,78 +1,85 @@
+import os
 import pygame
 import code.const as const
-
-from code.const import C_YELLOW, C_BLACK, C_WHITE, WIN_HEIGHT, WIN_WIDTH, PLAYER_KEY_UP, PLAYER_KEY_DOWN, PLAYER_KEY_LEFT, PLAYER_KEY_RIGHT, PLAYER_KEY_SHOT
-
 
 class Settings:
     def __init__(self, window):
         self.window = window
+        self._refresh_ui()
+
+    def _refresh_ui(self):
+        # Reload assets based on current size defined in const
         img_original = pygame.image.load("asset/menu.jpg").convert_alpha()
-        self.surf = pygame.transform.scale(img_original, (WIN_WIDTH, WIN_HEIGHT))
+        self.surf = pygame.transform.scale(img_original, (const.WIN_WIDTH, const.WIN_HEIGHT))
         self.rect = self.surf.get_rect(left=0, top=0)
-        self.font_title = pygame.font.SysFont("Lucida Sans Unicode", 100)
-        self.font_options = pygame.font.SysFont("Lucida Sans Unicode", 25)
-        self.font_header = pygame.font.SysFont("Lucida Sans Unicode", 45)
-        self.font_back = pygame.font.SysFont("Lucida Sans Unicode", 55)
+        self.font_title = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_SETTINGS_TITLE)
+        self.font_options = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_MENU)
+        self.font_header = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_HEADER)
+        self.font_back = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_BACK)
 
     def run(self):
         options = [
             "P1 UP", "P1 DOWN", "P1 LEFT", "P1 RIGHT", "P1 SHOT",
             "P2 UP", "P2 DOWN", "P2 LEFT", "P2 RIGHT", "P2 SHOT",
-            "BUTTON PAUSE", "BUTTON VOLTAR MENU", "BUTTON VOLUME", "BACK"
+            "BUTTON PAUSE", "BUTTON VOLTAR MENU", "MUSIC VOLUME", "SFX VOLUME",
+            "RESOLUTION", "BACK"
         ]
         selected_index = 0
         waiting_for_key = False
 
         while True:
             self.window.blit(self.surf, self.rect)
-            self.draw_text("SETTINGS", self.font_title, C_BLACK, (WIN_WIDTH // 2, 80))
+            self.draw_text("SETTINGS", self.font_title, const.C_BLACK, (const.WIN_WIDTH // 2, int(80 * const.WIN_SCALE)))
 
             # Column Headers
-            self.draw_text("CONTROLE PLAYER 1", self.font_header, C_BLACK, (WIN_WIDTH // 6, 210))
-            self.draw_text("CONTROLE PLAYER 2", self.font_header, C_BLACK, (WIN_WIDTH // 2, 210))
-            self.draw_text("BUTTONS", self.font_header, C_BLACK, (5 * WIN_WIDTH // 6, 210))
+            self.draw_text("CONTROLE PLAYER 1", self.font_header, const.C_BLACK, (const.WIN_WIDTH // 6, int(210 * const.WIN_SCALE)))
+            self.draw_text("CONTROLE PLAYER 2", self.font_header, const.C_BLACK, (const.WIN_WIDTH // 2, int(210 * const.WIN_SCALE)))
+            self.draw_text("BUTTONS", self.font_header, const.C_BLACK, (5 * const.WIN_WIDTH // 6, int(210 * const.WIN_SCALE)))
 
             for i, opt in enumerate(options):
-                color = C_YELLOW if i == selected_index else C_BLACK
+                color = const.C_YELLOW if i == selected_index else const.C_BLACK
                 text = opt
                 
-                if opt == "BUTTON VOLUME":
-                    text += f": {int(const.SOUND_VOLUME * 100)}%"
+                if opt == "MUSIC VOLUME":
+                    text += f": {int(const.MUSIC_VOLUME * 100)}%"
+                elif opt == "SFX VOLUME":
+                    text += f": {int(const.SFX_VOLUME * 100)}%"
                 elif opt == "BUTTON PAUSE":
                     text += f": {pygame.key.name(const.GAME_KEY_PAUSE).upper()}"
                 elif opt == "BUTTON VOLTAR MENU":
                     text += f": {pygame.key.name(const.GAME_KEY_MENU).upper()}"
+                elif opt == "RESOLUTION":
+                    text += f": {const.WIN_WIDTH}x{const.WIN_HEIGHT}"
                 elif opt == "BACK":
                     pass
                 else:
                     p = "Player1" if "P1" in opt else "Player2"
-                    if "UP" in opt: key = PLAYER_KEY_UP[p]
-                    elif "DOWN" in opt: key = PLAYER_KEY_DOWN[p]
-                    elif "LEFT" in opt: key = PLAYER_KEY_LEFT[p]
-                    elif "RIGHT" in opt: key = PLAYER_KEY_RIGHT[p]
-                    elif "SHOT" in opt: key = PLAYER_KEY_SHOT[p]
+                    if "UP" in opt: key = const.PLAYER_KEY_UP[p]
+                    elif "DOWN" in opt: key = const.PLAYER_KEY_DOWN[p]
+                    elif "LEFT" in opt: key = const.PLAYER_KEY_LEFT[p]
+                    elif "RIGHT" in opt: key = const.PLAYER_KEY_RIGHT[p]
+                    elif "SHOT" in opt: key = const.PLAYER_KEY_SHOT[p]
                     text += f": {pygame.key.name(key).upper()}"
 
                 if waiting_for_key and i == selected_index:
                     text = "PRESS ANY KEY..."
                     color = (255, 0, 0)
 
-                # Column positioning logic
+                # Y spacing increased to 70 to accommodate larger fonts without overlapping
                 if i < 5:  # Player 1 (Left)
-                    pos = (WIN_WIDTH // 6, 270 + i * 45)
+                    pos = (const.WIN_WIDTH // 6, int((270 + i * 70) * const.WIN_SCALE))
                 elif i < 10:  # Player 2 (Right)
-                    pos = (WIN_WIDTH // 2, 270 + (i - 5) * 45)
-                elif i < 13:  # Common Buttons (Right Column)
-                    pos = (5 * WIN_WIDTH // 6, 270 + (i - 10) * 45)
+                    pos = (const.WIN_WIDTH // 2, int((270 + (i - 5) * 70) * const.WIN_SCALE))
+                elif i < 15:  # Common Buttons (Right Column)
+                    pos = (5 * const.WIN_WIDTH // 6, int((270 + (i - 10) * 70) * const.WIN_SCALE))
                 else:  # BACK centered at the end
-                    pos = (WIN_WIDTH // 2, 560)
+                    pos = (const.WIN_WIDTH // 2, int(620 * const.WIN_SCALE))
 
                 current_font = self.font_back if opt == "BACK" else self.font_options
                 self.draw_text(text, current_font, color, pos)
 
             # Usage instruction centered below the BACK button
-            self.draw_text("PRESS ENTER TO SELECT AND ENTER TO CONFIRM", self.font_options, C_WHITE, (WIN_WIDTH // 2, WIN_HEIGHT - 30))
+            self.draw_text("PRESS ENTER TO SELECT AND ENTER TO CONFIRM", self.font_options, const.C_WHITE, (const.WIN_WIDTH // 2, const.WIN_HEIGHT - int(30 * const.WIN_SCALE)))
 
             pygame.display.flip()
 
@@ -91,50 +98,150 @@ class Settings:
                             const.GAME_KEY_MENU = new_key
                         else:
                             p = "Player1" if "P1" in opt else "Player2"
-                        if "UP" in opt: PLAYER_KEY_UP[p] = new_key
-                        elif "DOWN" in opt: PLAYER_KEY_DOWN[p] = new_key
-                        elif "LEFT" in opt: PLAYER_KEY_LEFT[p] = new_key
-                        elif "RIGHT" in opt: PLAYER_KEY_RIGHT[p] = new_key
-                        elif "SHOT" in opt: PLAYER_KEY_SHOT[p] = new_key
+                        if "UP" in opt: const.PLAYER_KEY_UP[p] = new_key
+                        elif "DOWN" in opt: const.PLAYER_KEY_DOWN[p] = new_key
+                        elif "LEFT" in opt: const.PLAYER_KEY_LEFT[p] = new_key
+                        elif "RIGHT" in opt: const.PLAYER_KEY_RIGHT[p] = new_key
+                        elif "SHOT" in opt: const.PLAYER_KEY_SHOT[p] = new_key
                         waiting_for_key = False
                     continue
 
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_DOWN:
-                        if selected_index in [4, 9, 12]:  # End of P1, P2, and Buttons columns
-                            selected_index = 13  # Jump directly to BACK
-                        elif selected_index == 13:
+                        if selected_index in [4, 9, 14]:  # End of columns
+                            selected_index = 15  # Jump directly to BACK
+                        elif selected_index == 15:
                             selected_index = 0  # Return to top (P1 UP)
                         else:
                             selected_index += 1
                     elif event.key == pygame.K_UP:
                         if selected_index in [0, 5, 10]:  # Top of P1, P2, and Buttons columns
-                            selected_index = 13  # Jump to BACK (circularity)
-                        elif selected_index == 13:
-                            selected_index = 12  # Return to the end of the last column (Volume)
+                            selected_index = 15  # Jump to BACK (circularity)
+                        elif selected_index == 15:
+                            selected_index = 14  # Return to the end of the last column (RESOLUTION)
                         else:
                             selected_index -= 1
                     elif event.key == pygame.K_LEFT:
-                        if options[selected_index] == "BUTTON VOLUME":
-                            const.SOUND_VOLUME = max(0.0, const.SOUND_VOLUME - 0.1)
-                            pygame.mixer.music.set_volume(const.SOUND_VOLUME)
-                        elif selected_index < 13:  # Column navigation (P1 -> Buttons -> P2 -> P1)
-                            if selected_index < 5: selected_index = min(selected_index + 10, 12)
+                        if options[selected_index] == "MUSIC VOLUME":
+                            const.MUSIC_VOLUME = max(0.0, const.MUSIC_VOLUME - 0.1)
+                            pygame.mixer.music.set_volume(const.MUSIC_VOLUME)
+                        elif options[selected_index] == "SFX VOLUME":
+                            const.SFX_VOLUME = max(0.0, const.SFX_VOLUME - 0.1)
+                        elif options[selected_index] == "RESOLUTION":
+                            self._toggle_resolution()
+                        elif selected_index < 15:  # Column navigation
+                            if selected_index < 5: selected_index = min(selected_index + 10, 13)
                             elif selected_index < 10: selected_index -= 5
                             else: selected_index -= 5
                     elif event.key == pygame.K_RIGHT:
-                        if options[selected_index] == "BUTTON VOLUME":
-                            const.SOUND_VOLUME = min(1.0, const.SOUND_VOLUME + 0.1)
-                            pygame.mixer.music.set_volume(const.SOUND_VOLUME)
-                        elif selected_index < 13:  # Column navigation (P1 -> P2 -> Buttons -> P1)
+                        if options[selected_index] == "MUSIC VOLUME":
+                            const.MUSIC_VOLUME = min(1.0, const.MUSIC_VOLUME + 0.1)
+                            pygame.mixer.music.set_volume(const.MUSIC_VOLUME)
+                        elif options[selected_index] == "SFX VOLUME":
+                            const.SFX_VOLUME = min(1.0, const.SFX_VOLUME + 0.1)
+                        elif options[selected_index] == "RESOLUTION":
+                            self._toggle_resolution()
+                        elif selected_index < 15:  # Column navigation
                             if selected_index < 5: selected_index += 5
-                            elif selected_index < 10: selected_index = min(selected_index + 5, 12)
+                            elif selected_index < 10: selected_index = min(selected_index + 5, 14)
                             else: selected_index -= 10
                     elif event.key == pygame.K_RETURN:
                         if options[selected_index] == "BACK":
                             return
-                        elif options[selected_index] != "BUTTON VOLUME":
+                        elif options[selected_index] == "RESOLUTION":
+                            self._toggle_resolution()
+                        elif "VOLUME" not in options[selected_index]:
                             waiting_for_key = True
+
+    def _toggle_resolution(self):
+        old_scale = const.WIN_SCALE
+        # Toggle between 0.5 (700x350) and 1.0 (1400x700)
+        const.WIN_SCALE = 0.5 if const.WIN_SCALE == 1.0 else 1.0
+        const.WIN_WIDTH = int(1400 * const.WIN_SCALE)
+        const.WIN_HEIGHT = int(700 * const.WIN_SCALE)
+
+        # Apply separate variables depending on the selected scale
+        if const.WIN_SCALE == 1.0:
+            const.FONT_SIZE_TITLE_MAIN = const.F_TITLE_10
+            const.FONT_SIZE_TITLE_SUB = const.F_SUB_10
+            const.FONT_SIZE_MENU = const.F_MENU_10
+            const.FONT_SIZE_SCORE_TITLE = const.F_SCORE_T_10
+            const.FONT_SIZE_SCORE = const.F_SCORE_10
+            const.FONT_SIZE_HEADER = const.F_HEADER_10
+            const.FONT_SIZE_HEALTH = const.F_HEALTH_10
+            const.FONT_SIZE_WIN_LOSE = const.F_WIN_10
+            const.FONT_SIZE_SETTINGS_TITLE = const.F_SET_T_10
+            const.FONT_SIZE_BACK = const.F_BACK_10
+            const.FONT_SIZE_STAGE = const.F_STAGE_10
+            const.FONT_SIZE_PAUSE = const.F_PAUSE_10
+            const.FONT_SIZE_PAUSE_BACK = const.F_PAUSE_B_10
+            const.FONT_SIZE_HUD_FPS = const.F_HUD_FPS_10
+            const.FONT_SIZE_HUD_TEXT = const.F_HUD_TXT_10
+            const.FONT_SIZE_SCORE_MSG = const.F_SCORE_MSG_10
+            const.FONT_SIZE_SCORE_INPUT = const.F_SCORE_I_10
+            const.HUD_POS_Y = const.HUD_POS_Y_10
+            const.HUD_POS_P1 = const.HUD_POS_P1_10
+            const.HUD_POS_TIME = const.HUD_POS_TIME_10
+            const.HUD_POS_P2 = const.HUD_POS_P2_10
+        else:
+            const.FONT_SIZE_TITLE_MAIN = const.F_TITLE_05
+            const.FONT_SIZE_TITLE_SUB = const.F_SUB_05
+            const.FONT_SIZE_MENU = const.F_MENU_05
+            const.FONT_SIZE_SCORE_TITLE = const.F_SCORE_T_05
+            const.FONT_SIZE_SCORE = const.F_SCORE_05
+            const.FONT_SIZE_HEADER = const.F_HEADER_05
+            const.FONT_SIZE_HEALTH = const.F_HEALTH_05
+            const.FONT_SIZE_WIN_LOSE = const.F_WIN_05
+            const.FONT_SIZE_SETTINGS_TITLE = const.F_SET_T_05
+            const.FONT_SIZE_BACK = const.F_BACK_05
+            const.FONT_SIZE_STAGE = const.F_STAGE_05
+            const.FONT_SIZE_PAUSE = const.F_PAUSE_05
+            const.FONT_SIZE_PAUSE_BACK = const.F_PAUSE_B_05
+            const.FONT_SIZE_HUD_FPS = const.F_HUD_FPS_05
+            const.FONT_SIZE_HUD_TEXT = const.F_HUD_TXT_05
+            const.FONT_SIZE_SCORE_MSG = const.F_SCORE_MSG_05
+            const.FONT_SIZE_SCORE_INPUT = const.F_SCORE_I_05
+            const.HUD_POS_Y = const.HUD_POS_Y_05
+            const.HUD_POS_P1 = const.HUD_POS_P1_05
+            const.HUD_POS_TIME = const.HUD_POS_TIME_05
+            const.HUD_POS_P2 = const.HUD_POS_P2_05
+
+        # Manual adjustment of Score positions for each resolution
+        if const.WIN_SCALE == 1.0:
+            const.SCORE_POS['Title'] = (const.WIN_WIDTH / 2, 140)
+            const.SCORE_POS['EnterName'] = (const.WIN_WIDTH / 2, 220)
+            const.SCORE_POS['Label'] = (const.WIN_WIDTH / 2, 230)
+            const.SCORE_POS['Name'] = (const.WIN_WIDTH / 2, 380)
+            for i in range(10):
+                const.SCORE_POS[i] = (const.WIN_WIDTH / 2, 280 + (i * 40))
+            const.SCORE_POS['Back'] = (const.WIN_WIDTH / 2, const.WIN_HEIGHT - 25)
+            const.SCORE_POS['WinLose'] = (const.WIN_WIDTH // 2, const.WIN_HEIGHT // 2)
+        else:
+            # Values reduced and compressed for 350px height
+            const.SCORE_POS['Title'] = (const.WIN_WIDTH / 2, 60)
+            const.SCORE_POS['EnterName'] = (const.WIN_WIDTH / 2, 120)
+            const.SCORE_POS['Label'] = (const.WIN_WIDTH / 2, 105)
+            const.SCORE_POS['Name'] = (const.WIN_WIDTH / 2, 200)
+            for i in range(10):
+                # Rank positioned lower (from 85 to 115) for better visualization
+                const.SCORE_POS[i] = (const.WIN_WIDTH / 2, 125 + (i * 20))
+            const.SCORE_POS['Back'] = (const.WIN_WIDTH / 2, const.WIN_HEIGHT - 25)
+            const.SCORE_POS['WinLose'] = (const.WIN_WIDTH / 2, const.WIN_HEIGHT / 2)
+
+        # Recalculate entity speeds to avoid being too slow/fast
+        for key in const.ENTITY_SPEED:
+            const.ENTITY_SPEED[key] = (const.ENTITY_SPEED[key] / old_scale) * const.WIN_SCALE
+
+        # Center window on monitor when resetting display mode
+        os.environ['SDL_VIDEO_CENTERED'] = '1'
+        
+        # Retrieve current flags (like NOFRAME) to keep border configuration
+        flags = pygame.display.get_surface().get_flags()
+        # Apply change to the window and update local reference
+        self.window = pygame.display.set_mode((const.WIN_WIDTH, const.WIN_HEIGHT), flags)
+        
+        # Update internal menu fonts and images for the new size
+        self._refresh_ui()
 
     def draw_text(self, text, font, color, pos):
         surf = font.render(text, True, color).convert_alpha()

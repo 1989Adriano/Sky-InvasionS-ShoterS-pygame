@@ -1,5 +1,5 @@
 from code.entity import Entity
-from code.const import ENTITY_SPEED
+import code.const as const
 
 
 class PlayerShot(Entity):
@@ -7,6 +7,9 @@ class PlayerShot(Entity):
         super().__init__(name, position)
 
     def move(self):
-        self.position_x += ENTITY_SPEED[self.name]
+        self.position_x += const.ENTITY_SPEED[self.name]
         self.rect.centerx = int(self.position_x)
+
+    def draw_health(self, window):
+        pass
             

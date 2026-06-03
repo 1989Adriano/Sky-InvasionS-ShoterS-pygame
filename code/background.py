@@ -1,7 +1,7 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 from code.entity import Entity
-from code.const import ENTITY_SPEED 
+import code.const as const
 
 
 class Background(Entity):
@@ -13,7 +13,7 @@ class Background(Entity):
         self.position_x = float(self.rect.left)
         
     def move(self, ):
-        self.position_x -= ENTITY_SPEED[self.name]
+        self.position_x -= const.ENTITY_SPEED[self.name]
         self.rect.left = int(self.position_x)
 
         if self.rect.right <= 0:           

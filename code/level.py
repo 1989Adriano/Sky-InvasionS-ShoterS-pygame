@@ -3,10 +3,9 @@
 import pygame
 import random
 import sys
-
 from code.entity import Entity
 from code.entityFactory import EntityFactory
-from code.const import C_BLACK, C_WHITE, C_YELLOW, EVENTY_ENEMY_SPAWN, MENU_OPTION, SPAWN_TIME_ENEMY, WIN_HEIGHT, WIN_WIDTH, C_CYAN, C_RED, STAGE_TIME, EVENTY_TIMEOUT, TIMEOUT_STEP, GAME_KEY_PAUSE, GAME_KEY_MENU
+import code.const as const
 from code.entity_mediator import EntityMediator
 from code.player import Player
 from code.enemy import Enemy
@@ -16,7 +15,7 @@ from pygame import Surface, Rect
 
 class Level:
     def __init__(self, window: Surface, name: str, game_mode: str, player_score: list[int]):
-        self.timeout = STAGE_TIME
+        self.timeout = const.STAGE_TIME
         self.window = window
         self.name = name
         self.game_mode = game_mode
@@ -26,7 +25,7 @@ class Level:
         player.score = player_score[0]
         self.entity_list.append(player)
 
-        if game_mode in [MENU_OPTION[1], MENU_OPTION[2]]:
+        if game_mode in [const.MENU_OPTION[1], const.MENU_OPTION[2]]:
             player = EntityFactory.get_entity('Player2')
             player.score = player_score[1]
             self.entity_list.append(player)
@@ -36,29 +35,35 @@ class Level:
 
         if level_number == 7:
             # Level 7 is Boss only, stop regular spawns and add Boss
-            pygame.time.set_timer(EVENTY_ENEMY_SPAWN, 0)
+            pygame.time.set_timer(const.EVENTY_ENEMY_SPAWN, 0)
             self.entity_list.append(EntityFactory.get_entity('Enemy8'))
         else:
             # Decreases by 600ms per level with a 2-second floor to keep it playable
-            current_spawn_time = max(2000, SPAWN_TIME_ENEMY - (level_number - 1) * 600)
-            pygame.time.set_timer(EVENTY_ENEMY_SPAWN, current_spawn_time)
+            current_spawn_time = max(2000, const.SPAWN_TIME_ENEMY - (level_number - 1) * 600)
+            pygame.time.set_timer(const.EVENTY_ENEMY_SPAWN, current_spawn_time)
         
-        pygame.time.set_timer(EVENTY_TIMEOUT, TIMEOUT_STEP)
-        self.font = pygame.font.SysFont(name="Lucida Sans Unicode", size=15)
-        self.font_hud = pygame.font.SysFont(name="Lucida Sans Unicode", size=28)
+        pygame.time.set_timer(const.EVENTY_TIMEOUT, const.TIMEOUT_STEP)
+        self.font = pygame.font.SysFont(name="Lucida Sans Unicode", size=const.FONT_SIZE_HUD_FPS)
+        self.font_hud = pygame.font.SysFont(name="Lucida Sans Unicode", size=const.FONT_SIZE_HUD_TEXT)
+        
+        # Load shot sounds for players 1 and 2
+        self.p1_shot_sound = pygame.mixer.Sound('./asset/p1_shot.ogg')
+        self.p1_shot_sound.set_volume(const.SFX_VOLUME)
+        self.p2_shot_sound = pygame.mixer.Sound('./asset/p2_shot.ogg')
+        self.p2_shot_sound.set_volume(const.SFX_VOLUME)
 
 
     def run(self, player_score: list[int]):
         # Draws the initial level scenario (background and players) before displaying text
-        self.window.fill(C_BLACK)
+        self.window.fill(const.C_BLACK)
         for ent in self.entity_list:
             self.window.blit(source=ent.surf, dest=ent.rect)
 
         # Formats level text (e.g., from 'Level1' to 'STAGE 1')
         stage_text = self.name.upper().replace('LEVEL', 'STAGE ')
-        stage_font = pygame.font.SysFont(name="Lucida Sans Unicode", size=160) # Doubled font size for stage title
-        text_surf: Surface = stage_font.render(stage_text, True, C_WHITE).convert_alpha()
-        text_rect: Rect = text_surf.get_rect(center=(WIN_WIDTH // 2, WIN_HEIGHT // 2))
+        stage_font = pygame.font.SysFont(name="Lucida Sans Unicode", size=const.FONT_SIZE_STAGE) # Doubled font size for stage title
+        text_surf: Surface = stage_font.render(stage_text, True, const.C_WHITE).convert_alpha()
+        text_rect: Rect = text_surf.get_rect(center=(const.WIN_WIDTH // 2, const.WIN_HEIGHT // 2))
         self.window.blit(source=text_surf, dest=text_rect)
         pygame.display.flip() # Updates the screen to show text
         pygame.time.delay(2000) # Keeps text on screen for 2 seconds
@@ -70,7 +75,7 @@ class Level:
         while True:
             dt = clock.tick(60) # fps of the game 
             self.timeout -= dt
-            self.window.fill(C_BLACK)
+            self.window.fill(const.C_BLACK)
 
             p1_health, p1_score = 0, player_score[0]
             p2_health, p2_score = 0, player_score[1]
@@ -78,12 +83,18 @@ class Level:
 
             for ent in self.entity_list:
                 self.window.blit(source=ent.surf, dest=ent.rect)
+                ent.draw_health(self.window)
                 ent.move()
 
                 if isinstance(ent, (Player, Enemy)) and hasattr(ent, 'shot'):
                     shot = ent.shot()
                     if shot is not None:
-                        new_shots.append(shot)                
+                        new_shots.append(shot)
+                        # Plays the corresponding sound if the entity is one of the players
+                        if ent.name == 'Player1':
+                            self.p1_shot_sound.play()
+                        elif ent.name == 'Player2':
+                            self.p2_shot_sound.play()
                 
                 if ent.name == 'Player1':
                     p1_health, p1_score = ent.health, ent.score
@@ -101,12 +112,12 @@ class Level:
                     sys.exit()
 
                 if event.type == pygame.KEYDOWN:
-                    if event.key == GAME_KEY_PAUSE or event.key == pygame.K_ESCAPE:
+                    if event.key == const.GAME_KEY_PAUSE or event.key == pygame.K_ESCAPE:
                         if self.pause():
                             return False
                         clock.tick()
                 
-                if event.type == EVENTY_ENEMY_SPAWN:
+                if event.type == const.EVENTY_ENEMY_SPAWN:
                     level_number = int(self.name.replace('Level', ''))
                     spawn_list = ['Enemy1', 'Enemy2']
                     if level_number >= 3:
@@ -121,7 +132,7 @@ class Level:
                     choice_enemy = random.choice(spawn_list)
                     self.entity_list.append(EntityFactory.get_entity(choice_enemy))
 
-                if event.type == EVENTY_TIMEOUT:
+                if event.type == const.EVENTY_TIMEOUT:
                     if self.timeout <= 0:
                         if self.name == 'Level7':
                             return False # if time final boss, player lose.
@@ -137,21 +148,17 @@ class Level:
             if not found_player:
                 return False            
 
-            # HUD Layout: P1, Time, P2
-            y_pos = 22     #
-            x_offset = 250
-
             # Displaying 'STAGE' instead of 'Level' in HUD for consistency
             # Player 1 Health and Score (centered left of the main center)
-            self.level_text(32, f'P1 Health: {p1_health} | Score: {p1_score}', C_CYAN, (WIN_WIDTH // 2 - x_offset, y_pos), center=True)
+            self.level_text(32, f'P1 Health: {p1_health} | Score: {p1_score}', const.C_CYAN, (const.HUD_POS_P1, const.HUD_POS_Y), center=True)
             # Stage Time (main center)
-            self.level_text(22, f'{self.name.upper().replace("LEVEL", "STAGE ")} - Time: {self.timeout / 1000 :.1f}s', C_YELLOW, (WIN_WIDTH // 2, y_pos), center=True)
+            self.level_text(22, f'{self.name.upper().replace("LEVEL", "STAGE ")} - Time: {self.timeout / 1000 :.1f}s', const.C_YELLOW, (const.HUD_POS_TIME, const.HUD_POS_Y), center=True)
             # Player 2 Health and Score (centered right of the main center)
-            if self.game_mode != MENU_OPTION[0]: # If not 1-Player mode
-                self.level_text(32, f'P2 Health: {p2_health} | Score: {p2_score}', C_RED, (WIN_WIDTH // 2 + x_offset, y_pos), center=True)
+            if self.game_mode != const.MENU_OPTION[0]: # If not 1-Player mode
+                self.level_text(32, f'P2 Health: {p2_health} | Score: {p2_score}', const.C_RED, (const.HUD_POS_P2, const.HUD_POS_Y), center=True)
 
-            self.level_text(text_size=20, text=f'Fps: {clock.get_fps() :.0f}', text_color=(C_WHITE), text_pos=(10, WIN_HEIGHT - 20))
-            self.level_text(text_size=20, text= f'Entidades: {len(self.entity_list)}', text_color=(C_WHITE), text_pos=(10, WIN_HEIGHT - 40))
+            self.level_text(text_size=20, text=f'Fps: {clock.get_fps() :.0f}', text_color=(const.C_WHITE), text_pos=(int(10 * const.WIN_SCALE), const.WIN_HEIGHT - int(20 * const.WIN_SCALE)))
+            self.level_text(text_size=20, text= f'Entidades: {len(self.entity_list)}', text_color=(const.C_WHITE), text_pos=(int(10 * const.WIN_SCALE), const.WIN_HEIGHT - int(40 * const.WIN_SCALE)))
             pygame.display.flip()
             EntityMediator.verify_collision(entity_list=self.entity_list)
             EntityMediator.verify_health(entity_list=self.entity_list)
@@ -168,14 +175,14 @@ class Level:
             
     def pause(self):
         pygame.mixer.music.pause()
-        pause_font = pygame.font.SysFont(name="Lucida Sans Unicode", size=80)
-        text_surf = pause_font.render('PAUSED', True, C_YELLOW).convert_alpha()
-        text_rect = text_surf.get_rect(center=(WIN_WIDTH // 2, WIN_HEIGHT // 2))
+        pause_font = pygame.font.SysFont(name="Lucida Sans Unicode", size=const.FONT_SIZE_PAUSE)
+        text_surf = pause_font.render('PAUSED', True, const.C_YELLOW).convert_alpha()
+        text_rect = text_surf.get_rect(center=(const.WIN_WIDTH // 2, const.WIN_HEIGHT // 2))
         self.window.blit(text_surf, text_rect)
 
-        back_font = pygame.font.SysFont(name="Lucida Sans Unicode", size=30)
-        back_surf = back_font.render(f'PRESS {pygame.key.name(GAME_KEY_MENU).upper()} TO RETURN TO MENU', True, C_WHITE).convert_alpha()
-        back_rect = back_surf.get_rect(center=(WIN_WIDTH // 2, WIN_HEIGHT // 2 + 80))
+        back_font = pygame.font.SysFont(name="Lucida Sans Unicode", size=const.FONT_SIZE_PAUSE_BACK)
+        back_surf = back_font.render(f'PRESS {pygame.key.name(const.GAME_KEY_MENU).upper()} TO RETURN TO MENU', True, const.C_WHITE).convert_alpha()
+        back_rect = back_surf.get_rect(center=(const.WIN_WIDTH // 2, (const.WIN_HEIGHT // 2) + int(80 * const.WIN_SCALE)))
         self.window.blit(back_surf, back_rect)
 
         pygame.display.flip()
@@ -186,9 +193,9 @@ class Level:
                     pygame.quit()
                     sys.exit()
                 if event.type == pygame.KEYDOWN:
-                    if event.key == GAME_KEY_MENU:
+                    if event.key == const.GAME_KEY_MENU:
                         return True
-                    if event.key == GAME_KEY_PAUSE or event.key == pygame.K_ESCAPE:
+                    if event.key == const.GAME_KEY_PAUSE or event.key == pygame.K_ESCAPE:
                         pygame.mixer.music.unpause()
                         return False
             pygame.time.delay(100)
