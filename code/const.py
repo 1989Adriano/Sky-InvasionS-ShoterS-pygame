@@ -1,7 +1,6 @@
 import pygame
 
-
-# -----= W
+# --- Window Settings ---
 # Window Game - Defined at the top to avoid NameError
 WIN_SCALE = 1.0
 WIN_WIDTH = int(1400 * WIN_SCALE)
@@ -29,7 +28,6 @@ HUD_POS_P1_10 = 450
 HUD_POS_TIME_10 = 700
 HUD_POS_P2_10 = 950
 F_SCORE_I_10 = 100
-
 
 # --- VALUES FOR SCALE 0.5 (700x350) - Slightly reduced for testing
 F_TITLE_05 = 65
@@ -77,14 +75,14 @@ HUD_POS_P1 = HUD_POS_P1_10
 HUD_POS_TIME = HUD_POS_TIME_10
 HUD_POS_P2 = HUD_POS_P2_10
 
-# ------= C
+# --- Colors ---
 C_BLACK = (0, 0, 0)
 C_WHITE = (255, 255, 255)
 C_YELLOW = (255, 255, 0)
-C_CYAN = (0, 255, 255) # 0,128,128
+C_CYAN = (0, 255, 255)
 C_RED = (255, 0, 0)
 
-# ------= E
+# --- Custom Events ---
 EVENTY_ENEMY_SPAWN = pygame.USEREVENT + 1
 EVENTY_TIMEOUT = pygame.USEREVENT + 2
 
@@ -98,7 +96,7 @@ ENTITY_DAMAGE = {
     'stg6_p0': 0, 'stg6_p1': 0, 'stg6_p2': 0, 'stg6_p3': 0, 'stg6_p4': 0, 'stg6_p5': 0,
     'stg7_p0': 0, 'stg7_p1': 0, 'stg7_p2': 0, 'stg7_p3': 0, 'stg7_p4': 0, 'stg7_p5': 0,
 
-    # Damage on collision 
+    # Damage on collision
     'Player1': 1,
     'Player2': 1,
     'Player1Shot': 25,
@@ -118,7 +116,7 @@ ENTITY_DAMAGE = {
     'Enemy4Shot': 25,    
     'Enemy6Shot': 35,
 
-    # Boss Shot    
+    # Boss Shot
     'Enemy7Shot': 20,   # Fast shot
     'Enemy8Shot': 40,   # Heavy shot
 }
@@ -158,7 +156,7 @@ ENTITY_SCORE = {
     'Enemy8': 1000,    
 }
 
-# Stages IMG
+# Entity Speed Settings
 ENTITY_SPEED = {
     'stg1_p0': 0.0,  # background
     'stg1_p1': 0.0,  # layout score
@@ -292,7 +290,7 @@ ENTITY_SHOT_DELAY = {
     'Enemy8': 150,      # Increased interval
 }
 
-# -----= M
+# --- Menu Options ---
 MENU_OPTION = (
     'NEW GAME 1P', 
     'NEW GAME 2P - COOPERATIVE', 
@@ -302,7 +300,7 @@ MENU_OPTION = (
     'EXIT'
 )
 
-# -----= P
+# --- Key Bindings ---
 PLAYER_KEY_UP = {'Player1': pygame.K_w, 'Player2': pygame.K_UP}
 PLAYER_KEY_DOWN = {'Player1': pygame.K_s, 'Player2': pygame.K_DOWN}
 PLAYER_KEY_LEFT = {'Player1': pygame.K_a, 'Player2': pygame.K_LEFT}
@@ -311,7 +309,7 @@ PLAYER_KEY_SHOT = {'Player1': pygame.K_SPACE, 'Player2': pygame.K_RCTRL}
 GAME_KEY_PAUSE = pygame.K_p
 GAME_KEY_MENU = pygame.K_m
 
-# -----= S
+# --- UI Positions ---
 SCORE_POS = {
     'Title': (WIN_WIDTH / 2, 140),
     'EnterName': (WIN_WIDTH / 2, 220),
@@ -335,7 +333,5 @@ SCORE_POS = {
 MUSIC_VOLUME = 0.3
 SFX_VOLUME = 0.7
 SPAWN_TIME_ENEMY = 5000 # 5 seconds
-STAGE_TIME = 60000 # 60 seconds
-
-# ----= T
-TIMEOUT_STEP = 100 # 100ms
+STAGE_TIME = 60000      # 60 seconds
+TIMEOUT_STEP = 100      # 100ms

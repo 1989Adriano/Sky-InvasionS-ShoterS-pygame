@@ -1,9 +1,10 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 import random
+from typing import Union, List
 
-from code.background import Background
 import code.const as const
+from code.background import Background
 from code.enemy import Enemy, Enemy8
 from code.player import Player
 from .player_shot import PlayerShot
@@ -11,8 +12,16 @@ from .enemy_shot import EnemyShot
 
 
 class EntityFactory:
+    """Factory class to generate all game entities based on their names."""
+
     @staticmethod
-    def get_entity(entity_name: str, position=(0, 0)):
+    def get_entity(entity_name: str, position: tuple = (0, 0)) -> Union[Player, Enemy, Enemy8, PlayerShot, EnemyShot, List[Background], None]:
+            """
+            Creates and returns a specific entity or list of entities.
+            
+            :param entity_name: The internal name of the entity.
+            :param position: Tuple (x, y) for the initial position.
+            """
             if entity_name.startswith('Level') and entity_name.endswith('_pt'):
                 lvl_num = entity_name[5] # Extract level number
                 list_bg = []

@@ -1,3 +1,4 @@
+from typing import List
 import code.const as const
 from code.background import Background
 from code.enemy import Enemy
@@ -8,8 +9,11 @@ from code.player_shot import PlayerShot
 
 
 class EntityMediator:
+    """Handles collision logic and inter-entity interactions."""
+
     @staticmethod
-    def __verify_collision_window(ent: Entity):
+    def __verify_collision_window(ent: Entity) -> None:
+        """Checks if an entity has left the screen boundaries."""
         if isinstance(ent, Enemy):
             if ent.rect.right < 0:
                 ent.health = 0
@@ -23,7 +27,8 @@ class EntityMediator:
                 ent.health = 0
 
     @staticmethod
-    def __verify_collision_entity(ent1, ent2):
+    def __verify_collision_entity(ent1: Entity, ent2: Entity) -> None:
+        """Handles collision detection and damage calculation between two entities."""
         valid_collision = False
 
         # Collision between: Enemy (incl. subclasses like Boss) vs PlayerShot | Player vs EnemyShot | Player vs Enemy
@@ -34,7 +39,7 @@ class EntityMediator:
             valid_collision = True
 
         # Interaction validation
-        if  valid_collision:
+        if valid_collision:
             # Optimized collision check using Pygame's colliderect
             if ent1.rect.colliderect(ent2.rect):
                 ent1.health -= ent2.damage
@@ -43,7 +48,8 @@ class EntityMediator:
                 ent2.last_dmg = ent1.name
 
     @staticmethod
-    def __give_score(enemy: Enemy, entity_list: list[Entity]):
+    def __give_score(enemy: Enemy, entity_list: List[Entity]) -> None:
+        """Awards score to the player who dealt the final blow to an enemy."""
         if enemy.last_dmg == 'Player1Shot':
             for ent in entity_list:
                 if ent.name == 'Player1':
@@ -54,7 +60,8 @@ class EntityMediator:
                     ent.score += enemy.score
        
     @staticmethod
-    def verify_collision(entity_list: list):
+    def verify_collision(entity_list: List[Entity]) -> None:
+        """Iterates through all entities to check for window or inter-entity collisions."""
         for i in range(len(entity_list)):
             entity1 = entity_list[i]
             EntityMediator.__verify_collision_window(entity1)
@@ -63,7 +70,8 @@ class EntityMediator:
                 EntityMediator.__verify_collision_entity(entity1, entity2)
 
     @staticmethod
-    def verify_health(entity_list: list[Entity]):
+    def verify_health(entity_list: List[Entity]) -> None:
+        """Removes dead entities from the list and triggers scoring."""
         for ent in entity_list[::-1]:
             if isinstance(ent, Background):
                 continue

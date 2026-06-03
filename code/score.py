@@ -6,12 +6,20 @@ from pygame import Surface, Rect
 import code.const as const
 from code.db_proxy import DBProxy
 
+
 class Score:
-    def __init__(self, window=None):
+    """Handles the scoring system, including saving high scores and displaying the Top 10."""
+
+    def __init__(self, window: Surface = None):
+        """
+        Initializes the Score class.
+        :param window: The Pygame surface where the score will be drawn.
+        """
         self.window = window
         self._refresh_ui()
 
-    def _refresh_ui(self):
+    def _refresh_ui(self) -> None:
+        """Reloads fonts and background assets based on the current window resolution."""
         img = pygame.image.load("asset/Score.png").convert_alpha()
         self.surf = pygame.transform.scale(img, (const.WIN_WIDTH, const.WIN_HEIGHT))
         self.rect = self.surf.get_rect(left=0, top=0)
@@ -22,7 +30,13 @@ class Score:
         self.font_msg = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_SCORE_MSG)
         self.font_input = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_SCORE_INPUT)
 
-    def save(self, game_mode: str, player_score: list[int], is_victory: bool):
+    def save(self, game_mode: str, player_score: list[int], is_victory: bool) -> None:
+        """
+        Displays the victory/defeat screen and prompts the player to save their score.
+        :param game_mode: The selected game mode (1P, 2P Coop, 2P Comp).
+        :param player_score: List containing scores for Player 1 and Player 2.
+        :param is_victory: Boolean indicating if the game ended in victory.
+        """
         self._refresh_ui()
         pygame.mixer.music.load("asset/score.mp3")
         pygame.mixer.music.play(-1)
@@ -40,7 +54,7 @@ class Score:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
-                    quit()
+                    sys.exit()
                 elif event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_RETURN:
                         go_next = True
@@ -65,13 +79,13 @@ class Score:
             self.window.blit(source=self.surf, dest=self.rect)
             self.draw_text(self.font_input, text, const.C_YELLOW, const.SCORE_POS['EnterName'])
             self.draw_text(self.font_title, name, const.C_YELLOW, const.SCORE_POS['Name'])
-            self.draw_text(self.font_msg, 'Type 3 chars and press ENTER to save', const.C_WHITE, const.SCORE_POS['Back'])
+            self.draw_text(self.font_msg, '3 chars and press ENTER to save', const.C_WHITE, const.SCORE_POS['Back'])
             pygame.display.flip()
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
-                    quit()
+                    sys.exit()
                 elif event.type == pygame.KEYDOWN:             
                     if event.key == pygame.K_RETURN and len(name) == 3:
                         with DBProxy('DBScore.db') as db_proxy:
@@ -82,7 +96,8 @@ class Score:
                     elif len(name) < 3 and event.unicode.isalnum():
                         name += event.unicode.upper()            
 
-    def show(self):
+    def show(self) -> None:
+        """Retrieves and displays the Top 10 high scores from the database."""
         self._refresh_ui()
         pygame.mixer.music.load("asset/score.mp3") 
         pygame.mixer.music.play(-1)        
@@ -128,7 +143,15 @@ class Score:
                         return
             pygame.display.flip()
 
-    def draw_text(self, font: Font, text: str, text_color: tuple, text_pos: tuple, align='center'):
+    def draw_text(self, font: Font, text: str, text_color: tuple, text_pos: tuple, align: str = 'center') -> None:
+        """
+        Utility method to render and draw text on the window.
+        :param font: Pygame Font object.
+        :param text: String to be displayed.
+        :param text_color: RGB tuple.
+        :param text_pos: X and Y coordinates.
+        :param align: Alignment mode ('center', 'left', 'right').
+        """
         text_surf: Surface = font.render(text, True, text_color).convert_alpha()
         if align == 'center':
             text_rect: Rect = text_surf.get_rect(center=text_pos)
@@ -139,9 +162,13 @@ class Score:
         self.window.blit(source=text_surf, dest=text_rect)
 
     @staticmethod
-    def get_formatted_date():
+    def get_formatted_date() -> str:
+        """
+        Returns the current date formatted as DD/MM/YYYY.
+        :return: String representation of the current date.
+        """
         current_datetime = datetime.now()
         current_date = current_datetime.strftime("%d/%m/%Y")
-        return f'{current_date}'
+        return str(current_date)
 
     
