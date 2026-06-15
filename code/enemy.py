@@ -34,11 +34,11 @@ class Enemy(Entity):
         if self.name in ['Enemy3', 'Enemy4', 'Enemy5']:
             if self.rect.bottom >= const.WIN_HEIGHT - (10 * const.WIN_SCALE):
                 self.direction_y = -1
-                self.position_y = (const.WIN_HEIGHT - (10 * const.WIN_SCALE)) - self.rect.height / 2
+                self.position_y = (const.WIN_HEIGHT - (10 * const.WIN_SCALE)) - self.rect.height / 2 - int(1 * const.WIN_SCALE) # Move slightly inside
                 self.rect.centery = int(self.position_y)
             elif self.rect.top <= (60 * const.WIN_SCALE):
                 self.direction_y = 1
-                self.position_y = (60 * const.WIN_SCALE) + self.rect.height / 2
+                self.position_y = (60 * const.WIN_SCALE) + self.rect.height / 2 + int(1 * const.WIN_SCALE) # Move slightly inside
                 self.rect.centery = int(self.position_y)
     
     def shot(self):
@@ -67,11 +67,11 @@ class Enemy8(Enemy):
         # Boss boundary check with clamping
         if self.rect.bottom >= const.WIN_HEIGHT - (60 * const.WIN_SCALE):
             self.direction_y = -1
-            self.position_y = (const.WIN_HEIGHT - (60 * const.WIN_SCALE)) - self.rect.height / 2
+            self.position_y = (const.WIN_HEIGHT - (60 * const.WIN_SCALE)) - self.rect.height / 2 - int(1 * const.WIN_SCALE)
             self.rect.centery = int(self.position_y)
         elif self.rect.top <= (60 * const.WIN_SCALE):
             self.direction_y = 1
-            self.position_y = (60 * const.WIN_SCALE) + self.rect.height / 2
+            self.position_y = (60 * const.WIN_SCALE) + self.rect.height / 2 + int(1 * const.WIN_SCALE)
             self.rect.centery = int(self.position_y)
 
     def shot(self):
