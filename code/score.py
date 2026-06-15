@@ -165,6 +165,7 @@ class Score:
     def get_formatted_date() -> str:
         """
         Returns the current date formatted as DD/MM/YYYY.
+        
         :return: String representation of the current date.
         """
         current_datetime = datetime.now()

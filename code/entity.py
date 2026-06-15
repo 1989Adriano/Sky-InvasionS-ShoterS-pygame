@@ -6,7 +6,25 @@ import code.const as const
 
 
 class Entity(ABC):
+    # Class attributes with type hints for better IDE support and code quality
+    name: str
+    surf: pygame.Surface
+    rect: pygame.Rect
+    position_x: float
+    position_y: float
+    health: int
+    max_health: int
+    damage: int
+    score: int
+    last_dmg: str
+
     def __init__(self, name: str, position: tuple):
+        """
+        Initializes a generic game entity.
+        
+        :param name: The name of the entity, used for loading assets and retrieving stats.
+        :param position: The initial (x, y) position of the entity on the screen.
+        """
         self.name = name
         self.surf = pygame.image.load('./asset/' + name + '.png').convert_alpha()
         # Resize image based on current scale
@@ -25,9 +43,18 @@ class Entity(ABC):
 
     @abstractmethod
     def move(self):     
+        """
+        Abstract method for defining the movement behavior of the entity.
+        Must be implemented by subclasses.
+        """
         pass
 
     def draw_health(self, window):
+        """
+        Draws a health bar above the entity if its max_health is greater than 0.
+        
+        :param window: The Pygame surface to draw the health bar on.
+        """
         if self.max_health > 0:
             # Base bar dimensions
             bar_width = 50 * const.WIN_SCALE

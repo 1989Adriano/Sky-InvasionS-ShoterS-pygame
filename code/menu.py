@@ -12,10 +12,19 @@ from code.const import MENU_OPTION, FONT_SIZE_HUD_TEXT
 
 class Menu:
     def __init__(self, window):
+        """
+        Initializes the Menu class.
+        
+        :param window: The Pygame surface where the menu will be drawn.
+        """
         self.window = window
         self._refresh_ui()
 
     def _refresh_ui(self):
+        """
+        Reloads and resizes UI elements (like background image and fonts)
+        based on current constants, especially after resolution changes.
+        """
         # Reload and resize background image based on current constants
         img_original = pygame.image.load("asset/menu.jpg").convert_alpha()
         self.surf = pygame.transform.scale(img_original, (const.WIN_WIDTH, const.WIN_HEIGHT))
@@ -23,6 +32,11 @@ class Menu:
         self.font_hud_arrows = pygame.font.SysFont("segoeuisymbol,arialunicodems,lucidasansunicode", int(15 if const.WIN_SCALE == 1.0 else 12), bold=True)
 
     def run(self):       
+        """
+        Runs the main menu loop, handling user input for navigation and selection.
+        
+        :return: The selected menu option as a string.
+        """
         # Ensure menu uses correct screen size in case resolution changed in settings
         self._refresh_ui()
         
@@ -100,13 +114,28 @@ class Menu:
                         return const.MENU_OPTION[menu_option]                               
 
     def menu_text(self, text_size: int, text: str, text_color: tuple, text_center_pos: tuple):
+        """
+        Renders and displays text on the menu screen.
+        
+        :param text_size: The font size of the text.
+        :param text: The string content of the text.
+        :param text_color: The RGB color tuple of the text.
+        :param text_center_pos: A tuple (x, y) representing the center position of the text.
+        """
         text_font: Font = pygame.font.SysFont("Lucida Sans Unicode", text_size)
         text_surf: Surface = text_font.render(text, True, text_color).convert_alpha()
         text_rect: Rect = text_surf.get_rect(center=text_center_pos)
         self.window.blit(source=text_surf, dest=text_rect)
 
     def _render_specific_text(self, font: Font, text: str, text_color: tuple, text_center_pos: tuple):
-        """Método auxiliar para renderizar texto com uma fonte pré-carregada."""
+        """
+        Helper method to render text using a pre-loaded font object.
+        
+        :param font: The Pygame Font object to use.
+        :param text: The string content of the text.
+        :param text_color: The RGB color tuple of the text.
+        :param text_center_pos: A tuple (x, y) representing the center position of the text.
+        """
         text_surf: Surface = font.render(text, True, text_color).convert_alpha()
         text_rect: Rect = text_surf.get_rect(center=text_center_pos)
         self.window.blit(source=text_surf, dest=text_rect)

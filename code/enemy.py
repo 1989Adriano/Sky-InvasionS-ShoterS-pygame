@@ -7,12 +7,22 @@ import random
 
 class Enemy(Entity):
     def __init__(self, name: str, position: tuple):
+        """
+        Initializes an Enemy entity.
+        
+        :param name: The name of the enemy (e.g., 'Enemy1', 'Enemy3').
+        :param position: The initial (x, y) position of the enemy.
+        """
         super().__init__(name, position)
         # Initialize with a random value to prevent enemies from firing simultaneously when spawning.
         self.shot_delay = random.randint(1, const.ENTITY_SHOT_DELAY.get(name, 100))
         self.direction_y = random.choice([-1, 1])
 
     def move(self):
+        """
+        Handles enemy movement, including horizontal advancement and vertical (zigzag) patterns.
+        Includes clamping logic to keep enemies within vertical screen boundaries.
+        """
         # Horizontal Movement
         if self.name == 'Enemy3':
             # Sniper stops advancing when reaching 75% of the screen
@@ -42,6 +52,11 @@ class Enemy(Entity):
                 self.rect.centery = int(self.position_y)
     
     def shot(self):
+        """
+        Checks if the enemy's shot delay has passed and, if so, creates a new shot.
+        
+        :return: A new EnemyShot entity if a shot is fired, otherwise None.
+        """
         self.shot_delay -= 1
         if self.shot_delay <= 0:
             self.shot_delay = const.ENTITY_SHOT_DELAY.get(self.name, 100)
@@ -49,13 +64,23 @@ class Enemy(Entity):
             return EntityFactory.get_entity(f'{self.name}Shot', position=(self.rect.left, self.rect.centery))
         return None
 
-#
+
 class Enemy8(Enemy):
     def __init__(self, name: str, position: tuple):
+        """
+        Initializes an Enemy8 (Boss) entity.
+        
+        :param name: The name of the boss ('Enemy8').
+        :param position: The initial (x, y) position of the boss.
+        """
         super().__init__(name, position)
         self.direction_y = 1
 
     def move(self):
+        """
+        Handles the Boss's movement, keeping it on the right side of the screen
+        and moving it up and down within vertical boundaries.
+        """
         # Boss stays on the right side moving up and down
         if self.rect.centerx > const.WIN_WIDTH * 0.8:
             self.position_x -= const.ENTITY_SPEED[self.name]
@@ -75,6 +100,12 @@ class Enemy8(Enemy):
             self.rect.centery = int(self.position_y)
 
     def shot(self):
+        """
+        Checks if the Boss's shot delay has passed and, if so, creates a random shot.
+        The Boss can fire two types of shots ('Enemy7Shot' or 'Enemy8Shot').
+        
+        :return: A new EnemyShot entity if a shot is fired, otherwise None.
+        """
         self.shot_delay -= 1
         if self.shot_delay <= 0:
             self.shot_delay = const.ENTITY_SHOT_DELAY.get(self.name, 100)

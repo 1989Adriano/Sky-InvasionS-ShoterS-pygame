@@ -6,17 +6,24 @@ import code.const as const
 
 class Background(Entity):
     def __init__(self, name: str, position: tuple):
+        """
+        Initializes a Background entity.
+        
+        :param name: The name of the background element (e.g., 'stg1_p0').
+        :param position: The initial (x, y) position of the background.
+        """
         super().__init__(name, position)
         
-        self.rect.left = position[0]
-        self.rect.top = position[1]
-        self.position_x = float(self.rect.left)
-        
-    def move(self, ):
+    def move(self):
+        """
+        Moves the background horizontally and loops it when it goes off-screen,
+        creating a continuous scrolling effect.
+        """
         self.position_x -= const.ENTITY_SPEED[self.name]
-        self.rect.left = int(self.position_x)
+        self.rect.centerx = int(self.position_x) # Updated by integer casting
 
-        if self.rect.right <= 0:           
+        # Loop the background when it moves completely off-screen to the left
+        if self.rect.right <= 0: 
             self.position_x += 2 * self.rect.width
-            self.rect.left = int(self.position_x)
+            self.rect.centerx = int(self.position_x) # Recalculated position after loop
         

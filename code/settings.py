@@ -4,10 +4,19 @@ import code.const as const
 
 class Settings:
     def __init__(self, window):
+        """
+        Initializes the Settings menu.
+        
+        :param window: The Pygame surface where the settings will be drawn.
+        """
         self.window = window
         self._refresh_ui()
 
     def _refresh_ui(self):
+        """
+        Reloads fonts and background assets based on the current window resolution.
+        This ensures UI elements are correctly scaled after resolution changes.
+        """
         # Reload assets based on current size defined in const
         img_original = pygame.image.load("asset/menu.jpg").convert_alpha()
         self.surf = pygame.transform.scale(img_original, (const.WIN_WIDTH, const.WIN_HEIGHT))
@@ -18,6 +27,10 @@ class Settings:
         self.font_back = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_BACK)
 
     def run(self):
+        """
+        Runs the settings menu loop, handling user input for various game configurations
+        like key bindings, volume, and resolution.
+        """
         options = [
             "P1 UP", "P1 DOWN", "P1 LEFT", "P1 RIGHT", "P1 SHOT",
             "P2 UP", "P2 DOWN", "P2 LEFT", "P2 RIGHT", "P2 SHOT",
@@ -29,12 +42,12 @@ class Settings:
 
         while True:
             self.window.blit(self.surf, self.rect)
-            self.draw_text("SETTINGS", self.font_title, const.C_BLACK, (const.WIN_WIDTH // 2, int(80 * const.WIN_SCALE)))
+            self.draw_text("SETTINGS", self.font_title, const.C_BLACK, (const.WIN_WIDTH // 2, int(80 * const.WIN_SCALE))) # Title
 
             # Column Headers
-            self.draw_text("CONTROLE PLAYER 1", self.font_header, const.C_BLACK, (const.WIN_WIDTH // 6, int(210 * const.WIN_SCALE)))
-            self.draw_text("CONTROLE PLAYER 2", self.font_header, const.C_BLACK, (const.WIN_WIDTH // 2, int(210 * const.WIN_SCALE)))
-            self.draw_text("BUTTONS", self.font_header, const.C_BLACK, (5 * const.WIN_WIDTH // 6, int(210 * const.WIN_SCALE)))
+            self.draw_text("CONTROLE PLAYER 1", self.font_header, const.C_BLACK, (const.WIN_WIDTH // 6, int(210 * const.WIN_SCALE))) # P1 Header
+            self.draw_text("CONTROLE PLAYER 2", self.font_header, const.C_BLACK, (const.WIN_WIDTH // 2, int(210 * const.WIN_SCALE))) # P2 Header
+            self.draw_text("BUTTONS", self.font_header, const.C_BLACK, (5 * const.WIN_WIDTH // 6, int(210 * const.WIN_SCALE))) # Buttons Header
 
             options_data = []
             for i, opt in enumerate(options):               
@@ -217,6 +230,10 @@ class Settings:
                             waiting_for_key = True
 
     def _toggle_resolution(self):
+        """
+        Toggles the game's resolution between 1400x700 (scale 1.0) and 700x350 (scale 0.5).
+        Updates all relevant constants and reinitializes the display.
+        """
         old_scale = const.WIN_SCALE
         # Toggle between 0.5 (700x350) and 1.0 (1400x700)
         const.WIN_SCALE = 0.5 if const.WIN_SCALE == 1.0 else 1.0
@@ -307,6 +324,15 @@ class Settings:
         self._refresh_ui()
 
     def draw_text(self, text, font, color, pos):
+        """
+        Renders and draws text on the window, centered at the given position.
+        This is a helper method for consistent text rendering within the Settings class.
+        
+        :param text: The string content of the text.
+        :param font: The Pygame Font object to use.
+        :param color: The RGB color tuple of the text.
+        :param pos: A tuple (x, y) representing the center position of the text.
+        """
         surf = font.render(text, True, color).convert_alpha()
         rect = surf.get_rect(center=pos)
         self.window.blit(surf, rect)

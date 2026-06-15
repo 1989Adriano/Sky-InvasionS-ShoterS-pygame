@@ -15,6 +15,14 @@ from pygame import Surface, Rect
 
 class Level:
     def __init__(self, window: Surface, name: str, game_mode: str, player_score: list[int]):
+        """
+        Initializes a game level, setting up entities, timers, and sounds.
+        
+        :param window: The Pygame surface where the level will be drawn.
+        :param name: The name of the level (e.g., 'Level1').
+        :param game_mode: The current game mode (e.g., 'NEW GAME 1P').
+        :param player_score: A list containing the scores of Player 1 and Player 2.
+        """
         self.timeout = const.STAGE_TIME
         self.window = window
         self.name = name
@@ -54,6 +62,13 @@ class Level:
 
 
     def run(self, player_score: list[int]):
+        """
+        Runs the main game loop for the current level, handling entity movement,
+        collisions, events, and HUD updates.
+        
+        :param player_score: A list containing the scores of Player 1 and Player 2.
+        :return: True if the level is completed successfully, False if the player loses or returns to menu.
+        """
         # Draws the initial level scenario (background and players) before displaying text
         self.window.fill(const.C_BLACK)
         for ent in self.entity_list:
@@ -174,6 +189,11 @@ class Level:
                     return True
             
     def pause(self):
+        """
+        Displays the pause menu, allowing the player to resume or return to the main menu.
+        
+        :return: True if the player chooses to return to the main menu, False to resume.
+        """
         pygame.mixer.music.pause()
         pause_font = pygame.font.SysFont(name="Lucida Sans Unicode", size=const.FONT_SIZE_PAUSE)
         text_surf = pause_font.render('PAUSED', True, const.C_YELLOW).convert_alpha()
@@ -184,12 +204,12 @@ class Level:
         back_surf = back_font.render(f'PRESS {pygame.key.name(const.GAME_KEY_MENU).upper()} TO RETURN TO MENU', True, const.C_WHITE).convert_alpha()
         back_rect = back_surf.get_rect(center=(const.WIN_WIDTH // 2, (const.WIN_HEIGHT // 2) + int(80 * const.WIN_SCALE)))
 
-        # Adiciona um fundo semi-transparente com borda para o texto de retorno ao menu
+        # Add semi-transparent background with border for return-to-menu text
         padding_x = int(15 * const.WIN_SCALE) # Padding horizontal
         padding_y = int(10 * const.WIN_SCALE) # Padding vertical
-        border_thickness = int(2 * const.WIN_SCALE) # Espessura da borda
+        border_thickness = int(2 * const.WIN_SCALE) # Border
 
-        # Cria um retângulo para o fundo, expandindo o back_rect com o padding
+        # Creates a background rectangle, expanding back_rect with padding
         bg_rect = pygame.Rect(
             back_rect.left - padding_x,
             back_rect.top - padding_y,
@@ -197,13 +217,13 @@ class Level:
             back_rect.height + (2 * padding_y)
         )
 
-        # Cria uma superfície temporária para permitir transparência real (alpha) no fundo
+       # Creates a temporary surface to allow real transparency (alpha) on the background
         bg_surf = pygame.Surface((bg_rect.width, bg_rect.height), pygame.SRCALPHA)
         pygame.draw.rect(bg_surf, (0, 0, 0, 150), (0, 0, bg_rect.width, bg_rect.height))
         pygame.draw.rect(bg_surf, const.C_WHITE, (0, 0, bg_rect.width, bg_rect.height), border_thickness)
         
-        self.window.blit(bg_surf, bg_rect) # Desenha o fundo primeiro
-        self.window.blit(back_surf, back_rect) # Desenha o texto por cima
+        self.window.blit(bg_surf, bg_rect) 
+        self.window.blit(back_surf, back_rect) 
 
         pygame.display.flip()
 
@@ -221,6 +241,16 @@ class Level:
             pygame.time.delay(100)
     
     def level_text(self, text_size: int, text: str, text_color: tuple, text_pos: tuple, center=False, right=False):
+        """
+        Renders and displays text on the level screen (HUD).
+        
+        :param text_size: The font size of the text.
+        :param text: The string content of the text.
+        :param text_color: The RGB color tuple of the text.
+        :param text_pos: A tuple (x, y) for the text position.
+        :param center: If True, centers the text horizontally at text_pos[0].
+        :param right: If True, right-aligns the text at text_pos[0].
+        """
         font_to_use = self.font_hud if text_size > 20 else self.font
         text_surf: Surface = font_to_use.render(text, True, text_color).convert_alpha()
         if center:

@@ -17,7 +17,7 @@ class EntityFactory:
     @staticmethod
     def get_entity(entity_name: str, position: tuple = (0, 0)) -> Union[Player, Enemy, Enemy8, PlayerShot, EnemyShot, List[Background], None]:
             """
-            Creates and returns a specific entity or list of entities.
+            Creates and returns a specific game entity or a list of background entities.
             
             :param entity_name: The internal name of the entity.
             :param position: Tuple (x, y) for the initial position.

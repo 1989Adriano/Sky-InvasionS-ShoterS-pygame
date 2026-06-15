@@ -13,7 +13,12 @@ class EntityMediator:
 
     @staticmethod
     def __verify_collision_window(ent: Entity) -> None:
-        """Checks if an entity has left the screen boundaries."""
+        """
+        Checks if an entity has left the screen boundaries and, if so,
+        sets its health to 0 to mark it for removal.
+        
+        :param ent: The Entity object to check.
+        """
         if isinstance(ent, Enemy):
             if ent.rect.right < 0:
                 ent.health = 0
@@ -28,7 +33,13 @@ class EntityMediator:
 
     @staticmethod
     def __verify_collision_entity(ent1: Entity, ent2: Entity) -> None:
-        """Handles collision detection and damage calculation between two entities."""
+        """
+        Handles collision detection and damage calculation between two entities.
+        Only specific types of collisions (e.g., Player vs Enemy, Shot vs Enemy) are processed.
+        
+        :param ent1: The first Entity object.
+        :param ent2: The second Entity object.
+        """
         valid_collision = False
 
         # Collision between: Enemy (incl. subclasses like Boss) vs PlayerShot | Player vs EnemyShot | Player vs Enemy
@@ -48,8 +59,13 @@ class EntityMediator:
                 ent2.last_dmg = ent1.name
 
     @staticmethod
-    def __give_score(enemy: Enemy, entity_list: List[Entity]) -> None:
-        """Awards score to the player who dealt the final blow to an enemy."""
+    def __give_score(enemy: Enemy, entity_list: List[Entity]) -> None: # type: ignore
+        """
+        Awards score to the player who dealt the final blow to an enemy.
+        
+        :param enemy: The Enemy entity that was destroyed.
+        :param entity_list: The current list of all active entities in the game.
+        """
         if enemy.last_dmg == 'Player1Shot':
             for ent in entity_list:
                 if ent.name == 'Player1':
@@ -60,8 +76,14 @@ class EntityMediator:
                     ent.score += enemy.score
        
     @staticmethod
-    def verify_collision(entity_list: List[Entity]) -> None:
-        """Iterates through all entities to check for window or inter-entity collisions."""
+    def verify_collision(entity_list: List[Entity]) -> None: # type: ignore
+        """
+        Iterates through all entities to check for collisions:
+        1. Against window boundaries (e.g., shots leaving the screen).
+        2. Between pairs of entities (e.g., player shot hitting an enemy).
+        
+        :param entity_list: The current list of all active entities in the game.
+        """
         for i in range(len(entity_list)):
             entity1 = entity_list[i]
             EntityMediator.__verify_collision_window(entity1)
@@ -70,8 +92,13 @@ class EntityMediator:
                 EntityMediator.__verify_collision_entity(entity1, entity2)
 
     @staticmethod
-    def verify_health(entity_list: List[Entity]) -> None:
-        """Removes dead entities from the list and triggers scoring."""
+    def verify_health(entity_list: List[Entity]) -> None: # type: ignore
+        """
+        Removes entities with health less than or equal to 0 from the list.
+        If the removed entity is an Enemy, it triggers score awarding to the player.
+        
+        :param entity_list: The current list of all active entities in the game.
+        """
         for ent in entity_list[::-1]:
             if isinstance(ent, Background):
                 continue

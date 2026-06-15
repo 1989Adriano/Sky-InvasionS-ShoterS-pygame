@@ -12,6 +12,11 @@ from .settings import Settings
 
 class Game:
     def __init__(self, display_flags=0):
+        """
+        Initializes the Game class, setting up Pygame, window, and game components.
+        
+        :param display_flags: Pygame display flags (e.g., pygame.NOFRAME).
+        """
         # Initialize Pygame system
         pygame.init()
         pygame.mixer.music.set_volume(const.MUSIC_VOLUME)
@@ -26,6 +31,10 @@ class Game:
         self.menu = Menu(self.window)
 
     def play_intro(self):
+        """
+        Plays the game introduction sequence, displaying player controls
+        and an optional video loop.
+        """
         clock = pygame.time.Clock()
         font = pygame.font.SysFont("Lucida Sans Unicode", int(25 * const.WIN_SCALE))
         
@@ -113,6 +122,10 @@ class Game:
             clock.tick(30)        
 
     def play_startup_video(self):
+        """
+        Plays the startup logo video with accompanying audio.
+        Allows skipping the video by pressing ENTER or ESC.
+        """
         cv2_available = False
         video = None
         try:
@@ -165,6 +178,10 @@ class Game:
             pygame.mixer.music.set_volume(const.MUSIC_VOLUME)  # Restore default volume
 
     def play_other(self):
+        """
+        Plays the ending video sequence.
+        Allows skipping the video by pressing ENTER.
+        """
         cv2_available = False
         video = None
         try:
@@ -205,6 +222,10 @@ class Game:
             pygame.mixer.music.stop()
 
     def run(self):
+        """
+        Main game loop. Handles the flow between different game states:
+        startup video, main menu, level progression, score screen, and settings.
+        """
         # Looping Menu Window
         # Play startup video once when the game starts
         self.play_startup_video()
