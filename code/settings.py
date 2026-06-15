@@ -21,7 +21,7 @@ class Settings:
         options = [
             "P1 UP", "P1 DOWN", "P1 LEFT", "P1 RIGHT", "P1 SHOT",
             "P2 UP", "P2 DOWN", "P2 LEFT", "P2 RIGHT", "P2 SHOT",
-            "BUTTON PAUSE", "BUTTON VOLTAR MENU", "MUSIC VOLUME", "SFX VOLUME",
+            "BUTTON PAUSE", "BUTTON VOLTAR MENU", "MASTER VOLUME", "GAME VOLUME",
             "RESOLUTION", "BACK"
         ]
         selected_index = 0
@@ -40,16 +40,21 @@ class Settings:
                 color = const.C_YELLOW if i == selected_index else const.C_BLACK
                 text = opt
                 
-                if opt == "MUSIC VOLUME":
+                if opt == "MASTER VOLUME":
                     text += f": {int(const.MUSIC_VOLUME * 100)}%"
-                elif opt == "SFX VOLUME":
+                elif opt == "GAME VOLUME":
                     text += f": {int(const.SFX_VOLUME * 100)}%"
                 elif opt == "BUTTON PAUSE":
                     text += f": {pygame.key.name(const.GAME_KEY_PAUSE).upper()}"
                 elif opt == "BUTTON VOLTAR MENU":
                     text += f": {pygame.key.name(const.GAME_KEY_MENU).upper()}"
                 elif opt == "RESOLUTION":
-                    text += f": {const.WIN_WIDTH}x{const.WIN_HEIGHT}"
+                    if waiting_for_key and i == selected_index:
+                        # Mostra a resolução de destino (preview) enquanto estiver editando
+                        next_scale = 0.5 if const.WIN_SCALE == 1.0 else 1.0
+                        text += f": {int(1400 * next_scale)}x{int(700 * next_scale)}"
+                    else:
+                        text += f": {const.WIN_WIDTH}x{const.WIN_HEIGHT}"
                 elif opt == "BACK":
                     pass
                 else:
@@ -62,8 +67,13 @@ class Settings:
                     text += f": {pygame.key.name(key).upper()}"
 
                 if waiting_for_key and i == selected_index:
-                    text = "PRESS ANY KEY..."
                     color = (255, 0, 0)
+                    if "VOLUME" in opt or opt == "RESOLUTION":
+                        # Mantém o valor visível e adiciona setas decorativas ao redor dele
+                        parts = text.split(": ")
+                        text = f"{parts[0]}: < {parts[1]} >"
+                    else:
+                        text = "PRESSIONE UMA TECLA..."
 
                 # Y spacing increased to 70 to accommodate larger fonts without overlapping
                 if i < 5:  # Player 1 (Left)
@@ -78,8 +88,18 @@ class Settings:
                 current_font = self.font_back if opt == "BACK" else self.font_options
                 self.draw_text(text, current_font, color, pos)
 
-            # Usage instruction centered below the BACK button
-            self.draw_text("PRESS ENTER TO SELECT AND ENTER TO CONFIRM", self.font_options, const.C_WHITE, (const.WIN_WIDTH // 2, const.WIN_HEIGHT - int(30 * const.WIN_SCALE)))
+            # Instrução dinâmica no rodapé da tela
+            instruction = "PRESSIONE ENTER PARA SELECIONAR"
+            if waiting_for_key:
+                curr_opt = options[selected_index]
+                if "VOLUME" in curr_opt:
+                    instruction = "USE AS SETAS < > PARA AJUSTAR - ENTER PARA CONFIRMAR"
+                elif curr_opt == "RESOLUTION":
+                    instruction = "PRESSIONE ENTER PARA ALTERAR A RESOLUÇÃO"
+                else:
+                    instruction = "PRESSIONE A TECLA DESEJADA PARA REMAPEAR"
+            
+            self.draw_text(instruction, self.font_options, const.C_WHITE, (const.WIN_WIDTH // 2, const.WIN_HEIGHT - int(30 * const.WIN_SCALE)))
 
             pygame.display.flip()
 
@@ -92,18 +112,42 @@ class Settings:
                     if event.type == pygame.KEYDOWN:
                         new_key = event.key
                         opt = options[selected_index]
-                        if opt == "BUTTON PAUSE":
-                            const.GAME_KEY_PAUSE = new_key
-                        elif opt == "BUTTON VOLTAR MENU":
-                            const.GAME_KEY_MENU = new_key
+                        
+                        if opt == "MASTER VOLUME":
+                            if event.key == pygame.K_LEFT:
+                                const.MUSIC_VOLUME = max(0.0, const.MUSIC_VOLUME - 0.1)
+                                pygame.mixer.music.set_volume(const.MUSIC_VOLUME)
+                            elif event.key == pygame.K_RIGHT:
+                                const.MUSIC_VOLUME = min(1.0, const.MUSIC_VOLUME + 0.1)
+                                pygame.mixer.music.set_volume(const.MUSIC_VOLUME)
+                            elif event.key in [pygame.K_RETURN, pygame.K_ESCAPE]:
+                                waiting_for_key = False
+                        elif opt == "GAME VOLUME":
+                            if event.key == pygame.K_LEFT:
+                                const.SFX_VOLUME = max(0.0, const.SFX_VOLUME - 0.1)
+                            elif event.key == pygame.K_RIGHT:
+                                const.SFX_VOLUME = min(1.0, const.SFX_VOLUME + 0.1)
+                            elif event.key in [pygame.K_RETURN, pygame.K_ESCAPE]:
+                                waiting_for_key = False
+                        elif opt == "RESOLUTION":
+                            if event.key == pygame.K_RETURN:
+                                self._toggle_resolution()
+                                waiting_for_key = False
+                            elif event.key == pygame.K_ESCAPE:
+                                waiting_for_key = False
                         else:
-                            p = "Player1" if "P1" in opt else "Player2"
-                        if "UP" in opt: const.PLAYER_KEY_UP[p] = new_key
-                        elif "DOWN" in opt: const.PLAYER_KEY_DOWN[p] = new_key
-                        elif "LEFT" in opt: const.PLAYER_KEY_LEFT[p] = new_key
-                        elif "RIGHT" in opt: const.PLAYER_KEY_RIGHT[p] = new_key
-                        elif "SHOT" in opt: const.PLAYER_KEY_SHOT[p] = new_key
-                        waiting_for_key = False
+                            if opt == "BUTTON PAUSE":
+                                const.GAME_KEY_PAUSE = new_key
+                            elif opt == "BUTTON VOLTAR MENU":
+                                const.GAME_KEY_MENU = new_key
+                            else:
+                                p = "Player1" if "P1" in opt else "Player2"
+                                if "UP" in opt: const.PLAYER_KEY_UP[p] = new_key
+                                elif "DOWN" in opt: const.PLAYER_KEY_DOWN[p] = new_key
+                                elif "LEFT" in opt: const.PLAYER_KEY_LEFT[p] = new_key
+                                elif "RIGHT" in opt: const.PLAYER_KEY_RIGHT[p] = new_key
+                                elif "SHOT" in opt: const.PLAYER_KEY_SHOT[p] = new_key
+                            waiting_for_key = False
                     continue
 
                 if event.type == pygame.KEYDOWN:
@@ -122,35 +166,19 @@ class Settings:
                         else:
                             selected_index -= 1
                     elif event.key == pygame.K_LEFT:
-                        if options[selected_index] == "MUSIC VOLUME":
-                            const.MUSIC_VOLUME = max(0.0, const.MUSIC_VOLUME - 0.1)
-                            pygame.mixer.music.set_volume(const.MUSIC_VOLUME)
-                        elif options[selected_index] == "SFX VOLUME":
-                            const.SFX_VOLUME = max(0.0, const.SFX_VOLUME - 0.1)
-                        elif options[selected_index] == "RESOLUTION":
-                            self._toggle_resolution()
-                        elif selected_index < 15:  # Column navigation
-                            if selected_index < 5: selected_index = min(selected_index + 10, 13)
+                        if selected_index < 15:  # Column navigation
+                            if selected_index < 5: selected_index = min(selected_index + 10, 14)
                             elif selected_index < 10: selected_index -= 5
                             else: selected_index -= 5
                     elif event.key == pygame.K_RIGHT:
-                        if options[selected_index] == "MUSIC VOLUME":
-                            const.MUSIC_VOLUME = min(1.0, const.MUSIC_VOLUME + 0.1)
-                            pygame.mixer.music.set_volume(const.MUSIC_VOLUME)
-                        elif options[selected_index] == "SFX VOLUME":
-                            const.SFX_VOLUME = min(1.0, const.SFX_VOLUME + 0.1)
-                        elif options[selected_index] == "RESOLUTION":
-                            self._toggle_resolution()
-                        elif selected_index < 15:  # Column navigation
+                        if selected_index < 15:  # Column navigation
                             if selected_index < 5: selected_index += 5
                             elif selected_index < 10: selected_index = min(selected_index + 5, 14)
                             else: selected_index -= 10
                     elif event.key == pygame.K_RETURN:
                         if options[selected_index] == "BACK":
                             return
-                        elif options[selected_index] == "RESOLUTION":
-                            self._toggle_resolution()
-                        elif "VOLUME" not in options[selected_index]:
+                        else:
                             waiting_for_key = True
 
     def _toggle_resolution(self):
