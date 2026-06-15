@@ -42,14 +42,39 @@ class Menu:
             
             # Arrows config
             self._render_specific_text(font=self.font_hud_arrows, text="USE ↑ AND ↓ TO NAVIGATE THE MENU AND ENTER TO CONFIRM",\
-                                       text_color=const.C_WHITE, text_center_pos=(const.WIN_WIDTH // 2, const.WIN_HEIGHT - int(25 * const.WIN_SCALE)))
+                                       text_color=const.C_WHITE, text_center_pos=(const.WIN_WIDTH // 2, const.WIN_HEIGHT - int(20 * const.WIN_SCALE)))
 
-            # Menu config
-            for i in range(len(const.MENU_OPTION)):   
-                if i == menu_option:         
-                    self.menu_text(text_size=const.FONT_SIZE_MENU, text=const.MENU_OPTION[i], text_color=const.C_YELLOW, text_center_pos=(const.WIN_WIDTH // 2, int((490 + (i * 30)) * const.WIN_SCALE)))
-                else:
-                    self.menu_text(text_size=const.FONT_SIZE_MENU, text=const.MENU_OPTION[i], text_color=const.C_WHITE, text_center_pos=(const.WIN_WIDTH // 2, int((490 + (i * 30)) * const.WIN_SCALE)))
+            # Menu Background Config (Bloco único para todas as opções)
+            menu_font = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_MENU)
+            max_w = max([menu_font.size(opt)[0] for opt in const.MENU_OPTION])
+            
+            padding_x = int(15 * const.WIN_SCALE) # Padding reduzido
+            padding_y = int(10 * const.WIN_SCALE) # Padding reduzido
+            
+            # Cálculos de posição vertical para o painel
+            first_y = int(490 * const.WIN_SCALE)
+            last_y = int((490 + (len(const.MENU_OPTION) - 1) * 30) * const.WIN_SCALE)
+            
+            bg_width = max_w + 2 * padding_x
+            bg_height = (last_y - first_y) + const.FONT_SIZE_MENU + 2 * padding_y
+            
+            bg_rect = pygame.Rect(0, 0, bg_width, bg_height)
+            bg_rect.center = (const.WIN_WIDTH // 2, (first_y + last_y) // 2)
+
+            # Desenha o painel de fundo único
+            bg_surf = pygame.Surface((bg_rect.width, bg_rect.height), pygame.SRCALPHA)
+            pygame.draw.rect(bg_surf, (0, 0, 0, 150), (0, 0, bg_rect.width, bg_rect.height), border_radius=int(8 * const.WIN_SCALE)) # Fundo preto com transparência e bordas arredondadas
+            pygame.draw.rect(bg_surf, const.C_WHITE, (0, 0, bg_rect.width, bg_rect.height), int(2 * const.WIN_SCALE), border_radius=int(8 * const.WIN_SCALE)) # Borda branca e arredondada
+            self.window.blit(bg_surf, bg_rect)
+
+            # Renderização das opções de texto
+            for i in range(len(const.MENU_OPTION)):
+                text_color = const.C_WHITE
+                text_center_pos = (const.WIN_WIDTH // 2, int((490 + (i * 30)) * const.WIN_SCALE))
+                if i == menu_option:
+                    text_color = const.C_YELLOW
+                self.menu_text(text_size=const.FONT_SIZE_MENU, text=const.MENU_OPTION[i], text_color=text_color, text_center_pos=text_center_pos)
+
             pygame.display.flip()       
 
             # Check for all events
