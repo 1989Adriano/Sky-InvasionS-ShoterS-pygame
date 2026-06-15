@@ -36,7 +36,8 @@ class Game:
         and an optional video loop.
         """
         clock = pygame.time.Clock()
-        font = pygame.font.SysFont("Lucida Sans Unicode", int(25 * const.WIN_SCALE))
+        # Ajusta a fonte para 25 na escala 1.0 e garante pelo menos 18 na escala 0.5, com negrito para contraste
+        font = pygame.font.SysFont("Lucida Sans Unicode", int(25 if const.WIN_SCALE == 1.0 else 18), bold=True)
         
         # Prepare separate command lists
         p1_commands = [
@@ -102,17 +103,49 @@ class Game:
                 # If no video, fill with a background color for the command screen
                 self.window.fill((30, 30, 50)) # Deep dark blue
             
+            # Draw backgrounds for command lists and footer to ensure visibility against the video
+            padding_x = int(15 * const.WIN_SCALE)
+            padding_y = int(10 * const.WIN_SCALE)
+            step = int(35 * const.WIN_SCALE)
+            start_y = const.WIN_HEIGHT - int(220 * const.WIN_SCALE)
+            radius = int(8 * const.WIN_SCALE)
+            thickness = int(2 * const.WIN_SCALE)
+
+            # Panels for Player 1 and Player 2 Command Lists
+            for center_x, commands in [(const.WIN_WIDTH // 8, p1_commands), (7 * const.WIN_WIDTH // 8, p2_commands)]:
+                max_w = max([font.size(line)[0] for line in commands])
+                total_h = (len(commands) - 1) * step + font.get_height()
+                bg_rect = pygame.Rect(0, 0, max_w + 2 * padding_x, total_h + 2 * padding_y)
+                bg_rect.center = (center_x, start_y + total_h // 2)
+                
+                bg_surf = pygame.Surface((bg_rect.width, bg_rect.height), pygame.SRCALPHA)
+                pygame.draw.rect(bg_surf, (0, 0, 0, 150), (0, 0, bg_rect.width, bg_rect.height), border_radius=radius)
+                pygame.draw.rect(bg_surf, const.C_WHITE, (0, 0, bg_rect.width, bg_rect.height), thickness, border_radius=radius)
+                self.window.blit(bg_surf, bg_rect)
+
+            # Panel for "PRESS ENTER TO CONTINUE" Footer
+            footer_text_str = "PRESS ENTER TO CONTINUE"
+            f_w, f_h = font.size(footer_text_str)
+            footer_top_y = const.WIN_HEIGHT - int(40 * const.WIN_SCALE)
+            bg_rect_f = pygame.Rect(0, 0, f_w + 2 * padding_x, f_h + 2 * padding_y)
+            bg_rect_f.center = (const.WIN_WIDTH // 2, footer_top_y + f_h // 2)
+            
+            bg_surf_f = pygame.Surface((bg_rect_f.width, bg_rect_f.height), pygame.SRCALPHA)
+            pygame.draw.rect(bg_surf_f, (0, 0, 0, 150), (0, 0, bg_rect_f.width, bg_rect_f.height), border_radius=radius)
+            pygame.draw.rect(bg_surf_f, const.C_WHITE, (0, 0, bg_rect_f.width, bg_rect_f.height), thickness, border_radius=radius)
+            self.window.blit(bg_surf_f, bg_rect_f)
+
             # Draw Player 1 List (Further left)
             for i, line in enumerate(p1_commands):
                 color = const.C_YELLOW if i == 0 else const.C_WHITE
                 txt = font.render(line, True, color)
-                self.window.blit(txt, (const.WIN_WIDTH // 8 - txt.get_width() // 2, const.WIN_HEIGHT - int(220 * const.WIN_SCALE) + (i * int(30 * const.WIN_SCALE))))
+                self.window.blit(txt, (const.WIN_WIDTH // 8 - txt.get_width() // 2, const.WIN_HEIGHT - int(220 * const.WIN_SCALE) + (i * int(35 * const.WIN_SCALE))))
 
             # Draw Player 2 List (Further right)
             for i, line in enumerate(p2_commands):
                 color = const.C_YELLOW if i == 0 else const.C_WHITE
                 txt = font.render(line, True, color)
-                self.window.blit(txt, (7 * const.WIN_WIDTH // 8 - txt.get_width() // 2, const.WIN_HEIGHT - int(220 * const.WIN_SCALE) + (i * int(30 * const.WIN_SCALE))))
+                self.window.blit(txt, (7 * const.WIN_WIDTH // 8 - txt.get_width() // 2, const.WIN_HEIGHT - int(220 * const.WIN_SCALE) + (i * int(35 * const.WIN_SCALE))))
 
             # Continue Message (Footer)
             footer_txt = font.render("PRESS ENTER TO CONTINUE", True, const.C_WHITE)

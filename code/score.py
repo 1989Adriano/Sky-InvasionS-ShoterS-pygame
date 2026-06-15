@@ -47,7 +47,7 @@ class Score:
         while True:
             self.window.blit(source=self.surf, dest=self.rect)
             self.draw_text(self.font_status, status_text, const.C_YELLOW, const.SCORE_POS['WinLose'])
-            self.draw_text(self.font_msg, 'PRESS ENTER to continue', const.C_WHITE, const.SCORE_POS['Back'])
+            self.draw_text(self.font_msg, 'PRESS ENTER TO CONTINUE', const.C_WHITE, const.SCORE_POS['Back'])
             pygame.display.flip()
 
             go_next = False
@@ -79,7 +79,7 @@ class Score:
             self.window.blit(source=self.surf, dest=self.rect)
             self.draw_text(self.font_input, text, const.C_YELLOW, const.SCORE_POS['EnterName'])
             self.draw_text(self.font_title, name, const.C_YELLOW, const.SCORE_POS['Name'])
-            self.draw_text(self.font_msg, '3 chars and PRESS ENTER to SAVE', const.C_WHITE, const.SCORE_POS['Back'])
+            self.draw_text(self.font_msg, '3 CHARS AND PRESS ENTER TO SAVE', const.C_WHITE, const.SCORE_POS['Back'])
             pygame.display.flip()
 
             for event in pygame.event.get():
@@ -132,7 +132,7 @@ class Score:
 
                 self.draw_text(self.font_list, score_line, const.C_YELLOW, (list_x, const.SCORE_POS[i][1]), align='left')
 
-            self.draw_text(self.font_msg, 'Press ESC to return to Menu', const.C_WHITE, const.SCORE_POS['Back'])
+            self.draw_text(self.font_msg, 'PRESS ESC TO RETURN TO MENU', const.C_WHITE, const.SCORE_POS['Back'])
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
