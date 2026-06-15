@@ -26,8 +26,8 @@ class Score:
         self.font_title = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_SCORE_TITLE)
         self.font_status = pygame.font.SysFont("Segoe UI", const.FONT_SIZE_WIN_LOSE)
         self.font_header = pygame.font.SysFont("Consolas", const.FONT_SIZE_HEADER)
-        self.font_list = pygame.font.SysFont("Consolas", const.FONT_SIZE_SCORE)
-        self.font_msg = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_SCORE_MSG)
+        self.font_list = pygame.font.SysFont("Consolas", const.FONT_SIZE_SCORE)       
+        self.font_msg = pygame.font.SysFont("Lucida Sans Unicode", int(20 if const.WIN_SCALE == 1.0 else 18), bold=True)
         self.font_input = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_SCORE_INPUT)
 
     def save(self, game_mode: str, player_score: list[int], is_victory: bool) -> None:
@@ -47,7 +47,7 @@ class Score:
         while True:
             self.window.blit(source=self.surf, dest=self.rect)
             self.draw_text(self.font_status, status_text, const.C_YELLOW, const.SCORE_POS['WinLose'])
-            self.draw_text(self.font_msg, 'Press ENTER to continue', const.C_WHITE, const.SCORE_POS['Back'])
+            self.draw_text(self.font_msg, 'PRESS ENTER to continue', const.C_WHITE, const.SCORE_POS['Back'])
             pygame.display.flip()
 
             go_next = False
@@ -79,7 +79,7 @@ class Score:
             self.window.blit(source=self.surf, dest=self.rect)
             self.draw_text(self.font_input, text, const.C_YELLOW, const.SCORE_POS['EnterName'])
             self.draw_text(self.font_title, name, const.C_YELLOW, const.SCORE_POS['Name'])
-            self.draw_text(self.font_msg, '3 chars and press ENTER to save', const.C_WHITE, const.SCORE_POS['Back'])
+            self.draw_text(self.font_msg, '3 chars and PRESS ENTER to SAVE', const.C_YELLOW, const.SCORE_POS['Back'])
             pygame.display.flip()
 
             for event in pygame.event.get():
