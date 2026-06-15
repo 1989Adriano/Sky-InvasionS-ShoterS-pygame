@@ -1,23 +1,61 @@
-# ---=== Projeto: Sky Invasions:
-Sky Invasions. Esse é um jog0 que eu fiz em Python usando a biblioteca Pygame. 
-È um projeto para um trabalho da faculdade da matéria de Linguagem de Programação Aplicada sem o foco em produção.
-Fiz tudo usando algaumas ferramentas versão grátis, usei o ChatGPT, Dreamina e Purple-planet para gerar as IMGs e os Sons,
-e depois mexi no Canva para recortar os bonecos e cenários.
+# Sky Invasions
 
-# ---=== Funcionamento:
- Como o jogo funciona?
- Fases: 
-    São 7 fases no total. 6 fases normais (com monstros que se movem de jeitos diferentes para ficar difícil) 
-    e a última fase que é o Boss Final. Se você vencer, passa um vídeo de encerramento.
+Sky Invasions é um jogo de tiro (Shoot 'em up) desenvolvido em Python utilizando a biblioteca Pygame. 
+Este projeto foi concebido como parte integrante da disciplina de Linguagem de Programação Aplicada.
 
- Modos de jogo: 
-    Dá para jogar sozinho, em dupla ajudando o amigo (coop) ou contra o amigo para ver quem pontua mais (competitivo).
+O jogo apresenta mecânicas clássicas de combate espacial, progressão por níveis e suporte a resoluções dinâmicas, 
+garantindo uma experiência fluida tanto em sistemas modernos quanto em configurações de hardware mais modestas.
 
- Placar: Tem um sistema que salva o Top 10 das maiores pontuações.
 
-# ---=== Como instalar e rodar:
-Você vai precisar do Python 3.10 ou superior. 
-Abra o terminal na pasta do projeto e instale as dependências:
+## 🚀 Funcionalidades
+
+- **Múltiplos Modos de Jogo:**
+  - Single Player (1P).
+  - Co-op (2P Cooperative).
+  - Versus (2P Competitive).
+- **Progressão:** 7 fases distintas com dificuldade incremental, culminando em uma batalha épica contra um Boss.
+- **Sistema de Ranking:** Top 10 persistente utilizando banco de dados SQLite.
+- **Interface Adaptativa:** Suporte a múltiplas resoluções (1400x700 e 700x350) com ajuste automático de fontes e ativos.
+- **Elementos Multimídia:** Vídeos de introdução, logo e encerramento processados via OpenCV.
+
+
+## 🛠️ Tecnologias e Padrões de Projeto
+
+O desenvolvimento seguiu princípios sólidos de engenharia de software para garantir escalabilidade e limpeza do código:
+
+- **Linguagem:** Python 3.10+
+- **Principais Bibliotecas:** Pygame, OpenCV (cv2), SQLite3.
+- **Arquitetura/Design Patterns:**
+  - **Factory Pattern (`EntityFactory`):** Centraliza a criação de todas as entidades (jogadores, inimigos, disparos e cenários).
+  - **Mediator Pattern (`EntityMediator`):** Gerencia todas as interações e colisões entre entidades, desacoplando a lógica de física dos objetos.
+  - **Proxy Pattern (`DBProxy`):** Facilita a comunicação segura e eficiente com o banco de dados SQLite.
+  - **Abstract Base Classes (ABC):** Utilizadas para definir a estrutura base de todas as entidades do jogo.
+
+
+## 🎮 Controles (Padrão)
+
+| Ação | Player 1 | Player 2 |
+| :--- | :--- | :--- |
+| **Mover para Cima** | `W` | `Seta Para Cima` |
+| **Mover para Baixo**| `S` | `Seta Para Baixo` |
+| **Mover para Esquerda** | `A` | `Seta Para Esquerda` |
+| **Mover para Direita** | `D` | `Seta Para Direita` |
+| **Atirar** | `Espaço` | `Ctrl Direito` |
+| **Pausar** | `P` | `P` |
+| **Menu** | `M` | `M` |
+
+*As teclas podem ser remapeadas no menu de **Settings**.*
+
+
+## 📦 Instalação e Execução
+
+### Pré-requisitos
+- Python 3.10 ou superior instalado.
+
+### Passo a Passo
+1. Clone o repositório ou baixe os arquivos.
+2. Abra o terminal na pasta raiz do projeto.
+3. Instale as dependências necessárias:
 ```bash
 pip install -r requirements.txt
 ```
