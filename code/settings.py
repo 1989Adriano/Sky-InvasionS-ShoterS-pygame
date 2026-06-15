@@ -21,7 +21,7 @@ class Settings:
         options = [
             "P1 UP", "P1 DOWN", "P1 LEFT", "P1 RIGHT", "P1 SHOT",
             "P2 UP", "P2 DOWN", "P2 LEFT", "P2 RIGHT", "P2 SHOT",
-            "BUTTON PAUSE", "BUTTON VOLTAR MENU", "MASTER VOLUME", "GAME VOLUME",
+            "BUTTON PAUSE", "BUTTON BACK MENU", "MASTER VOLUME", "GAME VOLUME",
             "RESOLUTION", "BACK"
         ]
         selected_index = 0
@@ -36,8 +36,9 @@ class Settings:
             self.draw_text("CONTROLE PLAYER 2", self.font_header, const.C_BLACK, (const.WIN_WIDTH // 2, int(210 * const.WIN_SCALE)))
             self.draw_text("BUTTONS", self.font_header, const.C_BLACK, (5 * const.WIN_WIDTH // 6, int(210 * const.WIN_SCALE)))
 
-            for i, opt in enumerate(options):
-                color = const.C_YELLOW if i == selected_index else const.C_BLACK
+            options_data = []
+            for i, opt in enumerate(options):               
+                color = const.C_YELLOW if i == selected_index else (const.C_WHITE if i < 15 else const.C_BLACK)
                 text = opt
                 
                 if opt == "MASTER VOLUME":
@@ -46,11 +47,11 @@ class Settings:
                     text += f": {int(const.SFX_VOLUME * 100)}%"
                 elif opt == "BUTTON PAUSE":
                     text += f": {pygame.key.name(const.GAME_KEY_PAUSE).upper()}"
-                elif opt == "BUTTON VOLTAR MENU":
+                elif opt == "BUTTON BACK MENU":
                     text += f": {pygame.key.name(const.GAME_KEY_MENU).upper()}"
                 elif opt == "RESOLUTION":
                     if waiting_for_key and i == selected_index:
-                        # Mostra a resolução de destino (preview) enquanto estiver editando
+                        # Shows the target resolution (preview) while editing
                         next_scale = 0.5 if const.WIN_SCALE == 1.0 else 1.0
                         text += f": {int(1400 * next_scale)}x{int(700 * next_scale)}"
                     else:
@@ -69,11 +70,11 @@ class Settings:
                 if waiting_for_key and i == selected_index:
                     color = (255, 0, 0)
                     if "VOLUME" in opt or opt == "RESOLUTION":
-                        # Mantém o valor visível e adiciona setas decorativas ao redor dele
+                        # Keeps the value visible and adds decorative arrows around it
                         parts = text.split(": ")
                         text = f"{parts[0]}: < {parts[1]} >"
                     else:
-                        text = "PRESSIONE UMA TECLA..."
+                        text = "PRESS ANY KEY..."
 
                 # Y spacing increased to 70 to accommodate larger fonts without overlapping
                 if i < 5:  # Player 1 (Left)
@@ -85,20 +86,54 @@ class Settings:
                 else:  # BACK centered at the end
                     pos = (const.WIN_WIDTH // 2, int(620 * const.WIN_SCALE))
 
-                current_font = self.font_back if opt == "BACK" else self.font_options
-                self.draw_text(text, current_font, color, pos)
+                options_data.append({'text': text, 'color': color, 'pos': pos, 'opt': opt})
 
-            # Instrução dinâmica no rodapé da tela
-            instruction = "PRESSIONE ENTER PARA SELECIONAR"
+            # Draw backgrounds for the 3 columns (P1, P2, and Buttons)
+            groups = [
+                (range(0, 5), const.WIN_WIDTH // 6),      # P1
+                (range(5, 10), const.WIN_WIDTH // 2),     # P2
+                (range(10, 15), 5 * const.WIN_WIDTH // 6) # Buttons
+            ]
+
+            padding_x = int(15 * const.WIN_SCALE)
+            padding_y = int(10 * const.WIN_SCALE)
+
+            for indices, center_x in groups:
+                # Calculate width based on the current longest text in the column
+                max_w = max([self.font_options.size(options_data[i]['text'])[0] for i in indices])
+                
+                # Initial and final Y based on 70px spacing
+                first_y = int(270 * const.WIN_SCALE)
+                last_y = int(550 * const.WIN_SCALE)
+                
+                bg_w = max_w + 2 * padding_x
+                bg_h = (last_y - first_y) + int(const.FONT_SIZE_MENU * const.WIN_SCALE) + 2 * padding_y
+                
+                bg_rect = pygame.Rect(0, 0, bg_w, bg_h)
+                bg_rect.center = (center_x, (first_y + last_y + int(const.FONT_SIZE_MENU * 0.5 * const.WIN_SCALE)) // 2)
+
+                # Draw the panel
+                bg_surf = pygame.Surface((bg_rect.width, bg_rect.height), pygame.SRCALPHA)
+                pygame.draw.rect(bg_surf, (0, 0, 0, 150), (0, 0, bg_rect.width, bg_rect.height), border_radius=int(8 * const.WIN_SCALE))
+                pygame.draw.rect(bg_surf, const.C_WHITE, (0, 0, bg_rect.width, bg_rect.height), int(2 * const.WIN_SCALE), border_radius=int(8 * const.WIN_SCALE))
+                self.window.blit(bg_surf, bg_rect)
+
+            # Render text over the backgrounds
+            for i, data in enumerate(options_data):
+                current_font = self.font_back if data['opt'] == "BACK" else self.font_options
+                self.draw_text(data['text'], current_font, data['color'], data['pos'])
+
+            # Dynamic instruction in the screen footer
+            instruction = "PRESS ENTER TO SELECT"
             if waiting_for_key:
                 curr_opt = options[selected_index]
                 if "VOLUME" in curr_opt:
-                    instruction = "USE AS SETAS < > PARA AJUSTAR - ENTER PARA CONFIRMAR"
+                    instruction = "USE  < >  ARROWS TO ADJUST - ENTER TO CONFIRM"
                 elif curr_opt == "RESOLUTION":
-                    instruction = "PRESSIONE ENTER PARA ALTERAR A RESOLUÇÃO"
+                    instruction = "PRESS ENTER TO CHANGE RESOLUTION"
                 else:
-                    instruction = "PRESSIONE A TECLA DESEJADA PARA REMAPEAR"
-            
+                    instruction = "PRESS THE DESIRED KEY TO REMAP"            
+           
             self.draw_text(instruction, self.font_options, const.C_WHITE, (const.WIN_WIDTH // 2, const.WIN_HEIGHT - int(30 * const.WIN_SCALE)))
 
             pygame.display.flip()
@@ -138,7 +173,7 @@ class Settings:
                         else:
                             if opt == "BUTTON PAUSE":
                                 const.GAME_KEY_PAUSE = new_key
-                            elif opt == "BUTTON VOLTAR MENU":
+                            elif opt == "BUTTON BACK MENU":
                                 const.GAME_KEY_MENU = new_key
                             else:
                                 p = "Player1" if "P1" in opt else "Player2"
