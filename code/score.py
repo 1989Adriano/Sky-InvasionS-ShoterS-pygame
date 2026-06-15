@@ -79,7 +79,7 @@ class Score:
             self.window.blit(source=self.surf, dest=self.rect)
             self.draw_text(self.font_input, text, const.C_YELLOW, const.SCORE_POS['EnterName'])
             self.draw_text(self.font_title, name, const.C_YELLOW, const.SCORE_POS['Name'])
-            self.draw_text(self.font_msg, '3 chars and PRESS ENTER to SAVE', const.C_YELLOW, const.SCORE_POS['Back'])
+            self.draw_text(self.font_msg, '3 chars and PRESS ENTER to SAVE', const.C_WHITE, const.SCORE_POS['Back'])
             pygame.display.flip()
 
             for event in pygame.event.get():

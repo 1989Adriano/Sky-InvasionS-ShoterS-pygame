@@ -183,7 +183,27 @@ class Level:
         back_font = pygame.font.SysFont(name="Lucida Sans Unicode", size=const.FONT_SIZE_PAUSE_BACK)
         back_surf = back_font.render(f'PRESS {pygame.key.name(const.GAME_KEY_MENU).upper()} TO RETURN TO MENU', True, const.C_WHITE).convert_alpha()
         back_rect = back_surf.get_rect(center=(const.WIN_WIDTH // 2, (const.WIN_HEIGHT // 2) + int(80 * const.WIN_SCALE)))
-        self.window.blit(back_surf, back_rect)
+
+        # Adiciona um fundo semi-transparente com borda para o texto de retorno ao menu
+        padding_x = int(15 * const.WIN_SCALE) # Padding horizontal
+        padding_y = int(10 * const.WIN_SCALE) # Padding vertical
+        border_thickness = int(2 * const.WIN_SCALE) # Espessura da borda
+
+        # Cria um retângulo para o fundo, expandindo o back_rect com o padding
+        bg_rect = pygame.Rect(
+            back_rect.left - padding_x,
+            back_rect.top - padding_y,
+            back_rect.width + (2 * padding_x),
+            back_rect.height + (2 * padding_y)
+        )
+
+        # Cria uma superfície temporária para permitir transparência real (alpha) no fundo
+        bg_surf = pygame.Surface((bg_rect.width, bg_rect.height), pygame.SRCALPHA)
+        pygame.draw.rect(bg_surf, (0, 0, 0, 150), (0, 0, bg_rect.width, bg_rect.height))
+        pygame.draw.rect(bg_surf, const.C_WHITE, (0, 0, bg_rect.width, bg_rect.height), border_thickness)
+        
+        self.window.blit(bg_surf, bg_rect) # Desenha o fundo primeiro
+        self.window.blit(back_surf, back_rect) # Desenha o texto por cima
 
         pygame.display.flip()
 
