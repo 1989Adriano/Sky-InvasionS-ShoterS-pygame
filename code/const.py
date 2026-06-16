@@ -334,5 +334,5 @@ SCORE_POS = {
 MUSIC_VOLUME = 0.3
 SFX_VOLUME = 0.7
 SPAWN_TIME_ENEMY = 5000 # 5 seconds
-STAGE_TIME = 30000      # 60 seconds
+STAGE_TIME = 60000      # 60 seconds
 TIMEOUT_STEP = 100      # 100ms
