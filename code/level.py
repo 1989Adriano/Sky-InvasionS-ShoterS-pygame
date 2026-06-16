@@ -165,15 +165,15 @@ class Level:
 
             # Displaying 'STAGE' instead of 'Level' in HUD for consistency
             # Player 1 Health and Score (centered left of the main center)
-            self.level_text(32, f'P1 Health: {p1_health} | Score: {p1_score}', const.C_CYAN, (const.HUD_POS_P1, const.HUD_POS_Y), center=True)
+            self.level_text(f'P1 Health: {p1_health} | Score: {p1_score}', const.C_CYAN, (const.HUD_POS_P1, const.HUD_POS_Y), use_hud_font=True, center=True)
             # Stage Time (main center)
-            self.level_text(22, f'{self.name.upper().replace("LEVEL", "STAGE ")} - Time: {self.timeout / 1000 :.1f}s', const.C_YELLOW, (const.HUD_POS_TIME, const.HUD_POS_Y), center=True)
+            self.level_text(f'{self.name.upper().replace("LEVEL", "STAGE ")} - Time: {self.timeout / 1000 :.1f}s', const.C_YELLOW, (const.HUD_POS_TIME, const.HUD_POS_Y), use_hud_font=True, center=True)
             # Player 2 Health and Score (centered right of the main center)
             if self.game_mode != const.MENU_OPTION[0]: # If not 1-Player mode
-                self.level_text(32, f'P2 Health: {p2_health} | Score: {p2_score}', const.C_RED, (const.HUD_POS_P2, const.HUD_POS_Y), center=True)
+                self.level_text(f'P2 Health: {p2_health} | Score: {p2_score}', const.C_RED, (const.HUD_POS_P2, const.HUD_POS_Y), use_hud_font=True, center=True)
 
-            self.level_text(text_size=20, text=f'Fps: {clock.get_fps() :.0f}', text_color=(const.C_WHITE), text_pos=(int(10 * const.WIN_SCALE), const.WIN_HEIGHT - int(20 * const.WIN_SCALE)))
-            self.level_text(text_size=20, text= f'Entidades: {len(self.entity_list)}', text_color=(const.C_WHITE), text_pos=(int(10 * const.WIN_SCALE), const.WIN_HEIGHT - int(40 * const.WIN_SCALE)))
+            self.level_text(f'Fps: {clock.get_fps() :.0f}', const.C_WHITE, (int(10 * const.WIN_SCALE), const.WIN_HEIGHT - int(20 * const.WIN_SCALE)), use_hud_font=False)
+            self.level_text(f'Entidades: {len(self.entity_list)}', const.C_WHITE, (int(10 * const.WIN_SCALE), const.WIN_HEIGHT - int(40 * const.WIN_SCALE)), use_hud_font=False)
             pygame.display.flip()
             EntityMediator.verify_collision(entity_list=self.entity_list)
             EntityMediator.verify_health(entity_list=self.entity_list)
@@ -240,18 +240,18 @@ class Level:
                         return False
             pygame.time.delay(100)
     
-    def level_text(self, text_size: int, text: str, text_color: tuple, text_pos: tuple, center=False, right=False):
+    def level_text(self, text: str, text_color: tuple, text_pos: tuple, use_hud_font: bool = False, center=False, right=False):
         """
         Renders and displays text on the level screen (HUD).
         
-        :param text_size: The font size of the text.
         :param text: The string content of the text.
         :param text_color: The RGB color tuple of the text.
         :param text_pos: A tuple (x, y) for the text position.
+        :param use_hud_font: If True, uses the larger HUD font (Health/Score), else the smaller FPS font.
         :param center: If True, centers the text horizontally at text_pos[0].
         :param right: If True, right-aligns the text at text_pos[0].
         """
-        font_to_use = self.font_hud if text_size > 20 else self.font
+        font_to_use = self.font_hud if use_hud_font else self.font
         text_surf: Surface = font_to_use.render(text, True, text_color).convert_alpha()
         if center:
             text_rect: Rect = text_surf.get_rect(centerx=text_pos[0], top=text_pos[1])

@@ -24,8 +24,8 @@ class Enemy(Entity):
         Includes clamping logic to keep enemies within vertical screen boundaries.
         """
         # Horizontal Movement
-        if self.name == 'Enemy3':
-            # Sniper stops advancing when reaching 75% of the screen
+        if self.name in ['Enemy3', 'Enemy4']:
+            # Sniper and Enemy4 stop advancing when reaching 75% of the screen
             if self.rect.centerx > const.WIN_WIDTH * 0.75:
                 self.position_x -= const.ENTITY_SPEED[self.name]
         else:
@@ -47,7 +47,7 @@ class Enemy(Entity):
                 self.position_y = (const.WIN_HEIGHT - (10 * const.WIN_SCALE)) - self.rect.height / 2 - int(1 * const.WIN_SCALE) # Move slightly inside
                 self.rect.centery = int(self.position_y)
             elif self.rect.top <= (60 * const.WIN_SCALE):
-                self.direction_y = 1
+                self.direction_y = 1  # Rebound for all zigzag enemies (3, 4, 5)
                 self.position_y = (60 * const.WIN_SCALE) + self.rect.height / 2 + int(1 * const.WIN_SCALE) # Move slightly inside
                 self.rect.centery = int(self.position_y)
     
@@ -61,7 +61,7 @@ class Enemy(Entity):
         if self.shot_delay <= 0:
             self.shot_delay = const.ENTITY_SHOT_DELAY.get(self.name, 100)
             from code.entityFactory import EntityFactory
-            return EntityFactory.get_entity(f'{self.name}Shot', position=(self.rect.left, self.rect.centery))
+            return EntityFactory.get_entity(f'{self.name}Shot', position=(self.rect.left - int(10 * const.WIN_SCALE), self.rect.centery))
         return None
 
 
@@ -112,5 +112,5 @@ class Enemy8(Enemy):
             # Boss fires two types of shots randomly
             shot_name = random.choice(['Enemy7Shot', 'Enemy8Shot'])
             from code.entityFactory import EntityFactory
-            return EntityFactory.get_entity(shot_name, position=(self.rect.left, self.rect.centery))
+            return EntityFactory.get_entity(shot_name, position=(self.rect.left - int(10 * const.WIN_SCALE), self.rect.centery))
         return None

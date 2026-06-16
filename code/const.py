@@ -44,7 +44,7 @@ F_BACK_05 = 40
 F_STAGE_05 = 80
 F_PAUSE_05 = 40
 F_PAUSE_B_05 = 18
-F_HUD_FPS_05 = 10
+F_HUD_FPS_05 = 15
 F_HUD_TXT_05 = 14
 F_SCORE_MSG_05 = 14
 HUD_POS_Y_05 = 10
@@ -216,8 +216,8 @@ ENTITY_SPEED = {
     # Speed movement
     'Enemy1': 1.0 * WIN_SCALE,
     'Enemy2': 1.0 * WIN_SCALE,
-    'Enemy3': 1.5 * WIN_SCALE,
-    'Enemy4': 1.0 * WIN_SCALE,
+    'Enemy3': 1.5 * WIN_SCALE, # Sniper
+    'Enemy4': 1.5 * WIN_SCALE, # Now moves like Enemy3
     'Enemy5': 2.0 * WIN_SCALE,
     'Enemy6': 2.5 * WIN_SCALE,
 
@@ -334,5 +334,5 @@ SCORE_POS = {
 MUSIC_VOLUME = 0.3
 SFX_VOLUME = 0.7
 SPAWN_TIME_ENEMY = 5000 # 5 seconds
-STAGE_TIME = 60000      # 60 seconds
+STAGE_TIME = 30000      # 60 seconds
 TIMEOUT_STEP = 100      # 100ms

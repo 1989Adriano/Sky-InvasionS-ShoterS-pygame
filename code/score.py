@@ -63,17 +63,17 @@ class Score:
         
         if game_mode == const.MENU_OPTION[0]:
             score = player_score[0]
-            text = 'Enter Player 1 name (3 Characters):'
+            text = 'Enter Player 1 NAME (3 Characters):'
         elif game_mode == const.MENU_OPTION[1]:
             score = player_score[0] + player_score[1]
-            text = 'Enter Team name (3 Characters):'
+            text = 'Enter Team NAME (3 Characters):'
         elif game_mode == const.MENU_OPTION[2]:
             if player_score[0] >= player_score[1]:
                 score = player_score[0]
-                text = 'Enter Player 1 name (3 Characters):'
+                text = 'Enter Player 1 NAME (3 Characters):'
             else:
                 score = player_score[1]
-                text = 'Enter Player 2 name (3 Characters):'
+                text = 'Enter Player 2 NAME (3 Characters):'
 
         while True:
             self.window.blit(source=self.surf, dest=self.rect)
