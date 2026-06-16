@@ -19,7 +19,7 @@ class Settings:
         This ensures UI elements are correctly scaled after resolution changes.
         """
         # Reload assets based on current size defined in const
-        img_original = pygame.image.load("asset/menu.jpg").convert_alpha()
+        img_original = pygame.image.load("assets/menu.jpg").convert_alpha()
         self.surf = pygame.transform.scale(img_original, (const.WIN_WIDTH, const.WIN_HEIGHT))
         self.rect = self.surf.get_rect(left=0, top=0)
         self.font_title = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_SETTINGS_TITLE)
