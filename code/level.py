@@ -3,9 +3,9 @@
 import pygame
 import random
 import sys
+import code.const as const
 from code.entity import Entity
 from code.entityFactory import EntityFactory
-import code.const as const
 from code.entity_mediator import EntityMediator
 from code.player import Player
 from code.enemy import Enemy

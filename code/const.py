@@ -1,5 +1,6 @@
 import pygame
 
+
 # --- Window Settings ---
 # Window Game - Defined at the top to avoid NameError
 WIN_SCALE = 0.5
@@ -257,7 +258,7 @@ ENTITY_HEALTH = {
     'Enemy4': 100,
     'Enemy5': 150,
     'Enemy6': 200,
-    'Enemy8': 2200,    # Boss massive health
+    'Enemy8': 2400,    # Boss massive health
 
     # Enemy shot
     'Enemy1Shot': 1,

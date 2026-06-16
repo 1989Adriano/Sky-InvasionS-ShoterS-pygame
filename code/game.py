@@ -3,8 +3,8 @@
 import os
 import sys
 import pygame
-from .menu import Menu, MENU_OPTION
 import code.const as const
+from .menu import Menu, MENU_OPTION
 from .level import Level
 from .score import Score
 from .settings import Settings

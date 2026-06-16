@@ -1,8 +1,8 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
-from abc import ABC, abstractmethod
 import pygame
 import code.const as const
+from abc import ABC, abstractmethod
 
 
 class Entity(ABC):

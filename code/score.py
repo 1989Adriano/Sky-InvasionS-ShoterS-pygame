@@ -1,9 +1,9 @@
-from datetime import datetime
 import sys
 import pygame
+import code.const as const
 from pygame.font import Font
 from pygame import Surface, Rect
-import code.const as const
+from datetime import datetime
 from code.db_proxy import DBProxy
 
 

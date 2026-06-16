@@ -1,5 +1,5 @@
-from code.entity import Entity
 import code.const as const
+from code.entity import Entity
 
 
 class PlayerShot(Entity):

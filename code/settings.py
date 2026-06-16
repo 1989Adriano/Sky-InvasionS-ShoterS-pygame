@@ -2,6 +2,7 @@ import os
 import pygame
 import code.const as const
 
+
 class Settings:
     def __init__(self, window):
         """

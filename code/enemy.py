@@ -1,8 +1,8 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 import code.const as const
-from code.entity import Entity
 import random
+from code.entity import Entity
 
 
 class Enemy(Entity):

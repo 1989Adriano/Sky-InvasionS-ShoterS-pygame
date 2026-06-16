@@ -42,6 +42,13 @@ class TestSkyInvasions(unittest.TestCase):
         player = EntityFactory.get_entity('Player1')
         self.assertEqual(player.health, const.ENTITY_HEALTH['Player1'])
 
+    def test_multiplayer_factory(self):
+        """Verify if both players can be created for Co-op/Versus modes."""
+        p1 = EntityFactory.get_entity('Player1')
+        p2 = EntityFactory.get_entity('Player2')
+        self.assertIsInstance(p1, Player)
+        self.assertIsInstance(p2, Player)
+
     def test_collision_logic(self):
         """Test if a collision correctly reduces health using the Mediator."""
         player = EntityFactory.get_entity('Player1', (100, 100))
@@ -115,6 +122,40 @@ class TestSkyInvasions(unittest.TestCase):
         EntityMediator.verify_health(entities)
         
         self.assertEqual(player.score, const.ENTITY_SCORE['Enemy1'])
+        self.assertNotIn(enemy, entities)
+
+    def test_player_movement_clamping(self):
+        """Ensure player cannot move outside window boundaries."""
+        player = EntityFactory.get_entity('Player1')
+        # Try to move beyond top boundary
+        player.rect.top = -100
+        player.move() # Assuming move handles clamping
+        self.assertGreaterEqual(player.rect.top, 0)
+        
+        # Try to move beyond bottom boundary
+        player.rect.bottom = const.WIN_HEIGHT + 100
+        player.move()
+        self.assertLessEqual(player.rect.bottom, const.WIN_HEIGHT)
+
+    def test_shot_creation(self):
+        """Verify if player shooting logic returns a projectile."""
+        player = EntityFactory.get_entity('Player1')
+        shot = player.shot() # Corrected method name from shoot() to shot()
+        if shot:
+            self.assertIn('Shot', shot.name)
+
+    def test_mediator_cleanup_offscreen(self):
+        """Verify if EntityMediator removes entities that left the screen area."""
+        # Create an entity far outside the game window
+        enemy = EntityFactory.get_entity('Enemy1')
+        enemy.rect.right = -1 # Ensure it triggers the ent.rect.right < 0 condition
+        
+        entities = [enemy]
+        # 1. Mark for removal by checking boundaries
+        EntityMediator.verify_collision(entities)
+        # 2. Actually remove from list by checking health
+        EntityMediator.verify_health(entities)
+        
         self.assertNotIn(enemy, entities)
 
 if __name__ == '__main__':

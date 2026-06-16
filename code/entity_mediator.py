@@ -1,5 +1,5 @@
-from typing import List
 import code.const as const
+from typing import List
 from code.background import Background
 from code.enemy import Enemy
 from code.enemy_shot import EnemyShot
