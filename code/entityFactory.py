@@ -1,9 +1,8 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 import random
-from typing import Union, List
-
 import code.const as const
+from typing import Union, List
 from code.background import Background
 from code.enemy import Enemy, Enemy8
 from code.player import Player

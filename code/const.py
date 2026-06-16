@@ -258,7 +258,7 @@ ENTITY_HEALTH = {
     'Enemy4': 100,
     'Enemy5': 150,
     'Enemy6': 200,
-    'Enemy8': 2400,    # Boss massive health
+    'Enemy8': 2700,    # Boss massive health
 
     # Enemy shot
     'Enemy1Shot': 1,
