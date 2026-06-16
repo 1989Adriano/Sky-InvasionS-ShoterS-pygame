@@ -26,7 +26,7 @@ class Menu:
         based on current constants, especially after resolution changes.
         """
         # Reload and resize background image based on current constants
-        img_original = pygame.image.load("asset/menu.jpg").convert_alpha()
+        img_original = pygame.image.load("assets/menu.jpg").convert_alpha()
         self.surf = pygame.transform.scale(img_original, (const.WIN_WIDTH, const.WIN_HEIGHT))
         self.rect = self.surf.get_rect(left=0, top=0)       
         self.font_hud_arrows = pygame.font.SysFont("segoeuisymbol,arialunicodems,lucidasansunicode", int(15 if const.WIN_SCALE == 1.0 else 12), bold=True)
@@ -43,7 +43,7 @@ class Menu:
         # Select start player initial
         menu_option = 0
         # Starting Menu Sound
-        pygame.mixer.music.load("asset/menu.wav")
+        pygame.mixer.music.load("assets/menu.wav")
         pygame.mixer.music.play(-1)
     
         while True:
