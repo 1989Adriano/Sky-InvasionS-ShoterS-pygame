@@ -26,7 +26,7 @@ class Entity(ABC):
         :param position: The initial (x, y) position of the entity on the screen.
         """
         self.name = name
-        self.surf = pygame.image.load('./asset/' + name + '.png').convert_alpha()
+        self.surf = pygame.image.load('./assets/' + name + '.png').convert_alpha()
         # Resize image based on current scale
         width = int(self.surf.get_width() * const.WIN_SCALE)
         height = int(self.surf.get_height() * const.WIN_SCALE)

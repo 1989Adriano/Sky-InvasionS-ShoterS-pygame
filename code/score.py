@@ -20,7 +20,7 @@ class Score:
 
     def _refresh_ui(self) -> None:
         """Reloads fonts and background assets based on the current window resolution."""
-        img = pygame.image.load("asset/Score.png").convert_alpha()
+        img = pygame.image.load("assets/Score.png").convert_alpha()
         self.surf = pygame.transform.scale(img, (const.WIN_WIDTH, const.WIN_HEIGHT))
         self.rect = self.surf.get_rect(left=0, top=0)
         self.font_title = pygame.font.SysFont("Lucida Sans Unicode", const.FONT_SIZE_SCORE_TITLE)
@@ -38,7 +38,7 @@ class Score:
         :param is_victory: Boolean indicating if the game ended in victory.
         """
         self._refresh_ui()
-        pygame.mixer.music.load("asset/score.mp3")
+        pygame.mixer.music.load("assets/score.mp3")
         pygame.mixer.music.play(-1)
         name = ''
         status_text = 'YOU WIN!!' if is_victory else 'YOU LOSE'
@@ -99,7 +99,7 @@ class Score:
     def show(self) -> None:
         """Retrieves and displays the Top 10 high scores from the database."""
         self._refresh_ui()
-        pygame.mixer.music.load("asset/score.mp3") 
+        pygame.mixer.music.load("assets/score.mp3") 
         pygame.mixer.music.play(-1)        
         with DBProxy('DBScore.db') as db_proxy:
             list_score = db_proxy.retrieve_top10()

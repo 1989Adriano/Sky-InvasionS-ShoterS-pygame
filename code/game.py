@@ -26,7 +26,7 @@ class Game:
             base_dir = os.path.dirname(sys.executable)
         else:         
             base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))            
-        self.asset_path = os.path.join(base_dir, "asset")
+        self.asset_path = os.path.join(base_dir, "assets")
         self.score = Score(self.window)
         self.menu = Menu(self.window)
 

@@ -55,9 +55,9 @@ class Level:
         self.font_hud = pygame.font.SysFont(name="Lucida Sans Unicode", size=const.FONT_SIZE_HUD_TEXT)
         
         # Load shot sounds for players 1 and 2
-        self.p1_shot_sound = pygame.mixer.Sound('./asset/p1_shot.ogg')
+        self.p1_shot_sound = pygame.mixer.Sound('./assets/p1_shot.ogg')
         self.p1_shot_sound.set_volume(const.SFX_VOLUME)
-        self.p2_shot_sound = pygame.mixer.Sound('./asset/p2_shot.ogg')
+        self.p2_shot_sound = pygame.mixer.Sound('./assets/p2_shot.ogg')
         self.p2_shot_sound.set_volume(const.SFX_VOLUME)
 
 
@@ -83,7 +83,7 @@ class Level:
         pygame.display.flip() # Updates the screen to show text
         pygame.time.delay(2000) # Keeps text on screen for 2 seconds
 
-        pygame.mixer.music.load(f'./asset/{self.name}.mp3')
+        pygame.mixer.music.load(f'./assets/{self.name}.mp3')
         pygame.mixer.music.play(-1)
         clock = pygame.time.Clock()
 
